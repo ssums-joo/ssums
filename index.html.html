@@ -1,0 +1,2974 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>썸스 (ssums.com) - 사람 더하기 사람, 전국 요양기관 실시간 검색·비교</title>
+  <!-- Pretendard 웹폰트 -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            mint: {
+              50: '#ECFDF5',
+              100: '#D1FAE5',
+              200: '#A7F3D0',
+              500: '#10B981',
+              600: '#0D9488',
+              700: '#0F766E',
+              800: '#115E59',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 모바일 스크롤바 숨김 및 스냅 슬라이드 */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .snap-x-mandatory { scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+    .snap-center { scroll-snap-align: center; }
+
+    /* 바텀시트 및 모달 애니메이션 */
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .animate-slide-up { animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
+
+    /* 엄지 터치 최적화 최소 높이 */
+    .touch-target { min-height: 44px; }
+
+    /* 검색 키워드 하이라이트 */
+    mark.search-hl {
+      background-color: #FEF08A;
+      color: #064E3B;
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 800;
+    }
+
+    /* 지도 핀 펄스 애니메이션 */
+    @keyframes pinBounce {
+      0%, 100% { transform: translate(-50%, -100%) scale(1); }
+      50% { transform: translate(-50%, -106%) scale(1.04); }
+    }
+    .map-pin-active {
+      animation: pinBounce 1.4s ease-in-out infinite;
+      z-index: 20;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 antialiased selection:bg-mint-100 selection:text-mint-800">
+
+  <!-- =======================================================================
+       전체 레이아웃 컨테이너: 데스크톱 좌측 정돈된 사이드 영역 + 우측 480px 모바일 앱 프레임
+       ======================================================================= -->
+  <div class="mx-auto max-w-[1080px] min-h-screen flex justify-center md:justify-between md:px-6 lg:px-8 gap-6 lg:gap-10">
+
+    <!-- =====================================================================
+         [LEFT PANEL] 데스크톱 좌측 사이드바 (상단 중복 문구 제거 및 정돈)
+         ===================================================================== -->
+    <aside class="hidden md:flex md:flex-col md:justify-between md:w-[390px] lg:w-[440px] md:sticky md:top-0 md:h-screen py-5 lg:py-6 shrink-0 select-none">
+      <div class="space-y-3.5 lg:space-y-4">
+        <!-- 상단 콤팩트 브랜드 뱃지 바 -->
+        <div class="flex items-center justify-between">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-sm">
+            <span class="w-5 h-5 rounded-md bg-mint-500 text-white font-black text-[11px] flex items-center justify-center">S+</span>
+            <span class="text-[12px] font-extrabold text-slate-800">ssums.com</span>
+            <span class="text-[11px] font-semibold text-slate-400">사람 더하기 사람</span>
+          </div>
+          <span class="text-[11px] font-bold text-mint-700 bg-mint-50 border border-mint-200 px-2.5 py-1 rounded-full">
+            실시간 검색·비교
+          </span>
+        </div>
+
+        <!-- 좌측 실시간 연동 통합 검색창 -->
+        <div class="bg-white p-1.5 rounded-2xl border-2 border-mint-500/30 focus-within:border-mint-600 shadow-sm flex items-center gap-2 transition">
+          <svg class="w-4 h-4 text-mint-600 ml-2.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+          <input id="desktop-side-search" type="text" oninput="syncFromSideSearch(this.value)"
+                 placeholder="지역(인천, 연수구), 기관명, #재활특화 검색"
+                 class="w-full py-1.5 px-1 text-[13px] font-bold text-slate-800 placeholder:text-slate-400 placeholder:font-medium focus:outline-none" />
+          <button type="button" onclick="switchMode('guardian'); switchViewType('map');"
+                  class="px-3 py-1.5 rounded-xl bg-mint-600 hover:bg-mint-700 text-white text-[11px] font-extrabold shrink-0 transition">
+            지도찾기
+          </button>
+        </div>
+
+        <!-- 3단 프로모션 / 광고 배너 슬라이드 카드 -->
+        <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-mint-900 text-white p-4 lg:p-4.5 shadow-lg">
+          <div class="flex items-center justify-between mb-2">
+            <span id="promo-banner-badge" class="text-[10px] font-extrabold bg-mint-500/20 text-mint-300 border border-mint-400/30 px-2 py-0.5 rounded-full">
+              원장님 파트너 모집
+            </span>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="cyclePromoBanner(-1)" aria-label="이전 배너" class="w-5 h-5 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-[11px]">‹</button>
+              <span id="promo-banner-index" class="text-[10px] font-bold text-slate-300">1 / 3</span>
+              <button type="button" onclick="cyclePromoBanner(1)" aria-label="다음 배너" class="w-5 h-5 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-[11px]">›</button>
+            </div>
+          </div>
+
+          <h2 id="promo-banner-title" class="text-[16px] lg:text-[18px] font-extrabold leading-snug mb-1">
+            공실 걱정 끝! 원장님이 직접<br/>빈자리와 식단을 홍보하세요
+          </h2>
+          <p id="promo-banner-desc" class="text-[11px] lg:text-[12px] text-slate-300 leading-snug mb-3 line-clamp-2">
+            기관을 무료로 등록하고 잔여 석수와 식단 카드를 올리면 보호자의 30초 무료 상담 신청이 원장님 센터로 즉시 도착합니다.
+          </p>
+
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <button id="promo-banner-cta" type="button" onclick="handlePromoBannerAction()"
+                      class="px-3.5 py-2 rounded-xl bg-mint-500 hover:bg-mint-400 text-slate-950 font-extrabold text-[11px] lg:text-[12px] transition">
+                원장님 기관 무료 등록 →
+              </button>
+              <button type="button" onclick="openChecklistModal()"
+                      class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-[11px] transition">
+                입소 체크리스트
+              </button>
+            </div>
+
+            <div class="flex items-center gap-1 pr-0.5">
+              <button type="button" onclick="setPromoBanner(0)" id="promo-dot-0" class="w-3.5 h-1.5 rounded-full bg-mint-400 transition-all"></button>
+              <button type="button" onclick="setPromoBanner(1)" id="promo-dot-1" class="w-1.5 h-1.5 rounded-full bg-white/30 transition-all"></button>
+              <button type="button" onclick="setPromoBanner(2)" id="promo-dot-2" class="w-1.5 h-1.5 rounded-full bg-white/30 transition-all"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 좌측으로 이동 배치된 '장기요양등급 기준 안내' 배너 카드 -->
+        <button type="button" onclick="openModal('grade-guide-modal')"
+                class="w-full text-left bg-white hover:bg-mint-50/70 border border-mint-200/90 rounded-2xl p-3 shadow-sm flex items-center justify-between gap-3 transition group">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-mint-50 group-hover:bg-mint-100 text-mint-600 flex items-center justify-center shrink-0 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[12px] font-extrabold text-slate-900">장기요양등급 판정 기준 안내</span>
+                <span class="text-[10px] font-extrabold bg-mint-100 text-mint-800 px-1.5 py-0.2 rounded">1~5등급</span>
+              </div>
+              <p class="text-[11px] text-slate-500 truncate mt-0.5">등급별 인정점수 · 본인부담률(15%~0%) · 신청 절차 확인</p>
+            </div>
+          </div>
+          <span class="text-[12px] font-extrabold text-mint-700 shrink-0 group-hover:translate-x-0.5 transition">자세히 ›</span>
+        </button>
+
+        <!-- 좌측 하단 핵심 신뢰 지표 3단 카드 -->
+        <div class="grid grid-cols-3 gap-2">
+          <div class="bg-white rounded-xl p-2.5 border border-slate-200/80 shadow-sm">
+            <p class="text-[10px] font-bold text-slate-400">월 비용 투명도</p>
+            <p class="text-[15px] lg:text-[16px] font-black text-slate-900 mt-0.5">100<span class="text-[11px] font-bold text-mint-600">% 공개</span></p>
+          </div>
+          <div class="bg-white rounded-xl p-2.5 border border-slate-200/80 shadow-sm">
+            <p class="text-[10px] font-bold text-slate-400">실시간 빈자리</p>
+            <p class="text-[15px] lg:text-[16px] font-black text-slate-900 mt-0.5">즉시<span class="text-[11px] font-bold text-mint-600"> 반영</span></p>
+          </div>
+          <div class="bg-white rounded-xl p-2.5 border border-slate-200/80 shadow-sm">
+            <p class="text-[10px] font-bold text-slate-400">원장님 입점비</p>
+            <p class="text-[15px] lg:text-[16px] font-black text-slate-900 mt-0.5">0원<span class="text-[11px] font-bold text-mint-600"> 무료</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 좌측 최하단 푸터 & 원장님 입점·제휴 문구 -->
+      <div class="pt-3 border-t border-slate-200/80 flex items-center justify-between text-[11px] text-slate-400">
+        <div>
+          <p class="font-bold text-slate-600">썸스 (ssums.com) · 사람 더하기 사람</p>
+          <p class="text-[10px] mt-0.5">전국 요양원·주간보호·방문요양 홍보 및 실시간 비교 플랫폼</p>
+        </div>
+        <button type="button" onclick="openModal('register-facility-modal')" class="text-[11px] font-extrabold text-mint-700 hover:underline shrink-0">
+          원장님 입점 신청
+        </button>
+      </div>
+    </aside>
+
+
+    <!-- =====================================================================
+         [RIGHT APP FRAME] 중앙 모바일 퍼스트 프레임
+         ===================================================================== -->
+    <div id="app" class="w-full max-w-[480px] min-h-screen bg-white shadow-2xl relative flex flex-col pb-24 sm:border-x sm:border-slate-200 shrink-0">
+
+      <!-- 1. 상단 브랜드 헤더 -->
+      <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 px-4 pt-3 pb-2.5">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="resetAllFilters()">
+            <div class="w-8 h-8 rounded-xl bg-mint-500 text-white font-black text-[15px] flex items-center justify-center shadow-sm shrink-0">
+              S+
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-extrabold text-[17px] tracking-tight text-slate-900">ssums.com</span>
+                <span id="api-status-badge" class="inline-flex items-center gap-1 text-[10px] font-extrabold bg-mint-50 text-mint-700 border border-mint-200 px-2 py-0.5 rounded-full shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-mint-500 animate-pulse"></span>
+                  공단 DB 연동
+                </span>
+              </div>
+              <p class="text-[11px] font-medium text-slate-400 leading-none mt-0.5 truncate">사람 더하기 사람 · 전국 요양기관 비교</p>
+            </div>
+          </div>
+
+          <!-- 우측 단일 핵심 버튼: 입소 체크리스트 -->
+          <button onclick="openChecklistModal()" aria-label="입소 준비 체크리스트"
+                  class="touch-target px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200/80 text-amber-900 flex items-center gap-1.5 text-[11px] font-extrabold transition shrink-0">
+            <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>입소 체크리스트</span>
+            <span id="header-checklist-progress" class="text-[10px] bg-amber-500 text-white px-1.5 py-0.2 rounded-full">0%</span>
+          </button>
+        </div>
+
+        <!-- 상단 모드 스위처 -->
+        <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-2xl text-[13px] font-bold">
+          <button id="mode-btn-guardian" onclick="switchMode('guardian')"
+                  class="touch-target rounded-xl bg-mint-600 text-white shadow-sm transition flex items-center justify-center gap-1.5">
+            <span>보호자 검색 화면</span>
+          </button>
+          <button id="mode-btn-partner" onclick="switchMode('partner')"
+                  class="touch-target rounded-xl text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5">
+            <span>원장님 파트너 센터</span>
+            <span id="new-consult-badge" class="hidden bg-rose-500 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
+      </header>
+
+
+      <!-- =====================================================================
+           VIEW 1: 보호자 실시간 검색 & 비용 계산 & 목록/지도 뷰 전환 화면
+           ===================================================================== -->
+      <div id="view-guardian" class="flex-1 flex flex-col">
+
+        <!-- 2. 최상단 통합 검색창 & 빠른 지역 칩 & 등급·본인부담률 계산기 -->
+        <section class="bg-white border-b border-slate-100 px-4 pt-3 pb-3 space-y-2.5">
+          <!-- 통합 검색바 -->
+          <div class="relative">
+            <svg class="w-5 h-5 text-mint-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <input id="main-search-input" type="text" oninput="handleSearchInput(this.value)"
+                   placeholder="지역(인천, 미추홀구), 기관명(천사의집), 특징(재활특화) 검색"
+                   class="touch-target w-full pl-10 pr-10 py-3 rounded-2xl bg-slate-50 border-2 border-mint-500/40 focus:border-mint-600 focus:bg-white text-[14px] font-bold text-slate-900 placeholder:text-slate-400 placeholder:font-medium focus:outline-none transition shadow-sm" />
+            <button id="clear-search-btn" onclick="clearSearchInput()" aria-label="검색어 지우기"
+                    class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 flex items-center justify-center text-[13px] font-extrabold transition">
+              ×
+            </button>
+          </div>
+
+          <!-- 빠른 지역 & 특화 키워드 칩 -->
+          <div id="quick-chips-row" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+            <button type="button" onclick="applyQuickChip('')" data-chip=""
+                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-extrabold bg-mint-600 text-white shrink-0 transition">
+              전국 전체
+            </button>
+            <button type="button" onclick="applyQuickChip('인천')" data-chip="인천"
+                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">
+              인천 전체
+            </button>
+            <button type="button" onclick="applyQuickChip('미추홀구')" data-chip="미추홀구"
+                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">
+              인천 미추홀구
+            </button>
+            <button type="button" onclick="applyQuickChip('연수구')" data-chip="연수구"
+                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">
+              인천 연수구
+            </button>
+            <button type="button" onclick="applyQuickChip('남동구')" data-chip="남동구"
+                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">
+              인천 남동구
+            </button>
+            <button type="button" onclick="applyQuickChip('강남구')" data-chip="강남구"
+                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">
+              서울 강남구
+            </button>
+            <button type="button" onclick="applyQuickChip('분당구')" data-chip="분당구"
+                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">
+              경기 분당구
+            </button>
+            <button type="button" onclick="applyQuickChip('재활특화')" data-chip="재활특화"
+                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 shrink-0 transition">
+              #재활특화
+            </button>
+            <button type="button" onclick="applyQuickChip('간호사상주')" data-chip="간호사상주"
+                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 shrink-0 transition">
+              #간호사상주
+            </button>
+          </div>
+
+          <!-- 동적 본인부담금 계산기 -->
+          <div class="grid grid-cols-2 gap-2">
+            <div class="relative">
+              <select id="calc-grade-select" onchange="handleCalculatorChange()"
+                      class="touch-target w-full appearance-none pl-3 pr-7 py-2 rounded-xl bg-mint-50/90 border border-mint-200 text-[12px] font-extrabold text-mint-800 focus:outline-none focus:border-mint-600">
+                <option value="1~2등급">장기요양 1~2등급</option>
+                <option value="3등급" selected>장기요양 3등급</option>
+                <option value="4~5등급">장기요양 4~5등급</option>
+                <option value="등급 신청전">등급 신청전 (예상)</option>
+              </select>
+              <svg class="w-4 h-4 text-mint-700 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+            </div>
+
+            <div class="relative">
+              <select id="calc-copay-select" onchange="handleCalculatorChange()"
+                      class="touch-target w-full appearance-none pl-3 pr-7 py-2 rounded-xl bg-mint-50/90 border border-mint-200 text-[12px] font-extrabold text-mint-800 focus:outline-none focus:border-mint-600">
+                <option value="0.15" selected>일반 대상자 (15%)</option>
+                <option value="0.09">감경 대상자 (9%)</option>
+                <option value="0.06">감경 대상자 (6%)</option>
+                <option value="0">기초생활수급 (0%)</option>
+              </select>
+              <svg class="w-4 h-4 text-mint-700 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- 모바일 전용 요양등급 기준 빠른 확인 바 -->
+          <div class="md:hidden flex items-center justify-between bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-1.5">
+            <span class="text-[11px] font-semibold text-slate-500">어르신 장기요양등급 기준이 궁금하신가요?</span>
+            <button type="button" onclick="openModal('grade-guide-modal')" class="text-[11px] font-extrabold text-mint-700 hover:underline shrink-0">
+              등급 기준 보기 ›
+            </button>
+          </div>
+
+          <!-- 서비스 유형 필터 탭 + 입소 가능만 보기 토글 -->
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <div id="service-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <button data-stype="전체" class="stype-btn touch-target px-3 py-1.5 rounded-full text-[12px] font-extrabold bg-slate-900 text-white shrink-0 transition">전체</button>
+              <button data-stype="요양원" class="stype-btn touch-target px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-600 shrink-0 transition">요양원</button>
+              <button data-stype="주간보호" class="stype-btn touch-target px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-600 shrink-0 transition">주간보호</button>
+              <button data-stype="방문요양" class="stype-btn touch-target px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-600 shrink-0 transition">방문요양</button>
+            </div>
+
+            <button id="vacancy-only-btn" onclick="toggleVacancyFilter()"
+                    class="touch-target flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-600 shrink-0 transition">
+              <span id="vacancy-only-dot" class="w-2 h-2 rounded-full bg-slate-300"></span>
+              <span>빈자리만</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 검색 결과 요약 및 [목록 뷰 / 지도 뷰] 전환 스위처 -->
+        <div class="px-4 pt-3 pb-1.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p id="search-summary-text" class="text-[12px] font-semibold text-slate-500 truncate">
+              <strong>3등급 · 일반(15%)</strong> 기준 예상 월 납부액
+            </p>
+            <span id="result-count-badge" class="inline-block text-[11px] font-extrabold text-mint-700 mt-0.5">
+              검색결과 0곳
+            </span>
+          </div>
+
+          <div class="inline-flex bg-slate-100 p-1 rounded-xl shrink-0 border border-slate-200/70">
+            <button id="view-btn-list" onclick="switchViewType('list')"
+                    class="px-2.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm text-[11px] font-extrabold flex items-center gap-1 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+              </svg>
+              <span>목록</span>
+            </button>
+            <button id="view-btn-map" onclick="switchViewType('map')"
+                    class="px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-900 text-[11px] font-bold flex items-center gap-1 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+              <span>지도</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- [A] 실시간 검색 결과 목록 뷰 -->
+        <main id="facility-cards-list" class="px-4 pt-1.5 space-y-5 flex-1">
+          <!-- JS 동적 렌더링 -->
+        </main>
+
+        <!-- [B] 인터랙티브 요양기관 지도 뷰 -->
+        <section id="facility-map-view" class="hidden px-4 pt-1.5 flex-1 flex flex-col">
+          <div class="relative w-full h-[460px] rounded-3xl overflow-hidden border border-slate-200 shadow-inner bg-[#EBF3EE]">
+            <svg viewBox="0 0 440 460" class="w-full h-full absolute inset-0 pointer-events-none">
+              <rect width="440" height="460" fill="#EDF4F0" />
+              <path d="M0 0 L88 0 L68 180 L95 340 L52 460 L0 460 Z" fill="#D6ECFA" />
+              <path d="M220 110 Q320 95 440 120 L440 142 Q320 118 220 132 Z" fill="#D6ECFA" />
+              <circle cx="155" cy="195" r="46" fill="#D8EFE2" />
+              <circle cx="335" cy="275" r="54" fill="#D8EFE2" />
+              <path d="M60 85 L420 175" stroke="#FFFFFF" stroke-width="8" />
+              <path d="M120 20 L210 440" stroke="#FFFFFF" stroke-width="8" />
+              <path d="M85 310 L430 250" stroke="#FFFFFF" stroke-width="7" />
+              <path d="M280 20 L360 440" stroke="#FFFFFF" stroke-width="6" />
+              <path d="M60 85 L420 175" stroke="#FCD34D" stroke-width="2" stroke-dasharray="6 4" />
+              <text x="115" y="160" fill="#64748B" font-size="11" font-weight="800">인천 미추홀구</text>
+              <text x="110" y="345" fill="#64748B" font-size="11" font-weight="800">인천 연수구·송도</text>
+              <text x="215" y="255" fill="#64748B" font-size="11" font-weight="800">인천 남동구</text>
+              <text x="335" y="88" fill="#64748B" font-size="11" font-weight="800">서울 강남권</text>
+              <text x="330" y="365" fill="#64748B" font-size="11" font-weight="800">경기 분당권</text>
+            </svg>
+
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none z-10">
+              <span class="bg-white/95 backdrop-blur-sm text-slate-800 text-[11px] font-extrabold px-3 py-1.5 rounded-full shadow-sm border border-slate-200/80">
+                핀을 터치하면 월 본인부담금을 바로 확인합니다
+              </span>
+              <span class="bg-mint-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-sm">
+                ● 입소가능
+              </span>
+            </div>
+
+            <div id="map-pins-layer" class="absolute inset-0"></div>
+            <div id="map-selected-card" class="absolute bottom-3 left-3 right-3 z-20"></div>
+          </div>
+        </section>
+
+        <!-- 하단 플로팅 1:1 비교 바 -->
+        <div id="compare-floating-bar" class="fixed bottom-20 left-1/2 md:left-auto md:translate-x-0 -translate-x-1/2 w-[calc(100%-32px)] max-w-[448px] md:mx-4 z-30 hidden">
+          <div class="bg-slate-900 text-white rounded-2xl px-4 py-3 shadow-2xl flex items-center justify-between border border-slate-700">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span id="compare-count-circle" class="bg-mint-500 text-white text-[12px] font-extrabold w-6 h-6 rounded-full flex items-center justify-center shrink-0">0</span>
+              <div class="truncate">
+                <p class="text-[13px] font-bold leading-tight">선택 기관 1:1 비교하기</p>
+                <p id="compare-names-text" class="text-[11px] text-slate-400 truncate">비교할 기관 2곳을 담아주세요</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 ml-2">
+              <button onclick="clearCompareList()" class="text-[12px] text-slate-400 px-2 py-1.5">초기화</button>
+              <button onclick="openCompareModal()" class="bg-mint-500 hover:bg-mint-600 text-white text-[13px] font-bold px-3.5 py-2 rounded-xl transition">비교하기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- =====================================================================
+           VIEW 2: 원장님 파트너 센터
+           ===================================================================== -->
+      <div id="view-partner" class="hidden flex-1 flex flex-col bg-slate-50/70">
+        <section class="bg-white border-b border-slate-100 px-4 pt-3.5 pb-3.5">
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-[11px] font-bold text-slate-400">관리 중인 내 요양기관 선택</label>
+            <button type="button" onclick="openModal('register-facility-modal')"
+                    class="px-2.5 py-1 rounded-lg bg-mint-600 hover:bg-mint-700 text-white text-[11px] font-extrabold shadow-sm transition">
+              + 새 요양기관 등록
+            </button>
+          </div>
+          <div class="relative mb-3">
+            <select id="partner-facility-select" onchange="changePartnerFacility(this.value)"
+                    class="touch-target w-full appearance-none pl-3.5 pr-9 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[14px] font-extrabold text-slate-900 focus:outline-none focus:border-mint-600">
+            </select>
+            <svg class="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-slate-50 border border-slate-200/70 rounded-2xl p-3">
+              <p class="text-[11px] font-semibold text-slate-500">이번 주 보호자 검색 노출</p>
+              <p class="text-[19px] font-extrabold text-slate-900 mt-0.5"><span id="p-stat-views">482</span><span class="text-[12px] font-semibold text-slate-500 ml-0.5">회</span></p>
+            </div>
+            <div class="bg-mint-50 border border-mint-200/80 rounded-2xl p-3">
+              <p class="text-[11px] font-semibold text-mint-800">실시간 상담 신청 접수</p>
+              <p class="text-[19px] font-extrabold text-mint-700 mt-0.5"><span id="p-stat-consults">0</span><span class="text-[12px] font-semibold text-mint-600 ml-0.5">건</span></p>
+            </div>
+          </div>
+        </section>
+
+        <nav class="sticky top-[105px] z-20 bg-white border-b border-slate-200 grid grid-cols-3 text-[13px] font-bold">
+          <button id="ptab-btn-inbox" onclick="switchPartnerTab('inbox')"
+                  class="touch-target py-3 text-center border-b-2 border-mint-600 text-mint-700 transition">
+            실시간 상담함 <span id="p-inbox-count-pill" class="ml-0.5 text-[11px] bg-mint-100 text-mint-800 px-1.5 py-0.5 rounded-full">0</span>
+          </button>
+          <button id="ptab-btn-cost" onclick="switchPartnerTab('cost')"
+                  class="touch-target py-3 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">
+            빈자리·식대 설정
+          </button>
+          <button id="ptab-btn-photo" onclick="switchPartnerTab('photo')"
+                  class="touch-target py-3 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">
+            식단·생활실 카드
+          </button>
+        </nav>
+
+        <section id="ppanel-inbox" class="p-4 space-y-3 flex-1">
+          <div class="flex items-center justify-between">
+            <h2 class="text-[15px] font-extrabold text-slate-900">보호자 무료 상담 신청 내역</h2>
+            <span class="text-[11px] text-slate-400">보호자 검색창 신청 시 즉시 도착</span>
+          </div>
+          <div id="partner-consults-container" class="space-y-3"></div>
+        </section>
+
+        <section id="ppanel-cost" class="hidden p-4 space-y-4 flex-1">
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-[15px] font-extrabold text-slate-900">현재 입소 가능 (빈자리 있음)</h3>
+                <p class="text-[12px] text-slate-500">보호자 검색 결과 카드에 즉시 표시됩니다.</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="p-input-vacancy" class="sr-only peer" onchange="previewPartnerCost()" />
+                <div class="w-12 h-7 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-mint-600"></div>
+              </label>
+            </div>
+
+            <div id="p-seats-control-row" class="pt-3 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-[13px] font-bold text-slate-700">입소 가능 잔여 석수</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="stepPartnerSeats(-1)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-extrabold text-[16px] text-slate-700">-</button>
+                <span id="p-seats-text" class="w-10 text-center font-extrabold text-[15px] text-slate-900">2석</span>
+                <button type="button" onclick="stepPartnerSeats(1)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-extrabold text-[16px] text-slate-700">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm space-y-3.5">
+            <div>
+              <h3 class="text-[15px] font-extrabold text-slate-900">월 비급여 식대·간식비 설정 (원 단위)</h3>
+              <p class="text-[12px] text-slate-500">저장 즉시 보호자 화면의 월 예상 본인부담금이 재계산됩니다.</p>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <label class="text-[13px] font-semibold text-slate-700">월 식대 (1일 3식)</label>
+                <div class="flex items-center gap-1.5">
+                  <input id="p-input-meal" type="number" step="10000" min="0" oninput="previewPartnerCost()"
+                         class="touch-target w-32 px-3 py-2 text-right font-bold border border-slate-200 rounded-xl text-[14px] focus:outline-none focus:border-mint-600" />
+                  <span class="text-[13px] font-bold text-slate-500">원</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <label class="text-[13px] font-semibold text-slate-700">월 간식비</label>
+                <div class="flex items-center gap-1.5">
+                  <input id="p-input-snack" type="number" step="5000" min="0" oninput="previewPartnerCost()"
+                         class="touch-target w-32 px-3 py-2 text-right font-bold border border-slate-200 rounded-xl text-[14px] focus:outline-none focus:border-mint-600" />
+                  <span class="text-[13px] font-bold text-slate-500">원</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <label class="text-[13px] font-semibold text-slate-700">상급병실료 (선택)</label>
+                <div class="flex items-center gap-1.5">
+                  <input id="p-input-room" type="number" step="10000" min="0" oninput="previewPartnerCost()"
+                         class="touch-target w-32 px-3 py-2 text-right font-bold border border-slate-200 rounded-xl text-[14px] focus:outline-none focus:border-mint-600" />
+                  <span class="text-[13px] font-bold text-slate-500">원</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-mint-50 border border-mint-200 rounded-xl p-3.5">
+              <p class="text-[11px] font-bold text-mint-800 mb-1">보호자 검색 화면 노출 미리보기 (3등급 · 일반 15% 기준)</p>
+              <p class="text-[18px] font-extrabold text-mint-700">
+                월 예상 본인부담금: <span id="p-preview-total">715,000</span>원~
+              </p>
+              <p class="text-[11px] text-mint-700/80 mt-0.5" id="p-preview-breakdown">급여 본인부담 315,000원 + 비급여 합계 400,000원</p>
+            </div>
+
+            <button onclick="savePartnerCostChanges()"
+                    class="touch-target w-full py-3.5 rounded-2xl bg-mint-600 hover:bg-mint-700 text-white font-extrabold text-[15px] shadow-md transition">
+              저장 및 보호자 검색창에 즉시 반영
+            </button>
+          </div>
+        </section>
+
+        <section id="ppanel-photo" class="hidden p-4 space-y-4 flex-1">
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-[15px] font-extrabold text-slate-900">식단·생활실 카드 관리</h3>
+                <p class="text-[12px] text-slate-500">등록된 카드는 보호자 검색 결과 슬라이드에 노출됩니다.</p>
+              </div>
+              <span id="p-cards-count-badge" class="text-[12px] font-bold text-mint-700 bg-mint-50 px-2.5 py-1 rounded-lg">0장</span>
+            </div>
+
+            <div id="p-cards-grid" class="grid grid-cols-2 gap-2.5"></div>
+
+            <div class="pt-3 border-t border-slate-100 space-y-2">
+              <label class="block text-[12px] font-bold text-slate-700">새 식단·시설 카드 추가하기</label>
+              <div class="flex gap-2">
+                <select id="p-new-card-select" class="touch-target flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-[13px] font-bold text-slate-800">
+                  <option value="meal|오늘의 영양 건강식단">오늘의 영양 건강식단</option>
+                  <option value="room|채광 좋은 2인 생활실">채광 좋은 2인 생활실</option>
+                  <option value="rehab|전담 물리·재활 치료실">전담 물리·재활 치료실</option>
+                  <option value="garden|산책 및 인지 힐링라운지">산책 및 인지 힐링라운지</option>
+                </select>
+                <button type="button" onclick="addPartnerVisualCard()"
+                        class="touch-target px-4 py-2 rounded-xl bg-slate-900 text-white text-[13px] font-bold shrink-0">
+                  + 카드 추가
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm space-y-3.5">
+            <div>
+              <label class="block text-[14px] font-extrabold text-slate-900 mb-1.5">원장님 인사말</label>
+              <textarea id="p-input-greeting" rows="3"
+                        class="w-full p-3 rounded-xl border border-slate-200 text-[13px] leading-relaxed focus:outline-none focus:border-mint-600"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-[14px] font-extrabold text-slate-900 mb-1.5">기관 특화 태그 (검색 키워드 연동)</label>
+              <div id="p-tags-selector" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <button onclick="savePartnerPromoChanges()"
+                    class="touch-target w-full py-3.5 rounded-2xl bg-mint-600 hover:bg-mint-700 text-white font-extrabold text-[15px] shadow-md transition">
+              홍보 정보 저장 및 즉시 반영
+            </button>
+          </div>
+        </section>
+      </div>
+
+
+      <!-- 하단 고정 4개 탭 내비게이션 바 -->
+      <nav class="fixed bottom-0 left-1/2 md:left-auto -translate-x-1/2 md:translate-x-0 w-full max-w-[480px] z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/80 grid grid-cols-4 px-1 py-1.5 shadow-[0_-4px_16px_rgba(15,23,42,0.04)]">
+        <button id="nav-tab-home" onclick="handleBottomTab('home')"
+                class="touch-target flex flex-col items-center justify-center gap-0.5 text-mint-600 font-extrabold transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+          <span class="text-[11px]">홈(검색)</span>
+        </button>
+
+        <button id="nav-tab-compare" onclick="handleBottomTab('compare')"
+                class="touch-target flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-slate-900 font-semibold transition relative">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+          </svg>
+          <span class="text-[11px]">맞춤비교</span>
+          <span id="nav-compare-dot" class="hidden absolute top-1.5 right-6 w-2 h-2 rounded-full bg-mint-500"></span>
+        </button>
+
+        <button id="nav-tab-saved" onclick="handleBottomTab('saved')"
+                class="touch-target flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-slate-900 font-semibold transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+          </svg>
+          <span class="text-[11px]">찜목록</span>
+        </button>
+
+        <button id="nav-tab-partner" onclick="handleBottomTab('partner')"
+                class="touch-target flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-slate-900 font-semibold transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.016a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72m-13.5 8.65h3.75a.75.75 0 00.75-.75V13.5a.75.75 0 00-.75-.75H6.75a.75.75 0 00-.75.75v3.75c0 .415.336.75.75.75z" />
+          </svg>
+          <span class="text-[11px]">원장님센터</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+
+  <!-- =========================================================================
+       모달 및 바텀시트 영역
+       ========================================================================= -->
+
+  <!-- 1. 기관 상세 & 투명 비용표 & 인증 후기 바텀시트 -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/40 animate-fade-in" onclick="closeModal('detail-modal')"></div>
+    <div class="relative bg-white w-full max-w-[480px] h-full mx-auto overflow-y-auto pb-28 animate-slide-up shadow-2xl">
+      <div class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-100 px-4 py-3 flex items-center justify-between">
+        <button onclick="closeModal('detail-modal')" class="touch-target p-2 -ml-2 rounded-full hover:bg-slate-100 text-slate-700">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+        <span id="detail-header-name" class="font-extrabold text-[15px] text-slate-900 truncate max-w-[230px]">기관 상세정보</span>
+        <button id="detail-heart-btn" onclick="toggleDetailBookmark()" class="touch-target p-2 -mr-2 rounded-full hover:bg-slate-100 text-slate-500">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="detail-modal-body"></div>
+
+      <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white border-t border-slate-100 px-4 py-3 z-30 flex gap-2">
+        <button onclick="openChecklistModal()"
+                class="touch-target px-3.5 py-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-extrabold text-[13px] shrink-0 transition">
+          입소 체크리스트
+        </button>
+        <button onclick="openConsultModal()"
+                class="touch-target flex-1 py-3.5 rounded-2xl bg-mint-600 hover:bg-mint-700 text-white font-extrabold text-[15px] shadow-lg shadow-mint-600/25 active:scale-[0.99] transition">
+          30초 무료 상담 신청하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 30초 무료 상담 신청 모달 -->
+  <div id="consult-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/50 animate-fade-in" onclick="closeModal('consult-modal')"></div>
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white rounded-t-3xl p-5 animate-slide-up">
+      <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-4"></div>
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-[11px] font-bold text-mint-700 bg-mint-50 px-2.5 py-0.5 rounded-full">회원가입 없는 30초 안심 상담</span>
+        <button onclick="closeModal('consult-modal')" class="text-slate-400 text-[13px] font-bold">닫기</button>
+      </div>
+      <h3 id="consult-target-title" class="text-[18px] font-extrabold text-slate-900 mb-1">기관명</h3>
+      <p class="text-[12px] text-slate-500 mb-4">원장님 파트너 센터로 즉시 접수되어 빈자리와 정확한 월 비용을 안내해 드립니다.</p>
+
+      <form onsubmit="submitConsultRequest(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-[12px] font-bold text-slate-700 mb-1.5">희망 상담 방식</label>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="consultType" value="전화상담" class="peer sr-only" checked />
+              <div class="touch-target flex items-center justify-center rounded-xl border border-slate-200 text-[13px] font-semibold peer-checked:border-mint-600 peer-checked:bg-mint-50 peer-checked:text-mint-800 peer-checked:font-bold">전화상담</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="consultType" value="카카오톡" class="peer sr-only" />
+              <div class="touch-target flex items-center justify-center rounded-xl border border-slate-200 text-[13px] font-semibold peer-checked:border-mint-600 peer-checked:bg-mint-50 peer-checked:text-mint-800 peer-checked:font-bold">카카오톡</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="consultType" value="방문예약" class="peer sr-only" />
+              <div class="touch-target flex items-center justify-center rounded-xl border border-slate-200 text-[13px] font-semibold peer-checked:border-mint-600 peer-checked:bg-mint-50 peer-checked:text-mint-800 peer-checked:font-bold">방문예약</div>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[12px] font-bold text-slate-700 mb-1.5">어르신 성함 및 연세</label>
+          <input id="consult-elder-name" type="text" required placeholder="예: 김*순 어르신 (82세)"
+                 class="touch-target w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-[14px] focus:outline-none focus:border-mint-600" />
+        </div>
+
+        <div>
+          <label class="block text-[12px] font-bold text-slate-700 mb-1.5">보호자 연락처</label>
+          <input id="consult-guardian-phone" type="tel" required placeholder="010-1234-5678"
+                 class="touch-target w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-[15px] font-semibold focus:outline-none focus:border-mint-600" />
+        </div>
+
+        <button type="submit"
+                class="touch-target w-full py-3.5 rounded-2xl bg-mint-600 hover:bg-mint-700 text-white font-extrabold text-[15px] shadow-md transition">
+          무료 상담 신청 완료하기
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. 1:1 기관 비교표 모달 -->
+  <div id="compare-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/50 animate-fade-in" onclick="closeModal('compare-modal')"></div>
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white rounded-t-3xl p-5 animate-slide-up max-h-[85vh] overflow-y-auto">
+      <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-4"></div>
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-[17px] font-extrabold text-slate-900">선택 기관 1:1 한눈에 비교</h3>
+        <button onclick="closeModal('compare-modal')" class="text-slate-400 text-[13px] font-bold">닫기</button>
+      </div>
+      <div id="compare-table-container"></div>
+    </div>
+  </div>
+
+  <!-- 4. 입소 준비 체크리스트 모달 -->
+  <div id="checklist-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/50 animate-fade-in" onclick="closeModal('checklist-modal')"></div>
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white rounded-t-3xl p-5 animate-slide-up max-h-[88vh] overflow-y-auto">
+      <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-4"></div>
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-[11px] font-extrabold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">보호자 입소 준비 도우미</span>
+        <button onclick="closeModal('checklist-modal')" class="text-slate-400 text-[13px] font-bold">닫기</button>
+      </div>
+      <h3 class="text-[18px] font-extrabold text-slate-900 mb-1">요양원 입소 필수 서류·준비물 체크리스트</h3>
+      <p class="text-[12px] text-slate-500 mb-4">체크하신 항목은 브라우저에 자동 저장되어 상담 및 입소 날까지 이어서 확인하실 수 있습니다.</p>
+
+      <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 mb-4">
+        <div class="flex items-center justify-between text-[12px] font-extrabold mb-1.5">
+          <span class="text-slate-700">입소 준비 완료율</span>
+          <span id="checklist-modal-percent" class="text-mint-700">0% (0/7)</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="checklist-modal-bar" class="h-full bg-mint-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="checklist-items-container" class="space-y-2.5 mb-4"></div>
+
+      <div class="flex gap-2">
+        <button type="button" onclick="resetChecklistItems()"
+                class="touch-target px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-[12px] font-bold">
+          체크 초기화
+        </button>
+        <button type="button" onclick="closeModal('checklist-modal')"
+                class="touch-target flex-1 py-3 rounded-xl bg-mint-600 hover:bg-mint-700 text-white text-[14px] font-extrabold">
+          확인 완료
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 새 요양기관 등록 폼 모달 -->
+  <div id="register-facility-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/50 animate-fade-in" onclick="closeModal('register-facility-modal')"></div>
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white rounded-t-3xl p-5 animate-slide-up max-h-[90vh] overflow-y-auto">
+      <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-4"></div>
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-[11px] font-extrabold text-mint-700 bg-mint-50 px-2.5 py-0.5 rounded-full">원장님 파트너 신규 입점</span>
+        <button onclick="closeModal('register-facility-modal')" class="text-slate-400 text-[13px] font-bold">닫기</button>
+      </div>
+      <h3 class="text-[18px] font-extrabold text-slate-900 mb-1">새 요양기관 등록하기</h3>
+      <p class="text-[12px] text-slate-500 mb-4">등록 즉시 보호자 검색 결과 목록과 지도 뷰에 실시간으로 노출됩니다.</p>
+
+      <form onsubmit="submitNewFacility(event)" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[12px] font-bold text-slate-700 mb-1">기관 유형 *</label>
+            <select id="reg-service-type" class="touch-target w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[13px] font-bold">
+              <option value="요양원">요양원</option>
+              <option value="주간보호">주간보호</option>
+              <option value="방문요양">방문요양</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[12px] font-bold text-slate-700 mb-1">공단 평가 등급 *</label>
+            <select id="reg-nhis-grade" class="touch-target w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[13px] font-bold">
+              <option value="공단 A등급">공단 A등급 (최우수)</option>
+              <option value="공단 B등급">공단 B등급 (우수)</option>
+              <option value="신규설립기관">신규설립기관</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[12px] font-bold text-slate-700 mb-1">요양기관명 *</label>
+          <input id="reg-name" type="text" required placeholder="예: 미추홀 행복노인요양원"
+                 class="touch-target w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-[14px] font-bold focus:outline-none focus:border-mint-600" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[12px] font-bold text-slate-700 mb-1">시·군·구 지역명 *</label>
+            <input id="reg-region" type="text" required placeholder="예: 인천 미추홀구"
+                   class="touch-target w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-[13px] focus:outline-none focus:border-mint-600" />
+          </div>
+          <div>
+            <label class="block text-[12px] font-bold text-slate-700 mb-1">입소 가능 잔여 석수 *</label>
+            <input id="reg-seats" type="number" min="0" max="50" value="3" required
+                   class="touch-target w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-[13px] font-bold focus:outline-none focus:border-mint-600" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[12px] font-bold text-slate-700 mb-1">상세 도로명 주소 *</label>
+          <input id="reg-address" type="text" required placeholder="예: 인천광역시 미추홀구 경원대로 845"
+                 class="touch-target w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-[13px] focus:outline-none focus:border-mint-600" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[12px] font-bold text-slate-700 mb-1">월 식대 (1일 3식, 원)</label>
+            <input id="reg-meal" type="number" step="10000" min="0" value="340000" required
+                   class="touch-target w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-[13px] font-bold focus:outline-none focus:border-mint-600" />
+          </div>
+          <div>
+            <label class="block text-[12px] font-bold text-slate-700 mb-1">월 간식비 (원)</label>
+            <input id="reg-snack" type="number" step="5000" min="0" value="50000" required
+                   class="touch-target w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-[13px] font-bold focus:outline-none focus:border-mint-600" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[12px] font-bold text-slate-700 mb-1.5">기관 특화 키워드 선택</label>
+          <div id="reg-tags-box" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- 다중 사진 첨부 영역 -->
+        <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <label class="block text-[12px] font-extrabold text-slate-800">식단·생활실·시설 사진 첨부 (최대 6장)</label>
+              <p class="text-[11px] text-slate-500">첨부한 사진이 보호자 검색 카드와 상세 슬라이드에 즉시 노출됩니다.</p>
+            </div>
+            <span id="reg-photo-count" class="text-[11px] font-extrabold text-mint-700 bg-mint-50 px-2 py-0.5 rounded-full">0 / 6장</span>
+          </div>
+
+          <div class="flex gap-2">
+            <label class="touch-target flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[12px] font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition">
+              <span>+ 사진 파일 첨부</span>
+              <input id="reg-photo-file-input" type="file" accept="image/*" multiple onchange="handleRegPhotoFiles(event)" class="hidden" />
+            </label>
+            <button type="button" onclick="addRegSamplePhotoCard()"
+                    class="touch-target px-3 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-[11px] font-bold shrink-0">
+              샘플 카드 추가
+            </button>
+          </div>
+
+          <div id="reg-photo-preview-grid" class="grid grid-cols-2 gap-2"></div>
+        </div>
+
+        <div>
+          <label class="block text-[12px] font-bold text-slate-700 mb-1">원장님 인사말 *</label>
+          <textarea id="reg-greeting" rows="2" required placeholder="보호자분들께 전하는 기관 소개 및 돌봄 철학을 적어주세요."
+                    class="w-full p-3 rounded-xl border border-slate-200 text-[13px] focus:outline-none focus:border-mint-600">어르신을 내 부모님처럼 정성껏 모시는 따뜻한 보금자리입니다. 투명한 비용 안내와 맞춤형 재활·영양 케어를 약속드립니다.</textarea>
+        </div>
+
+        <button type="submit"
+                class="touch-target w-full py-3.5 rounded-2xl bg-mint-600 hover:bg-mint-700 text-white font-extrabold text-[15px] shadow-md transition">
+          요양기관 등록 및 검색창에 즉시 게시
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. 장기요양등급 상세 안내 모달 -->
+  <div id="grade-guide-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/50 animate-fade-in" onclick="closeModal('grade-guide-modal')"></div>
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white rounded-t-3xl p-5 animate-slide-up max-h-[90vh] overflow-y-auto">
+      <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-4"></div>
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-[11px] font-extrabold text-mint-700 bg-mint-50 border border-mint-200 px-2.5 py-0.5 rounded-full">국민건강보험공단 기준</span>
+        <button onclick="closeModal('grade-guide-modal')" class="text-slate-400 text-[13px] font-bold">닫기</button>
+      </div>
+      <h3 class="text-[19px] font-extrabold text-slate-900 mb-1">장기요양등급 판정 기준 및 지원 안내</h3>
+      <p class="text-[12px] text-slate-500 mb-4 leading-relaxed">
+        65세 이상 노인 또는 65세 미만 노인성 질병(치매·뇌혈관질환 등)을 가진 분 중 6개월 이상 혼자서 일상생활이 어려운 경우 등급 판정을 받으실 수 있습니다.
+      </p>
+
+      <div class="space-y-2.5 mb-5">
+        <h4 class="text-[13px] font-extrabold text-slate-800">① 등급별 판정 기준(인정점수) 및 이용 가능 서비스</h4>
+
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[13px] font-extrabold text-mint-700">1등급 (최중증 · 95점 이상)</span>
+            <span class="text-[11px] font-bold bg-mint-100 text-mint-800 px-2 py-0.5 rounded-md">시설급여(요양원) 가능</span>
+          </div>
+          <p class="text-[12px] text-slate-600 leading-relaxed">
+            일상생활에서 전적으로 다른 사람의 도움이 필요한 상태 (와상 상태, 전적인 식사·배설·이동 보조 필요).
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[13px] font-extrabold text-mint-700">2등급 (중증 · 75점~95점 미만)</span>
+            <span class="text-[11px] font-bold bg-mint-100 text-mint-800 px-2 py-0.5 rounded-md">시설급여(요양원) 가능</span>
+          </div>
+          <p class="text-[12px] text-slate-600 leading-relaxed">
+            일상생활에서 상당 부분 다른 사람의 도움이 필요한 상태 (휠체어 이동, 식사·옷 갈아입기 상당 보조 필요).
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[13px] font-extrabold text-slate-900">3등급 (중등증 · 60점~75점 미만)</span>
+            <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md">재가급여 · 조건부 시설급여</span>
+          </div>
+          <p class="text-[12px] text-slate-600 leading-relaxed">
+            일상생활에서 부분적으로 다른 사람의 도움이 필요한 상태. 주간보호·방문요양 우선 이용 및 가정 돌봄 불가 사유 인정 시 요양원 입소 가능.
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[13px] font-extrabold text-slate-900">4등급 (경증 · 51점~60점 미만)</span>
+            <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md">주간보호 · 방문요양 중심</span>
+          </div>
+          <p class="text-[12px] text-slate-600 leading-relaxed">
+            일상생활에서 일정 부분 다른 사람의 도움이 필요한 상태로 주간보호센터, 방문요양, 방문간호, 복지용구 서비스를 이용할 수 있습니다.
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[13px] font-extrabold text-slate-900">5등급 (45점~51점 미만) · 인지지원등급 (45점 미만)</span>
+            <span class="text-[11px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-md">치매 특화 급여</span>
+          </div>
+          <p class="text-[12px] text-slate-600 leading-relaxed">
+            치매(의사소견서 치매 상병 기재) 어르신을 위한 등급으로, 주간보호센터 인지 프로그램 및 치매전담 방문요양을 지원받습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-mint-50/80 border border-mint-200 rounded-2xl p-4 mb-5">
+        <h4 class="text-[13px] font-extrabold text-mint-900 mb-2">② 대상자별 급여 본인부담률 (비급여 식대·간식비 별도)</h4>
+        <div class="grid grid-cols-2 gap-2 text-[12px]">
+          <div class="bg-white rounded-xl p-2.5 border border-mint-100">
+            <p class="font-extrabold text-slate-800">일반 대상자</p>
+            <p class="text-mint-700 font-black text-[14px] mt-0.5">15% <span class="text-[11px] font-medium text-slate-400">(시설 20%)</span></p>
+          </div>
+          <div class="bg-white rounded-xl p-2.5 border border-mint-100">
+            <p class="font-extrabold text-slate-800">감경 대상자 (건보료 기준)</p>
+            <p class="text-mint-700 font-black text-[14px] mt-0.5">6% 또는 9% <span class="text-[11px] font-medium text-slate-400">(40~60% 감경)</span></p>
+          </div>
+          <div class="bg-white rounded-xl p-2.5 border border-mint-100">
+            <p class="font-extrabold text-slate-800">의료급여 수급권자</p>
+            <p class="text-mint-700 font-black text-[14px] mt-0.5">6% <span class="text-[11px] font-medium text-slate-400">(60% 감경)</span></p>
+          </div>
+          <div class="bg-white rounded-xl p-2.5 border border-mint-100">
+            <p class="font-extrabold text-slate-800">기초생활수급자</p>
+            <p class="text-mint-700 font-black text-[14px] mt-0.5">0% <span class="text-[11px] font-medium text-slate-400">(전액 면제)</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 text-white rounded-2xl p-4 mb-4">
+        <h4 class="text-[13px] font-extrabold text-mint-300 mb-2">③ 장기요양등급 신청 절차 (평균 30일 소요)</h4>
+        <ol class="text-[12px] text-slate-300 space-y-1.5 list-decimal list-inside">
+          <li>국민건강보험공단 지사 방문·우편·인터넷(<span class="text-white font-bold">The건강보험</span>) 신청</li>
+          <li>공단 직원의 어르신 댁 방문 인정조사 (신체·인지·행동변화 52개 항목)</li>
+          <li>의사소견서 제출 및 등급판정위원회 심의 후 <span class="text-white font-bold">장기요양인정서</span> 발급</li>
+        </ol>
+      </div>
+
+      <button type="button" onclick="closeModal('grade-guide-modal')"
+              class="touch-target w-full py-3.5 rounded-2xl bg-mint-600 hover:bg-mint-700 text-white font-extrabold text-[14px]">
+        내용 확인 및 닫기
+      </button>
+    </div>
+  </div>
+
+  <!-- 토스트 메시지 -->
+  <div id="toast-message" class="fixed top-28 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 text-white text-[12px] font-bold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap">
+    알림
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 깨지지 않는 자체 SVG 일러스트 및 첨부 사진 카드 빌더
+    // =========================================================================
+    function renderVisualSvgCard(theme, caption, imageUrl = '') {
+      const safeCaption = escapeHtml(caption || '시설 안내 사진');
+      if (imageUrl) {
+        return `
+          <div class="relative w-full h-44 shrink-0 snap-center overflow-hidden bg-slate-100 select-none">
+            <img src="${imageUrl}" alt="${safeCaption}" class="w-full h-full object-cover" />
+            <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>
+            <span class="absolute bottom-2.5 left-2.5 bg-slate-900/80 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
+              ${safeCaption}
+            </span>
+          </div>
+        `;
+      }
+
+      const cardTemplates = {
+        meal: {
+          gradient: 'from-amber-50 via-orange-50 to-emerald-50',
+          svg: `
+            <svg viewBox="0 0 320 150" class="w-full h-full">
+              <rect width="320" height="150" fill="#FFFBEB"/>
+              <circle cx="272" cy="28" r="42" fill="#FEF3C7" opacity="0.8"/>
+              <rect x="48" y="24" width="224" height="102" rx="14" fill="#D97706" opacity="0.16"/>
+              <rect x="52" y="28" width="216" height="94" rx="12" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+              <circle cx="105" cy="88" r="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+              <circle cx="105" cy="88" r="17" fill="#F8FAFC"/>
+              <circle cx="165" cy="88" r="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+              <circle cx="165" cy="88" r="18" fill="#F59E0B" opacity="0.35"/>
+              <rect x="82" y="38" width="44" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+              <circle cx="104" cy="49" r="6" fill="#10B981"/>
+              <rect x="136" y="38" width="44" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+              <circle cx="158" cy="49" r="6" fill="#EF4444" opacity="0.8"/>
+              <rect x="190" y="38" width="56" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+              <ellipse cx="218" cy="49" rx="14" ry="5" fill="#F59E0B"/>
+            </svg>`
+        },
+        room: {
+          gradient: 'from-emerald-50 via-teal-50 to-slate-50',
+          svg: `
+            <svg viewBox="0 0 320 150" class="w-full h-full">
+              <rect width="320" height="150" fill="#F0FDF4"/>
+              <rect x="175" y="18" width="105" height="68" rx="8" fill="#E0F2FE" stroke="#94A3B8" stroke-width="2.5"/>
+              <line x1="227" y1="18" x2="227" y2="86" stroke="#94A3B8" stroke-width="2"/>
+              <line x1="175" y1="52" x2="280" y2="52" stroke="#94A3B8" stroke-width="2"/>
+              <circle cx="255" cy="35" r="10" fill="#FDE047"/>
+              <rect x="38" y="62" width="125" height="64" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+              <rect x="38" y="52" width="16" height="78" rx="4" fill="#047857"/>
+              <rect x="58" y="68" width="26" height="16" rx="5" fill="#D1FAE5"/>
+              <rect x="88" y="64" width="72" height="60" rx="6" fill="#A7F3D0" opacity="0.65"/>
+              <circle cx="253" cy="94" r="14" fill="#10B981"/>
+            </svg>`
+        },
+        rehab: {
+          gradient: 'from-sky-50 via-emerald-50 to-indigo-50',
+          svg: `
+            <svg viewBox="0 0 320 150" class="w-full h-full">
+              <rect width="320" height="150" fill="#F0F9FF"/>
+              <line x1="55" y1="125" x2="55" y2="62" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+              <line x1="175" y1="125" x2="175" y2="62" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+              <line x1="45" y1="66" x2="185" y2="66" stroke="#0284C7" stroke-width="5" stroke-linecap="round"/>
+              <line x1="65" y1="78" x2="205" y2="78" stroke="#10B981" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="252" cy="98" r="24" fill="#34D399" opacity="0.85"/>
+              <rect x="40" y="126" width="240" height="8" rx="4" fill="#BAE6FD"/>
+            </svg>`
+        },
+        garden: {
+          gradient: 'from-emerald-50 via-lime-50 to-teal-50',
+          svg: `
+            <svg viewBox="0 0 320 150" class="w-full h-full">
+              <rect width="320" height="150" fill="#ECFDF5"/>
+              <circle cx="65" cy="36" r="16" fill="#FDE047"/>
+              <path d="M0 115 Q160 95 320 115 L320 150 L0 150 Z" fill="#A7F3D0"/>
+              <rect x="225" y="75" width="10" height="42" fill="#92400E"/>
+              <circle cx="230" cy="60" r="28" fill="#10B981"/>
+              <rect x="95" y="92" width="76" height="8" rx="3" fill="#B45309"/>
+            </svg>`
+        }
+      };
+
+      const item = cardTemplates[theme] || cardTemplates.room;
+      return `
+        <div class="relative w-full h-44 shrink-0 snap-center overflow-hidden bg-gradient-to-br ${item.gradient} select-none">
+          ${item.svg}
+          <span class="absolute bottom-2.5 left-2.5 bg-slate-900/75 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
+            ${safeCaption}
+          </span>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 2. 데이터베이스 및 입소 체크리스트 시드 데이터
+    // =========================================================================
+    const DB_KEY = 'ssums_realtime_search_db_v3';
+
+    const ALL_SPECIALTY_TAGS = [
+      '#재활특화', '#간호사상주', '#영양맞춤식단', '#치매전담케어',
+      '#24시간면회', '#집앞안전송영', '#촉탁의주2회', '#도심형요양'
+    ];
+
+    const DEFAULT_CHECKLIST = [
+      { id: 'CHK_1', title: '장기요양인정서 및 표준장기요양이용계획서', desc: '국민건강보험공단 발급 서류 (등급 확인 필수)', done: true },
+      { id: 'CHK_2', title: '입소용 건강진단서 (전염성 질환 검사 포함)', desc: '결핵, B형간염, 피부질환 등 입소 1개월 이내 발급본', done: false },
+      { id: 'CHK_3', title: '현재 복용 중인 약 및 처방전·의사소견서', desc: '복용 시간과 용량이 적힌 약봉투 또는 처방전 지참', done: false },
+      { id: 'CHK_4', title: '어르신 신분증 및 주보호자 신분증·도장', desc: '입소 계약서 작성 및 본인 확인용', done: false },
+      { id: 'CHK_5', title: '가족관계증명서 및 주민등록등본 (각 1통)', desc: '보호자 관계 확인 및 기초생활·감경 대상 확인', done: false },
+      { id: 'CHK_6', title: '어르신 개인 물품 (여벌 옷, 미끄럼방지 실내화)', desc: '이름표(네임펜) 표기 권장, 개인 세면도구', done: false },
+      { id: 'CHK_7', title: '월 예상 본인부담금 및 비급여 식대·간식비 최종 확인', desc: '썸스 상세 페이지에서 급여+비급여 합계 사전 비교', done: false }
+    ];
+
+    const SEED_DATABASE = {
+      bookmarkedIds: ['FAC_01', 'FAC_04'],
+      checklist: DEFAULT_CHECKLIST,
+      facilities: [
+        {
+          id: 'FAC_01',
+          name: '천사의집노인요양원',
+          region: '인천 미추홀구',
+          address: '인천광역시 미추홀구 문학동 371-11',
+          serviceType: '요양원',
+          nhisGrade: '공단 A등급',
+          isPartner: true,
+          vacancy: true,
+          remainingSeats: 2,
+          mealFee: 340000,
+          snackFee: 50000,
+          roomFee: 0,
+          views: 512,
+          mapX: 34,
+          mapY: 42,
+          greeting: '인천 미추홀구 문학동에 위치한 따뜻한 보금자리입니다. 내 부모님을 모시는 정성으로 매일 신선한 영양식과 세심한 간호 돌봄을 제공합니다.',
+          tags: ['#간호사상주', '#영양맞춤식단', '#치매전담케어'],
+          photos: [
+            { theme: 'meal', caption: '오늘의 영양 건강식단' },
+            { theme: 'room', caption: '채광 좋은 생활실' },
+            { theme: 'garden', caption: '문학산 인근 힐링라운지' }
+          ],
+          reviews: [
+            {
+              id: 'R_101',
+              author: '김*연 보호자 (딸)',
+              badge: '급여명세서 인증',
+              rating: 4.8,
+              date: '2026.11 인증',
+              text: '방문할 때마다 선생님들이 어르신 한 분 한 분 따뜻하게 챙겨주셔서 정말 감사합니다. 식단도 정갈하고 냄새 없이 쾌적해요.'
+            }
+          ]
+        },
+        {
+          id: 'FAC_02',
+          name: '해오름요양원',
+          region: '인천 연수구',
+          address: '인천광역시 연수구 예술로22번길 76',
+          serviceType: '요양원',
+          nhisGrade: '공단 A등급',
+          isPartner: true,
+          vacancy: true,
+          remainingSeats: 3,
+          mealFee: 350000,
+          snackFee: 50000,
+          roomFee: 0,
+          views: 468,
+          mapX: 36,
+          mapY: 64,
+          greeting: '접근성 좋은 도심형 요양시설 해오름요양원입니다. 전문 물리치료사의 맞춤형 재활 운동과 쾌적한 생활 환경을 약속드립니다.',
+          tags: ['#재활특화', '#도심형요양', '#영양맞춤식단'],
+          photos: [
+            { theme: 'rehab', caption: '전담 물리·재활 치료실' },
+            { theme: 'room', caption: '쾌적한 2인 생활실' }
+          ],
+          reviews: [
+            {
+              id: 'R_201',
+              author: '박*미 보호자 (며느리)',
+              badge: '급여명세서 인증',
+              rating: 4.7,
+              date: '2026.11 인증',
+              text: '도심에 위치해 퇴근길에 자주 들를 수 있어 좋고, 재활 프로그램을 꾸준히 받으시면서 어머님 보행이 훨씬 안정되셨습니다.'
+            }
+          ]
+        },
+        {
+          id: 'FAC_03',
+          name: '인하요양원',
+          region: '인천 미추홀구',
+          address: '인천광역시 미추홀구 학익2동 4-16',
+          serviceType: '요양원',
+          nhisGrade: '공단 A등급',
+          isPartner: true,
+          vacancy: true,
+          remainingSeats: 1,
+          mealFee: 330000,
+          snackFee: 45000,
+          roomFee: 0,
+          views: 430,
+          mapX: 25,
+          mapY: 34,
+          greeting: '학익동에 위치한 체계적인 건강 관리 중심 요양원입니다. 전담 간호 인력과 정기 촉탁의 진료로 어르신의 건강을 빈틈없이 살핍니다.',
+          tags: ['#간호사상주', '#촉탁의주2회', '#재활특화'],
+          photos: [
+            { theme: 'room', caption: '청결한 어르신 생활실' },
+            { theme: 'meal', caption: '저염 맞춤형 건강식' }
+          ],
+          reviews: [
+            {
+              id: 'R_301',
+              author: '정*수 보호자 (아들)',
+              badge: '장기요양인정서 인증',
+              rating: 4.6,
+              date: '2026.10 인증',
+              text: '학익동 인근에서 여러 곳을 비교해 보고 선택했는데, 직원분들의 전문성과 청결도가 매우 뛰어납니다.'
+            }
+          ]
+        },
+        {
+          id: 'FAC_04',
+          name: '송도요양원',
+          region: '인천 연수구',
+          address: '인천광역시 연수구 동춘동 53-3',
+          serviceType: '요양원',
+          nhisGrade: '공단 A등급',
+          isPartner: true,
+          vacancy: true,
+          remainingSeats: 4,
+          mealFee: 360000,
+          snackFee: 50000,
+          roomFee: 0,
+          views: 540,
+          mapX: 28,
+          mapY: 75,
+          greeting: '송도·동춘 생활권의 24시간 연중무휴 안심 케어 요양원입니다. 언제든 편하게 소통하실 수 있도록 보호자 안심 알림을 운영합니다.',
+          tags: ['#24시간면회', '#간호사상주', '#영양맞춤식단'],
+          photos: [
+            { theme: 'meal', caption: '오늘의 특식 건강식단' },
+            { theme: 'rehab', caption: '맞춤형 인지·재활실' }
+          ],
+          reviews: [
+            {
+              id: 'R_401',
+              author: '최*영 보호자 (딸)',
+              badge: '급여명세서 인증',
+              rating: 4.9,
+              date: '2026.11 인증',
+              text: '연중무휴로 언제든 면회 및 소통이 열려 있어 가족들 모두 마음이 놓입니다. 식사도 매번 맛있게 드세요.'
+            }
+          ]
+        },
+        {
+          id: 'FAC_05',
+          name: '에벤에셀요양원',
+          region: '인천 미추홀구',
+          address: '인천광역시 미추홀구 용현동 614-12',
+          serviceType: '요양원',
+          nhisGrade: '공단 A등급',
+          isPartner: true,
+          vacancy: false,
+          remainingSeats: 0,
+          mealFee: 330000,
+          snackFee: 50000,
+          roomFee: 0,
+          views: 395,
+          mapX: 24,
+          mapY: 50,
+          greeting: '용현동 지역 보호자분들이 신뢰하는 치매·인지 케어 특화 요양기관입니다. 가족 같은 따뜻함으로 어르신의 일상을 함께합니다.',
+          tags: ['#치매전담케어', '#영양맞춤식단', '#간호사상주'],
+          photos: [
+            { theme: 'garden', caption: '인지 힐링 프로그램' },
+            { theme: 'room', caption: '아늑한 생활실' }
+          ],
+          reviews: [
+            {
+              id: 'R_501',
+              author: '한*주 보호자 (딸)',
+              badge: '급여명세서 인증',
+              rating: 4.8,
+              date: '2026.10 인증',
+              text: '치매 어르신 케어 노하우가 정말 뛰어나십니다. 정원 만석이라 대기 걸고 입소했는데 기다린 보람이 있어요.'
+            }
+          ]
+        },
+        {
+          id: 'FAC_06',
+          name: '사랑실버요양원',
+          region: '인천 남동구',
+          address: '인천광역시 남동구 인주대로 582',
+          serviceType: '요양원',
+          nhisGrade: '공단 A등급',
+          isPartner: true,
+          vacancy: true,
+          remainingSeats: 2,
+          mealFee: 350000,
+          snackFee: 50000,
+          roomFee: 0,
+          views: 490,
+          mapX: 54,
+          mapY: 48,
+          greeting: '인천 남동구 구월동 인근의 정직한 요양원입니다. 매일 조리하는 저염 건강식과 전담 물리치료 재활 프로그램을 운영합니다.',
+          tags: ['#재활특화', '#영양맞춤식단', '#간호사상주'],
+          photos: [
+            { theme: 'meal', caption: '오늘의 영양식단' },
+            { theme: 'rehab', caption: '전담 재활 프로그램' }
+          ],
+          reviews: [
+            {
+              id: 'R_601',
+              author: '오*진 보호자 (아들)',
+              badge: '급여명세서 인증',
+              rating: 4.9,
+              date: '2026.11 인증',
+              text: '급여와 비급여 비용이 홈페이지에 나온 그대로 투명하고, 식단이 정말 훌륭합니다.'
+            }
+          ]
+        },
+        {
+          id: 'FAC_07',
+          name: '구월 효도어르신 주간보호센터',
+          region: '인천 남동구',
+          address: '인천광역시 남동구 구월남로 145',
+          serviceType: '주간보호',
+          nhisGrade: '공단 A등급',
+          isPartner: true,
+          vacancy: true,
+          remainingSeats: 5,
+          mealFee: 120000,
+          snackFee: 30000,
+          roomFee: 0,
+          views: 340,
+          mapX: 58,
+          mapY: 60,
+          greeting: '아침 8시 30분부터 저녁 6시까지 집 앞 안전 송영 차량으로 모시며, 인지 미술·음악 치료와 맛있는 점심·간식을 제공합니다.',
+          tags: ['#집앞안전송영', '#치매전담케어', '#영양맞춤식단'],
+          photos: [
+            { theme: 'garden', caption: '인지 미술·음악 치료' },
+            { theme: 'meal', caption: '점심 특식 및 수제간식' }
+          ],
+          reviews: [
+            {
+              id: 'R_701',
+              author: '송*희 보호자 (며느리)',
+              badge: '급여명세서 인증',
+              rating: 4.9,
+              date: '2026.11 인증',
+              text: '송영 선생님들이 너무 친절하시고 어머님이 매일 센터 가는 시간을 즐거워하십니다.'
+            }
+          ]
+        },
+        {
+          id: 'FAC_08',
+          name: '대치 노블레스 시니어케어',
+          region: '서울 강남구',
+          address: '서울특별시 강남구 삼성로 212',
+          serviceType: '요양원',
+          nhisGrade: '공단 A등급',
+          isPartner: true,
+          vacancy: true,
+          remainingSeats: 1,
+          mealFee: 400000,
+          snackFee: 60000,
+          roomFee: 0,
+          views: 560,
+          mapX: 78,
+          mapY: 26,
+          greeting: '서울 강남구 대학병원 인접 프리미엄 요양원입니다. 전문 간호 인력과 전담 재활 치료팀이 24시간 세심하게 케어합니다.',
+          tags: ['#간호사상주', '#재활특화', '#도심형요양'],
+          photos: [
+            { theme: 'room', caption: '프리미엄 1~2인 생활실' },
+            { theme: 'meal', caption: '맞춤형 건강 식단' }
+          ],
+          reviews: [
+            {
+              id: 'R_801',
+              author: '강*민 보호자 (딸)',
+              badge: '장기요양인정서 인증',
+              rating: 4.9,
+              date: '2026.11 인증',
+              text: '강남권에서 의료 연계와 시설 청결도 모두 최고 수준입니다.'
+            }
+          ]
+        },
+        {
+          id: 'FAC_09',
+          name: '분당 탄천숲 방문요양센터',
+          region: '경기 분당구',
+          address: '경기도 성남시 분당구 정자로 118',
+          serviceType: '방문요양',
+          nhisGrade: '공단 A등급',
+          isPartner: true,
+          vacancy: true,
+          remainingSeats: 6,
+          mealFee: 0,
+          snackFee: 0,
+          roomFee: 0,
+          views: 315,
+          mapX: 76,
+          mapY: 72,
+          greeting: '경기 분당구 전역 어르신 댁으로 경력 5년 이상 베테랑 요양보호사가 방문하여 식사, 위생, 병원 동행을 정성껏 도와드립니다.',
+          tags: ['#치매전담케어', '#간호사상주'],
+          photos: [
+            { theme: 'room', caption: '1:1 맞춤형 가정 방문 돌봄' }
+          ],
+          reviews: [
+            {
+              id: 'R_901',
+              author: '윤*호 보호자 (아들)',
+              badge: '급여명세서 인증',
+              rating: 5.0,
+              date: '2026.11 인증',
+              text: '어머니 성향에 딱 맞는 요양보호사 선생님을 매칭해 주셔서 가족 모두가 안심하고 있습니다.'
+            }
+          ]
+        }
+      ],
+      consultations: [
+        {
+          id: 'CS_101',
+          facilityId: 'FAC_01',
+          elderName: '김*순 어르신 (82세)',
+          guardianPhone: '010-4829-****',
+          type: '방문예약',
+          status: '신규접수',
+          timeAgo: '방금 전'
+        },
+        {
+          id: 'CS_102',
+          facilityId: 'FAC_01',
+          elderName: '박*철 어르신 (79세)',
+          guardianPhone: '010-9102-****',
+          type: '전화상담',
+          status: '방문예약',
+          timeAgo: '1시간 전'
+        }
+      ]
+    };
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (!raw) {
+          localStorage.setItem(DB_KEY, JSON.stringify(SEED_DATABASE));
+          return JSON.parse(JSON.stringify(SEED_DATABASE));
+        }
+        const parsed = JSON.parse(raw);
+        if (!parsed.checklist) parsed.checklist = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+        return parsed;
+      } catch (e) {
+        return JSON.parse(JSON.stringify(SEED_DATABASE));
+      }
+    }
+
+    function saveDB(db) {
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+      syncGlobalBadges();
+    }
+
+    // =========================================================================
+    // 3. 실시간 검색, 지도 뷰, 프로모션 배너 상태 관리
+    // =========================================================================
+    let appState = {
+      mode: 'guardian',        // 'guardian' | 'partner'
+      bottomTab: 'home',       // 'home' | 'compare' | 'saved' | 'partner'
+      viewType: 'list',        // 'list' | 'map'
+      selectedMapId: 'FAC_01',
+      searchQuery: '',
+      serviceType: '전체',
+      vacancyOnly: false,
+      grade: '3등급',
+      copayRate: 0.15,
+      compareIds: [],
+      activeDetailId: null,
+      partnerFacilityId: 'FAC_01',
+      partnerTab: 'inbox',
+      promoIndex: 0
+    };
+
+    const PROMO_BANNERS = [
+      {
+        badge: '원장님 파트너 모집',
+        title: '공실 걱정 끝! 원장님이 직접\n빈자리와 식단을 홍보하세요',
+        desc: '기관을 무료로 등록하고 잔여 석수와 식단 카드를 올리면 보호자의 30초 무료 상담 신청이 원장님 센터로 즉시 도착합니다.',
+        cta: '원장님 기관 무료 등록 →',
+        action: () => openModal('register-facility-modal')
+      },
+      {
+        badge: '보호자 투명 비용 비교',
+        title: '월 식대·간식비까지 투명하게,\n우리 동네 요양원 1:1 비교!',
+        desc: '등급별 본인부담금과 비급여 식대를 합산한 실제 월 납부액을 지도와 목록에서 한눈에 비교해 보세요.',
+        cta: '지도 뷰로 바로 보기 →',
+        action: () => { switchMode('guardian'); switchViewType('map'); }
+      },
+      {
+        badge: '보호자 안심 가이드',
+        title: '입소 전 필수 서류 7가지,\n놓치지 않게 체크해 드릴게요',
+        desc: '장기요양인정서부터 전염성 질환 건강진단서까지 스마트폰으로 하나씩 체크하며 입소를 준비하세요.',
+        cta: '입소 체크리스트 열기 →',
+        action: () => openChecklistModal()
+      }
+    ];
+
+    function setPromoBanner(index) {
+      appState.promoIndex = (index + PROMO_BANNERS.length) % PROMO_BANNERS.length;
+      const b = PROMO_BANNERS[appState.promoIndex];
+      document.getElementById('promo-banner-badge').textContent = b.badge;
+      document.getElementById('promo-banner-index').textContent = `${appState.promoIndex + 1} / ${PROMO_BANNERS.length}`;
+      document.getElementById('promo-banner-title').innerHTML = b.title.replace('\n', '<br/>');
+      document.getElementById('promo-banner-desc').textContent = b.desc;
+      document.getElementById('promo-banner-cta').textContent = b.cta;
+
+      [0, 1, 2].forEach(i => {
+        const dot = document.getElementById(`promo-dot-${i}`);
+        if (!dot) return;
+        dot.className = i === appState.promoIndex
+          ? 'w-3.5 h-1.5 rounded-full bg-mint-400 transition-all'
+          : 'w-1.5 h-1.5 rounded-full bg-white/30 transition-all';
+      });
+    }
+
+    function cyclePromoBanner(delta) {
+      setPromoBanner(appState.promoIndex + delta);
+    }
+
+    function handlePromoBannerAction() {
+      PROMO_BANNERS[appState.promoIndex].action();
+    }
+
+    // =========================================================================
+    // 4. 검색어 하이라이트 & 동적 본인부담금 계산 유틸리티
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function highlightKeyword(text, query) {
+      const safeText = escapeHtml(text);
+      const q = (query || '').trim().replace(/^#/, '');
+      if (!q) return safeText;
+      const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escapedQ})`, 'gi');
+      return safeText.replace(regex, '<mark class="search-hl">$1</mark>');
+    }
+
+    function formatMoney(num) {
+      return Number(num || 0).toLocaleString('ko-KR');
+    }
+
+    function calculateMonthlyOutOfPocket(facility, grade = appState.grade, rate = appState.copayRate) {
+      let standardMonthlyCare = 2100000;
+      if (facility.serviceType === '요양원') {
+        if (grade === '1~2등급') standardMonthlyCare = 2360000;
+        else if (grade === '3등급') standardMonthlyCare = 2100000;
+        else standardMonthlyCare = 1980000;
+      } else if (facility.serviceType === '주간보호') {
+        if (grade === '1~2등급') standardMonthlyCare = 1650000;
+        else if (grade === '3등급') standardMonthlyCare = 1520000;
+        else standardMonthlyCare = 1350000;
+      } else if (facility.serviceType === '방문요양') {
+        standardMonthlyCare = 960000;
+      }
+
+      const careCopay = Math.round(standardMonthlyCare * rate);
+      const nonBenefit = Number(facility.mealFee || 0) + Number(facility.snackFee || 0) + Number(facility.roomFee || 0);
+
+      return {
+        careCopay,
+        nonBenefit,
+        total: careCopay + nonBenefit
+      };
+    }
+
+    function getAverageRating(facility) {
+      if (!facility.reviews || facility.reviews.length === 0) return '4.8';
+      const sum = facility.reviews.reduce((acc, r) => acc + Number(r.rating), 0);
+      return (sum / facility.reviews.length).toFixed(1);
+    }
+
+    function getFilteredFacilities() {
+      const db = loadDB();
+      let results = [...db.facilities];
+
+      if (appState.bottomTab === 'saved') {
+        return results.filter(f => db.bookmarkedIds.includes(f.id));
+      }
+
+      const q = appState.searchQuery.trim().toLowerCase();
+      if (q) {
+        const tokens = q.split(/\s+/);
+        results = results.filter(fac => {
+          const searchableBlob = [
+            fac.name,
+            fac.region,
+            fac.address,
+            fac.serviceType,
+            fac.vacancy && fac.remainingSeats > 0 ? '빈자리 입소가능' : '대기',
+            ...(fac.tags || [])
+          ].join(' ').toLowerCase();
+
+          return tokens.every(tk => searchableBlob.includes(tk.replace(/^#/, '')));
+        });
+      }
+
+      if (appState.serviceType !== '전체') {
+        results = results.filter(f => f.serviceType === appState.serviceType);
+      }
+      if (appState.vacancyOnly) {
+        results = results.filter(f => f.vacancy && f.remainingSeats > 0);
+      }
+      return results;
+    }
+
+    // =========================================================================
+    // 5. 실시간 검색 입력 & 좌측 사이드 검색창 동기화
+    // =========================================================================
+    function syncFromSideSearch(val) {
+      const mainInput = document.getElementById('main-search-input');
+      if (mainInput) mainInput.value = val;
+      if (appState.mode !== 'guardian') switchMode('guardian');
+      handleSearchInput(val);
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val;
+      const sideInput = document.getElementById('desktop-side-search');
+      if (sideInput && sideInput.value !== val) sideInput.value = val;
+
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (val && val.trim().length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+
+      const trimmed = val.trim();
+      document.querySelectorAll('.quick-chip').forEach(chip => {
+        const chipVal = chip.dataset.chip;
+        if (chipVal === trimmed) {
+          chip.className = 'quick-chip px-3 py-1.5 rounded-full text-[12px] font-extrabold bg-mint-600 text-white shrink-0 transition';
+        } else if (chipVal.startsWith('재활') || chipVal.startsWith('간호사')) {
+          chip.className = 'quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 shrink-0 transition';
+        } else {
+          chip.className = 'quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition';
+        }
+      });
+
+      renderCurrentGuardianView();
+    }
+
+    function applyQuickChip(keyword) {
+      const input = document.getElementById('main-search-input');
+      input.value = keyword;
+      if (appState.bottomTab === 'saved') {
+        appState.bottomTab = 'home';
+        updateBottomNavStyles();
+      }
+      handleSearchInput(keyword);
+    }
+
+    function clearSearchInput() {
+      const input = document.getElementById('main-search-input');
+      input.value = '';
+      handleSearchInput('');
+      input.focus();
+    }
+
+    function handleCalculatorChange() {
+      appState.grade = document.getElementById('calc-grade-select').value;
+      appState.copayRate = parseFloat(document.getElementById('calc-copay-select').value);
+      renderCurrentGuardianView();
+    }
+
+    document.querySelectorAll('.stype-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.stype-btn').forEach(b => {
+          b.className = 'stype-btn touch-target px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-600 shrink-0 transition';
+        });
+        btn.className = 'stype-btn touch-target px-3 py-1.5 rounded-full text-[12px] font-extrabold bg-slate-900 text-white shrink-0 transition';
+        appState.serviceType = btn.dataset.stype;
+        renderCurrentGuardianView();
+      });
+    });
+
+    function toggleVacancyFilter() {
+      appState.vacancyOnly = !appState.vacancyOnly;
+      const btn = document.getElementById('vacancy-only-btn');
+      const dot = document.getElementById('vacancy-only-dot');
+
+      if (appState.vacancyOnly) {
+        btn.className = 'touch-target flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-mint-600 bg-mint-50 text-[11px] font-extrabold text-mint-800 shrink-0 transition';
+        dot.className = 'w-2 h-2 rounded-full bg-mint-600';
+      } else {
+        btn.className = 'touch-target flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-600 shrink-0 transition';
+        dot.className = 'w-2 h-2 rounded-full bg-slate-300';
+      }
+      renderCurrentGuardianView();
+    }
+
+    function resetAllFilters() {
+      appState.bottomTab = 'home';
+      appState.searchQuery = '';
+      appState.serviceType = '전체';
+      appState.vacancyOnly = false;
+
+      document.getElementById('main-search-input').value = '';
+      const sideInput = document.getElementById('desktop-side-search');
+      if (sideInput) sideInput.value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      document.querySelector('.stype-btn[data-stype="전체"]').click();
+
+      const btn = document.getElementById('vacancy-only-btn');
+      const dot = document.getElementById('vacancy-only-dot');
+      btn.className = 'touch-target flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-600 shrink-0 transition';
+      dot.className = 'w-2 h-2 rounded-full bg-slate-300';
+
+      if (appState.mode !== 'guardian') {
+        switchMode('guardian');
+      } else {
+        handleSearchInput('');
+        updateBottomNavStyles();
+      }
+    }
+
+    // =========================================================================
+    // 6. 목록 뷰 ↔ 지도 뷰 전환 및 렌더링
+    // =========================================================================
+    function switchViewType(type) {
+      appState.viewType = type;
+      const listBtn = document.getElementById('view-btn-list');
+      const mapBtn = document.getElementById('view-btn-map');
+      const listEl = document.getElementById('facility-cards-list');
+      const mapEl = document.getElementById('facility-map-view');
+
+      if (type === 'list') {
+        listBtn.className = 'px-2.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm text-[11px] font-extrabold flex items-center gap-1 transition';
+        mapBtn.className = 'px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-900 text-[11px] font-bold flex items-center gap-1 transition';
+        listEl.classList.remove('hidden');
+        mapEl.classList.add('hidden');
+      } else {
+        mapBtn.className = 'px-2.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm text-[11px] font-extrabold flex items-center gap-1 transition';
+        listBtn.className = 'px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-900 text-[11px] font-bold flex items-center gap-1 transition';
+        listEl.classList.add('hidden');
+        mapEl.classList.remove('hidden');
+      }
+      renderCurrentGuardianView();
+    }
+
+    function renderCurrentGuardianView() {
+      const results = getFilteredFacilities();
+      const ratePercent = Math.round(appState.copayRate * 100);
+      const summaryEl = document.getElementById('search-summary-text');
+
+      if (appState.bottomTab === 'saved') {
+        summaryEl.innerHTML = `내가 찜한 관심 요양기관 (<strong>${appState.grade} · ${ratePercent}%</strong>)`;
+      } else if (appState.searchQuery.trim()) {
+        summaryEl.innerHTML = `'<strong>${escapeHtml(appState.searchQuery.trim())}</strong>' 검색 · <strong>${appState.grade}(${ratePercent}%)</strong>`;
+      } else {
+        summaryEl.innerHTML = `<strong>${appState.grade} · 본인부담 ${ratePercent}%</strong> 기준 예상 월 납부액`;
+      }
+
+      document.getElementById('result-count-badge').textContent = `검색결과 ${results.length}곳`;
+
+      if (appState.viewType === 'map') {
+        renderMapView(results);
+      } else {
+        renderFacilityCards(results);
+      }
+      updateCompareBar();
+    }
+
+    function renderMapView(results) {
+      const pinsLayer = document.getElementById('map-pins-layer');
+      const cardBox = document.getElementById('map-selected-card');
+
+      if (results.length === 0) {
+        pinsLayer.innerHTML = '';
+        cardBox.innerHTML = `
+          <div class="bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-lg border border-slate-200 text-center">
+            <p class="text-[13px] font-extrabold text-slate-800 mb-1">표시할 요양기관이 없습니다</p>
+            <button onclick="resetAllFilters()" class="px-3.5 py-1.5 rounded-xl bg-mint-600 text-white text-[12px] font-bold">전국 전체 보기</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (!results.some(f => f.id === appState.selectedMapId)) {
+        appState.selectedMapId = results[0].id;
+      }
+
+      pinsLayer.innerHTML = results.map((fac, index) => {
+        const cost = calculateMonthlyOutOfPocket(fac);
+        const isSelected = fac.id === appState.selectedMapId;
+        const hasSeats = fac.vacancy && fac.remainingSeats > 0;
+        const x = fac.mapX ?? (22 + ((index * 19) % 62));
+        const y = fac.mapY ?? (24 + ((index * 17) % 48));
+
+        return `
+          <button type="button" onclick="selectMapFacility('${fac.id}')"
+                  style="left: ${x}%; top: ${y}%;"
+                  class="absolute -translate-x-1/2 -translate-y-full transition-all duration-200 ${isSelected ? 'map-pin-active z-20' : 'z-10 hover:z-20'}">
+            <div class="px-2.5 py-1.5 rounded-2xl shadow-lg border text-left whitespace-nowrap ${
+              isSelected
+                ? 'bg-slate-900 text-white border-slate-900 scale-105'
+                : 'bg-white/95 text-slate-900 border-slate-200 hover:border-mint-500'
+            }">
+              <div class="flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full ${hasSeats ? 'bg-mint-500' : 'bg-slate-400'}"></span>
+                <span class="text-[11px] font-extrabold max-w-[96px] truncate">${escapeHtml(fac.name)}</span>
+              </div>
+              <p class="text-[11px] font-black ${isSelected ? 'text-mint-300' : 'text-mint-700'} mt-0.5">
+                ${Math.round(cost.total / 10000)}만원~
+              </p>
+            </div>
+            <div class="w-2.5 h-2.5 rotate-45 mx-auto -mt-1.5 ${isSelected ? 'bg-slate-900' : 'bg-white border-r border-b border-slate-200'}"></div>
+          </button>
+        `;
+      }).join('');
+
+      const activeFac = results.find(f => f.id === appState.selectedMapId) || results[0];
+      const cost = calculateMonthlyOutOfPocket(activeFac);
+      const hasSeats = activeFac.vacancy && activeFac.remainingSeats > 0;
+
+      cardBox.innerHTML = `
+        <div class="bg-white rounded-2xl p-3.5 shadow-xl border border-slate-200/90 animate-fade-in">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 mb-0.5">
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-mint-50 text-mint-700">${activeFac.serviceType}</span>
+                <span class="text-[11px] font-bold text-slate-500">${activeFac.region}</span>
+                <span class="text-[11px] font-extrabold text-amber-500">★ ${getAverageRating(activeFac)}</span>
+              </div>
+              <h3 class="text-[16px] font-extrabold text-slate-900 truncate">${escapeHtml(activeFac.name)}</h3>
+              <p class="text-[11px] text-slate-400 truncate">${escapeHtml(activeFac.address)}</p>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="text-[10px] text-slate-400">월 예상 본인부담</p>
+              <p class="text-[17px] font-black text-mint-600">${formatMoney(cost.total)}원</p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-slate-100">
+            ${hasSeats
+              ? `<span class="text-[11px] font-extrabold text-mint-800 bg-mint-50 px-2.5 py-1 rounded-lg">● 입소 가능 (${activeFac.remainingSeats}석)</span>`
+              : `<span class="text-[11px] font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">정원 만석 (대기)</span>`
+            }
+            <button onclick="openDetailModal('${activeFac.id}')"
+                    class="px-4 py-2 rounded-xl bg-mint-600 hover:bg-mint-700 text-white text-[12px] font-extrabold transition">
+              상세·30초 상담 →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectMapFacility(id) {
+      appState.selectedMapId = id;
+      renderCurrentGuardianView();
+    }
+
+    function renderFacilityCards(results) {
+      const container = document.getElementById('facility-cards-list');
+
+      if (results.length === 0) {
+        container.innerHTML = `
+          <div class="py-16 text-center bg-slate-50 rounded-3xl border border-slate-100 px-5">
+            <p class="text-[16px] font-extrabold text-slate-800 mb-1.5">
+              ${appState.bottomTab === 'saved' ? '아직 찜한 요양기관이 없습니다' : `'${escapeHtml(appState.searchQuery)}'에 일치하는 기관이 없습니다`}
+            </p>
+            <p class="text-[12px] text-slate-500 mb-4 leading-relaxed">
+              ${appState.bottomTab === 'saved'
+                ? '마음에 드는 요양기관 상세 페이지에서 하트(찜)를 눌러 모아보세요.'
+                : '다른 지역명(예: 인천, 미추홀구, 연수구, 남동구, 강남구)이나 전체 보기를 눌러보세요.'}
+            </p>
+            <button onclick="resetAllFilters()" class="touch-target px-5 py-2.5 rounded-xl bg-mint-600 text-white text-[13px] font-extrabold shadow-sm">
+              전국 전체 요양기관 보기
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = results.map(fac => {
+        const cost = calculateMonthlyOutOfPocket(fac);
+        const avgRating = getAverageRating(fac);
+        const isCompared = appState.compareIds.includes(fac.id);
+        const hasSeats = fac.vacancy && fac.remainingSeats > 0;
+        const photos = (fac.photos && fac.photos.length > 0)
+          ? fac.photos
+          : [{ theme: 'room', caption: '쾌적한 생활실' }];
+
+        return `
+          <article class="bg-white rounded-3xl border border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.05)] overflow-hidden transition">
+            <div class="relative">
+              <div onclick="openDetailModal('${fac.id}')" class="flex overflow-x-auto snap-x-mandatory no-scrollbar cursor-pointer">
+                ${photos.map(p => renderVisualSvgCard(p.theme, p.caption, p.imageUrl)).join('')}
+              </div>
+
+              ${photos.length > 1 ? `
+                <span class="absolute bottom-2.5 right-2.5 bg-black/65 backdrop-blur-sm text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full pointer-events-none">
+                  사진 ${photos.length}장 · 좌우 스와이프
+                </span>
+              ` : ''}
+
+              <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5 pointer-events-none">
+                <span class="bg-mint-600 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-lg shadow-sm">
+                  ★ 썸스 파트너
+                </span>
+                <span class="bg-white/95 text-slate-800 text-[11px] font-extrabold px-2.5 py-1 rounded-lg shadow-sm">
+                  ${fac.nhisGrade}
+                </span>
+              </div>
+
+              <button onclick="toggleCompareItem(event, '${fac.id}')"
+                      class="absolute top-3 right-3 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold shadow-sm transition ${isCompared ? 'bg-slate-900 text-white' : 'bg-white/95 text-slate-700 hover:bg-white'}">
+                ${isCompared ? '✓ 비교담김' : '+ 비교담기'}
+              </button>
+            </div>
+
+            <div class="p-4">
+              <div onclick="openDetailModal('${fac.id}')" class="cursor-pointer">
+                <div class="flex items-start justify-between gap-2 mb-1">
+                  <div class="min-w-0">
+                    <span class="text-[11px] font-bold text-mint-700">
+                      ${fac.serviceType} · ${highlightKeyword(fac.region, appState.searchQuery)}
+                    </span>
+                    <h2 class="text-[19px] font-extrabold text-slate-900 leading-snug tracking-tight truncate">
+                      ${highlightKeyword(fac.name, appState.searchQuery)}
+                    </h2>
+                    <p class="text-[12px] text-slate-400 truncate mt-0.5">
+                      ${highlightKeyword(fac.address, appState.searchQuery)}
+                    </p>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="inline-flex items-center gap-0.5 text-[14px] font-extrabold text-amber-500">★ ${avgRating}</span>
+                    <p class="text-[11px] font-semibold text-slate-400">인증후기 ${fac.reviews.length}개</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 my-2.5">
+                  ${fac.tags.map(t => `<span class="text-[11px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">${highlightKeyword(t, appState.searchQuery)}</span>`).join('')}
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <div>
+                    ${hasSeats
+                      ? `<span class="inline-flex items-center gap-1.5 text-[12px] font-extrabold text-mint-800 bg-mint-50 border border-mint-200 px-2.5 py-1 rounded-xl">
+                          <span class="w-1.5 h-1.5 rounded-full bg-mint-500 animate-pulse"></span>입소 가능 (잔여 ${fac.remainingSeats}석)
+                         </span>`
+                      : `<span class="inline-flex items-center gap-1.5 text-[12px] font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-xl">
+                          정원 만석 (대기 가능)
+                         </span>`
+                    }
+                  </div>
+
+                  <div class="text-right">
+                    <p class="text-[11px] font-medium text-slate-400 leading-none mb-1">월 예상 본인부담금</p>
+                    <p class="text-[19px] font-extrabold text-slate-900 tracking-tight">
+                      <span class="text-mint-600">${formatMoney(cost.total)}원</span>~
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 mt-3.5 pt-3 border-t border-slate-100">
+                <button onclick="toggleCompareItem(event, '${fac.id}')"
+                        class="touch-target rounded-xl border text-[13px] font-bold transition ${isCompared ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'}">
+                  ${isCompared ? '✓ 비교함 담김' : '+ 비교담기'}
+                </button>
+                <button onclick="openDetailModal('${fac.id}')"
+                        class="touch-target rounded-xl bg-mint-600 hover:bg-mint-700 text-white text-[13px] font-extrabold transition">
+                  상세·30초 상담
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. 새 요양기관 등록 폼 로직
+    // =========================================================================
+    let selectedRegTags = ['#간호사상주', '#영양맞춤식단'];
+    let regAttachedPhotos = [];
+
+    const SAMPLE_PHOTO_PRESETS = [
+      { theme: 'meal', caption: '오늘의 영양 건강식단' },
+      { theme: 'room', caption: '채광 좋은 어르신 생활실' },
+      { theme: 'rehab', caption: '전담 물리·재활 치료실' },
+      { theme: 'garden', caption: '산책 및 인지 힐링라운지' }
+    ];
+
+    function resetRegPhotoState() {
+      regAttachedPhotos = [];
+      renderRegPhotoPreviews();
+    }
+
+    function compressImageToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 720;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleRegPhotoFiles(event) {
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
+
+      const remain = 6 - regAttachedPhotos.length;
+      if (remain <= 0) {
+        showToast('사진은 최대 6장까지 첨부할 수 있습니다.');
+        event.target.value = '';
+        return;
+      }
+
+      const targetFiles = files.slice(0, remain);
+      for (const file of targetFiles) {
+        try {
+          const dataUrl = await compressImageToDataUrl(file);
+          const cleanName = file.name.replace(/\.[^/.]+$/, '').slice(0, 16) || '시설 안내 사진';
+          regAttachedPhotos.push({
+            theme: 'room',
+            caption: cleanName,
+            imageUrl: dataUrl
+          });
+        } catch (err) {
+          showToast('일부 이미지 파일을 읽지 못했습니다.');
+        }
+      }
+
+      event.target.value = '';
+      renderRegPhotoPreviews();
+      showToast(`사진 ${targetFiles.length}장이 첨부되었습니다.`);
+    }
+
+    function addRegSamplePhotoCard() {
+      if (regAttachedPhotos.length >= 6) {
+        showToast('사진은 최대 6장까지 등록할 수 있습니다.');
+        return;
+      }
+      const preset = SAMPLE_PHOTO_PRESETS[regAttachedPhotos.length % SAMPLE_PHOTO_PRESETS.length];
+      regAttachedPhotos.push({
+        theme: preset.theme,
+        caption: preset.caption,
+        imageUrl: ''
+      });
+      renderRegPhotoPreviews();
+    }
+
+    function updateRegPhotoCaption(idx, val) {
+      if (regAttachedPhotos[idx]) {
+        regAttachedPhotos[idx].caption = val;
+      }
+    }
+
+    function removeRegPhoto(idx) {
+      regAttachedPhotos.splice(idx, 1);
+      renderRegPhotoPreviews();
+    }
+
+    function renderRegPhotoPreviews() {
+      const countEl = document.getElementById('reg-photo-count');
+      const gridEl = document.getElementById('reg-photo-preview-grid');
+      if (!countEl || !gridEl) return;
+
+      countEl.textContent = `${regAttachedPhotos.length} / 6장`;
+
+      if (regAttachedPhotos.length === 0) {
+        gridEl.innerHTML = `
+          <div class="col-span-2 py-4 px-3 rounded-xl border border-dashed border-slate-300 bg-white text-center text-[11px] text-slate-400">
+            첨부된 사진이 없습니다. 위 [사진 파일 첨부] 버튼으로 식단·생활실·재활실 사진을 선택해 보세요.
+          </div>
+        `;
+        return;
+      }
+
+      gridEl.innerHTML = regAttachedPhotos.map((photo, idx) => `
+        <div class="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+          <div class="relative h-24 bg-slate-100">
+            ${photo.imageUrl
+              ? `<img src="${photo.imageUrl}" alt="${escapeHtml(photo.caption)}" class="w-full h-full object-cover" />`
+              : `<div class="w-full h-full overflow-hidden">${renderVisualSvgCard(photo.theme, '')}</div>`
+            }
+            <span class="absolute top-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded">
+              ${idx === 0 ? '대표사진' : `#${idx + 1}`}
+            </span>
+            <button type="button" onclick="removeRegPhoto(${idx})" aria-label="사진 삭제"
+                    class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-rose-600 text-white text-[12px] font-extrabold flex items-center justify-center shadow">
+              ×
+            </button>
+          </div>
+          <div class="p-1.5">
+            <input type="text" value="${escapeHtml(photo.caption)}"
+                   oninput="updateRegPhotoCaption(${idx}, this.value)"
+                   placeholder="사진 설명 입력"
+                   class="w-full px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-bold text-slate-800 focus:outline-none focus:border-mint-600" />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderRegisterTagsBox() {
+      const box = document.getElementById('reg-tags-box');
+      if (!box) return;
+      box.innerHTML = ALL_SPECIALTY_TAGS.map(tag => {
+        const active = selectedRegTags.includes(tag);
+        return `
+          <button type="button" onclick="toggleRegTag('${tag}')"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                    active ? 'bg-mint-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }">
+            ${tag}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleRegTag(tag) {
+      const idx = selectedRegTags.indexOf(tag);
+      if (idx > -1) selectedRegTags.splice(idx, 1);
+      else selectedRegTags.push(tag);
+      renderRegisterTagsBox();
+    }
+
+    function submitNewFacility(e) {
+      e.preventDefault();
+      const serviceType = document.getElementById('reg-service-type').value;
+      const nhisGrade = document.getElementById('reg-nhis-grade').value;
+      const name = document.getElementById('reg-name').value.trim();
+      const region = document.getElementById('reg-region').value.trim();
+      const remainingSeats = Math.max(0, Number(document.getElementById('reg-seats').value || 0));
+      const address = document.getElementById('reg-address').value.trim();
+      const mealFee = Math.max(0, Number(document.getElementById('reg-meal').value || 0));
+      const snackFee = Math.max(0, Number(document.getElementById('reg-snack').value || 0));
+      const greeting = document.getElementById('reg-greeting').value.trim();
+
+      if (!name || !region || !address) return;
+
+      const finalPhotos = regAttachedPhotos.length > 0
+        ? regAttachedPhotos.map((p, idx) => ({
+            theme: p.theme || 'room',
+            caption: (p.caption || '').trim() || `시설 안내 사진 ${idx + 1}`,
+            imageUrl: p.imageUrl || ''
+          }))
+        : [
+            { theme: 'meal', caption: '오늘의 영양 건강식단', imageUrl: '' },
+            { theme: 'room', caption: '쾌적한 어르신 생활실', imageUrl: '' }
+          ];
+
+      const db = loadDB();
+      const newId = 'FAC_' + Date.now();
+      const newFacility = {
+        id: newId,
+        name,
+        region,
+        address,
+        serviceType,
+        nhisGrade,
+        isPartner: true,
+        vacancy: remainingSeats > 0,
+        remainingSeats,
+        mealFee,
+        snackFee,
+        roomFee: 0,
+        views: 1,
+        mapX: 44 + Math.floor(Math.random() * 24),
+        mapY: 36 + Math.floor(Math.random() * 28),
+        greeting,
+        tags: selectedRegTags.length > 0 ? [...selectedRegTags] : ['#간호사상주'],
+        photos: finalPhotos,
+        reviews: [
+          {
+            id: 'R_' + Date.now(),
+            author: '썸스 현장검증단',
+            badge: '신규 파트너 인증',
+            rating: 4.9,
+            date: '방금 전 인증',
+            text: '비급여 식대·간식비 투명 공개 및 시설 위생·안전 점검이 완료된 신규 파트너 기관입니다.'
+          }
+        ]
+      };
+
+      db.facilities.unshift(newFacility);
+      try {
+        saveDB(db);
+      } catch (err) {
+        showToast('브라우저 저장 용량을 초과했습니다. 사진 장수를 줄여서 등록해 주세요.');
+        return;
+      }
+
+      appState.partnerFacilityId = newId;
+      appState.selectedMapId = newId;
+
+      e.target.reset();
+      resetRegPhotoState();
+      closeModal('register-facility-modal');
+      renderCurrentGuardianView();
+      if (appState.mode === 'partner') renderPartnerCenter();
+      showToast(`'${name}' 기관과 사진 ${finalPhotos.length}장이 등록되어 검색창에 즉시 반영되었습니다!`);
+    }
+
+    // =========================================================================
+    // 8. 입소 준비 체크리스트 로직
+    // =========================================================================
+    function renderChecklistItems() {
+      const db = loadDB();
+      const items = db.checklist || [];
+      const doneCount = items.filter(i => i.done).length;
+      const percent = items.length ? Math.round((doneCount / items.length) * 100) : 0;
+
+      document.getElementById('checklist-modal-percent').textContent = `${percent}% (${doneCount}/${items.length})`;
+      document.getElementById('checklist-modal-bar').style.width = `${percent}%`;
+      document.getElementById('header-checklist-progress').textContent = `${percent}%`;
+
+      document.getElementById('checklist-items-container').innerHTML = items.map(item => `
+        <label class="flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer transition ${
+          item.done ? 'bg-mint-50/60 border-mint-200' : 'bg-white border-slate-200 hover:bg-slate-50'
+        }">
+          <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')"
+                 class="mt-0.5 w-5 h-5 rounded-md accent-mint-600 cursor-pointer shrink-0" />
+          <div class="min-w-0 flex-1">
+            <p class="text-[13px] font-extrabold ${item.done ? 'line-through text-slate-400' : 'text-slate-900'}">
+              ${escapeHtml(item.title)}
+            </p>
+            <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">${escapeHtml(item.desc)}</p>
+          </div>
+        </label>
+      `).join('');
+    }
+
+    function toggleChecklistItem(id) {
+      const db = loadDB();
+      const target = db.checklist.find(i => i.id === id);
+      if (target) {
+        target.done = !target.done;
+        saveDB(db);
+        renderChecklistItems();
+      }
+    }
+
+    function resetChecklistItems() {
+      const db = loadDB();
+      db.checklist.forEach(i => { i.done = false; });
+      saveDB(db);
+      renderChecklistItems();
+      showToast('입소 체크리스트가 초기화되었습니다.');
+    }
+
+    function openChecklistModal() {
+      renderChecklistItems();
+      openModal('checklist-modal');
+    }
+
+    // =========================================================================
+    // 9. 모드 전환 & 하단 내비게이션 탭 & 배지 동기화
+    // =========================================================================
+    function switchMode(mode) {
+      appState.mode = mode;
+      const gView = document.getElementById('view-guardian');
+      const pView = document.getElementById('view-partner');
+      const gBtn = document.getElementById('mode-btn-guardian');
+      const pBtn = document.getElementById('mode-btn-partner');
+
+      if (mode === 'guardian') {
+        gView.classList.remove('hidden');
+        pView.classList.add('hidden');
+        gBtn.className = 'touch-target rounded-xl bg-mint-600 text-white shadow-sm transition flex items-center justify-center gap-1.5';
+        pBtn.className = 'touch-target rounded-xl text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5';
+        renderCurrentGuardianView();
+      } else {
+        gView.classList.add('hidden');
+        pView.classList.remove('hidden');
+        pBtn.className = 'touch-target rounded-xl bg-mint-600 text-white shadow-sm transition flex items-center justify-center gap-1.5';
+        gBtn.className = 'touch-target rounded-xl text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5';
+        renderPartnerCenter();
+      }
+      updateBottomNavStyles();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleBottomTab(tab) {
+      if (tab === 'partner') {
+        appState.bottomTab = 'partner';
+        switchMode('partner');
+        return;
+      }
+
+      if (tab === 'compare') {
+        if (appState.compareIds.length < 2) {
+          showToast('카드 우측 상단의 [+ 비교담기]로 2곳을 먼저 선택해 주세요.');
+          if (appState.mode !== 'guardian') switchMode('guardian');
+          return;
+        }
+        openCompareModal();
+        return;
+      }
+
+      appState.bottomTab = tab;
+      if (appState.mode !== 'guardian') {
+        switchMode('guardian');
+      } else {
+        renderCurrentGuardianView();
+        updateBottomNavStyles();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateBottomNavStyles() {
+      const tabs = ['home', 'compare', 'saved', 'partner'];
+      const current = appState.mode === 'partner' ? 'partner' : appState.bottomTab;
+
+      tabs.forEach(t => {
+        const el = document.getElementById(`nav-tab-${t}`);
+        if (!el) return;
+        if (t === current) {
+          el.className = 'touch-target flex flex-col items-center justify-center gap-0.5 text-mint-600 font-extrabold transition relative';
+        } else {
+          el.className = 'touch-target flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-slate-900 font-semibold transition relative';
+        }
+      });
+    }
+
+    function syncGlobalBadges() {
+      const db = loadDB();
+      const newCount = db.consultations.filter(c => c.status === '신규접수').length;
+      const badge = document.getElementById('new-consult-badge');
+      if (newCount > 0) {
+        badge.textContent = newCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      const items = db.checklist || [];
+      const doneCount = items.filter(i => i.done).length;
+      const percent = items.length ? Math.round((doneCount / items.length) * 100) : 0;
+      const chkBadge = document.getElementById('header-checklist-progress');
+      if (chkBadge) chkBadge.textContent = `${percent}%`;
+    }
+
+    // =========================================================================
+    // 10. 1:1 비교함, 상세 모달, 원장님 파트너 센터
+    // =========================================================================
+    function toggleCompareItem(event, id) {
+      if (event) event.stopPropagation();
+      const idx = appState.compareIds.indexOf(id);
+      if (idx > -1) {
+        appState.compareIds.splice(idx, 1);
+      } else {
+        if (appState.compareIds.length >= 2) {
+          showToast('1:1 비교는 최대 2곳까지 담을 수 있습니다.');
+          return;
+        }
+        appState.compareIds.push(id);
+        showToast('비교함에 담았습니다.');
+      }
+      renderCurrentGuardianView();
+    }
+
+    function updateCompareBar() {
+      const bar = document.getElementById('compare-floating-bar');
+      const dot = document.getElementById('nav-compare-dot');
+
+      if (appState.compareIds.length === 0) {
+        bar.classList.add('hidden');
+        dot.classList.add('hidden');
+        return;
+      }
+
+      bar.classList.remove('hidden');
+      dot.classList.remove('hidden');
+      document.getElementById('compare-count-circle').textContent = appState.compareIds.length;
+
+      const db = loadDB();
+      const names = appState.compareIds.map(id => db.facilities.find(f => f.id === id)?.name).filter(Boolean);
+      document.getElementById('compare-names-text').textContent = names.join(' vs ');
+    }
+
+    function clearCompareList() {
+      appState.compareIds = [];
+      renderCurrentGuardianView();
+    }
+
+    function openCompareModal() {
+      if (appState.compareIds.length < 2) {
+        showToast('비교할 기관을 2곳 선택해 주세요.');
+        return;
+      }
+      const db = loadDB();
+      const [f1, f2] = appState.compareIds.map(id => db.facilities.find(f => f.id === id));
+      const c1 = calculateMonthlyOutOfPocket(f1);
+      const c2 = calculateMonthlyOutOfPocket(f2);
+
+      document.getElementById('compare-table-container').innerHTML = `
+        <table class="w-full text-left border-collapse text-[12px]">
+          <thead>
+            <tr class="border-b border-slate-200">
+              <th class="py-2.5 text-slate-400 font-semibold w-[26%]">비교 항목</th>
+              <th class="py-2.5 font-extrabold text-slate-900 w-[37%] pr-2">${f1.name}</th>
+              <th class="py-2.5 font-extrabold text-slate-900 w-[37%]">${f2.name}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr>
+              <td class="py-3 text-slate-500">소재지</td>
+              <td class="py-3 font-semibold text-slate-700">${f1.region}</td>
+              <td class="py-3 font-semibold text-slate-700">${f2.region}</td>
+            </tr>
+            <tr>
+              <td class="py-3 text-slate-500">공단 평가</td>
+              <td class="py-3 font-bold text-slate-800">${f1.nhisGrade}</td>
+              <td class="py-3 font-bold text-slate-800">${f2.nhisGrade}</td>
+            </tr>
+            <tr>
+              <td class="py-3 text-slate-500">빈자리 여부</td>
+              <td class="py-3 font-bold ${f1.vacancy && f1.remainingSeats > 0 ? 'text-mint-600' : 'text-slate-400'}">
+                ${f1.vacancy && f1.remainingSeats > 0 ? `입소 가능 (${f1.remainingSeats}석)` : '대기 필요'}
+              </td>
+              <td class="py-3 font-bold ${f2.vacancy && f2.remainingSeats > 0 ? 'text-mint-600' : 'text-slate-400'}">
+                ${f2.vacancy && f2.remainingSeats > 0 ? `입소 가능 (${f2.remainingSeats}석)` : '대기 필요'}
+              </td>
+            </tr>
+            <tr>
+              <td class="py-3 text-slate-500">급여 본인부담</td>
+              <td class="py-3 font-semibold">${formatMoney(c1.careCopay)}원</td>
+              <td class="py-3 font-semibold">${formatMoney(c2.careCopay)}원</td>
+            </tr>
+            <tr>
+              <td class="py-3 text-slate-500">비급여 식대·간식</td>
+              <td class="py-3 font-semibold">${formatMoney(c1.nonBenefit)}원</td>
+              <td class="py-3 font-semibold">${formatMoney(c2.nonBenefit)}원</td>
+            </tr>
+            <tr class="bg-mint-50/70">
+              <td class="py-3 font-bold text-slate-800">총 예상 납부액</td>
+              <td class="py-3 font-extrabold text-mint-700 text-[14px]">${formatMoney(c1.total)}원</td>
+              <td class="py-3 font-extrabold text-mint-700 text-[14px]">${formatMoney(c2.total)}원</td>
+            </tr>
+            <tr>
+              <td class="py-3 text-slate-500">인증 후기</td>
+              <td class="py-3 font-bold text-amber-500">★ ${getAverageRating(f1)} (${f1.reviews.length}개)</td>
+              <td class="py-3 font-bold text-amber-500">★ ${getAverageRating(f2)} (${f2.reviews.length}개)</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="grid grid-cols-2 gap-2.5 mt-5">
+          <button onclick="closeModal('compare-modal'); openDetailModal('${f1.id}')" class="touch-target py-3 rounded-xl bg-slate-100 font-bold text-[13px] text-slate-800">첫 번째 기관 보기</button>
+          <button onclick="closeModal('compare-modal'); openDetailModal('${f2.id}')" class="touch-target py-3 rounded-xl bg-mint-600 font-bold text-[13px] text-white">두 번째 기관 보기</button>
+        </div>
+      `;
+      openModal('compare-modal');
+    }
+
+    function openDetailModal(id) {
+      const db = loadDB();
+      const fac = db.facilities.find(f => f.id === id);
+      if (!fac) return;
+
+      appState.activeDetailId = id;
+      const cost = calculateMonthlyOutOfPocket(fac);
+      const isBookmarked = db.bookmarkedIds.includes(id);
+
+      document.getElementById('detail-header-name').textContent = fac.name;
+      const heartBtn = document.getElementById('detail-heart-btn');
+      heartBtn.innerHTML = isBookmarked
+        ? `<svg class="w-6 h-6 text-rose-500 fill-rose-500" viewBox="0 0 24 24"><path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z"/></svg>`
+        : `<svg class="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>`;
+
+      const photos = (fac.photos && fac.photos.length > 0) ? fac.photos : [{ theme: 'room', caption: '쾌적한 생활실' }];
+
+      document.getElementById('detail-modal-body').innerHTML = `
+        <div class="relative">
+          <div class="flex overflow-x-auto snap-x-mandatory no-scrollbar">
+            ${photos.map(p => renderVisualSvgCard(p.theme, p.caption, p.imageUrl)).join('')}
+          </div>
+          ${photos.length > 1 ? `
+            <span class="absolute bottom-2.5 right-2.5 bg-black/65 backdrop-blur-sm text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full pointer-events-none">
+              사진 ${photos.length}장 · 좌우 스와이프
+            </span>
+          ` : ''}
+        </div>
+
+        <div class="p-5 space-y-6">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-2">
+              <span class="bg-mint-600 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-lg">★ 썸스 공식 파트너</span>
+              <span class="bg-slate-100 text-slate-800 text-[11px] font-bold px-2.5 py-1 rounded-lg">${fac.nhisGrade}</span>
+              <span class="bg-slate-100 text-slate-600 text-[11px] font-bold px-2.5 py-1 rounded-lg">${fac.serviceType}</span>
+            </div>
+            <h1 class="text-[22px] font-extrabold text-slate-900 tracking-tight mb-1">${fac.name}</h1>
+            <p class="text-[13px] text-slate-500 mb-1.5">${fac.address}</p>
+            <div class="flex items-center gap-1.5 text-[14px]">
+              <span class="text-amber-500 font-extrabold">★ ${getAverageRating(fac)}</span>
+              <span class="font-bold text-slate-700">보호자 인증후기 ${fac.reviews.length}개</span>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4">
+            <h3 class="text-[15px] font-extrabold text-slate-900 mb-3">투명 월 납부액 상세 내역 (${appState.grade} 기준)</h3>
+            <div class="space-y-2 text-[13px] text-slate-600 pb-3 border-b border-slate-200">
+              <div class="flex justify-between">
+                <span>① 공단 지원금 제외 법정 본인부담금</span>
+                <span class="font-bold text-slate-800">${formatMoney(cost.careCopay)}원</span>
+              </div>
+              <div class="flex justify-between">
+                <span>② 원장님 공개 월 식대 (1일 3식)</span>
+                <span class="font-bold text-slate-800">${formatMoney(fac.mealFee)}원</span>
+              </div>
+              <div class="flex justify-between">
+                <span>③ 월 간식비</span>
+                <span class="font-bold text-slate-800">${formatMoney(fac.snackFee)}원</span>
+              </div>
+              <div class="flex justify-between">
+                <span>④ 상급병실료 (선택 사항)</span>
+                <span class="font-bold text-slate-800">${formatMoney(fac.roomFee)}원</span>
+              </div>
+            </div>
+            <div class="pt-3 flex items-center justify-between">
+              <span class="text-[14px] font-extrabold text-slate-900">총 예상 월 납부액</span>
+              <span class="text-[21px] font-extrabold text-mint-600">${formatMoney(cost.total)}원</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-[15px] font-extrabold text-slate-900 mb-2">원장님 인사말</h3>
+            <p class="text-[14px] leading-relaxed text-slate-600 bg-white border border-slate-200/80 rounded-2xl p-4">
+              "${fac.greeting}"
+            </p>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-[15px] font-extrabold text-slate-900">보호자 인증 후기 <span class="text-mint-600">${fac.reviews.length}</span></h3>
+              <span class="text-[11px] font-bold text-mint-800 bg-mint-50 border border-mint-200 px-2 py-0.5 rounded-md">✓ 장기요양급여명세서 인증</span>
+            </div>
+
+            <div class="space-y-3 mb-4">
+              ${fac.reviews.map(r => `
+                <div class="border border-slate-200/80 rounded-2xl p-4 bg-white">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="font-bold text-[13px] text-slate-900">${r.author}</span>
+                      <span class="text-[10px] font-extrabold text-mint-800 bg-mint-50 px-2 py-0.5 rounded">${r.badge}</span>
+                    </div>
+                    <span class="text-[12px] font-extrabold text-amber-500">★ ${Number(r.rating).toFixed(1)}</span>
+                  </div>
+                  <p class="text-[13px] leading-relaxed text-slate-700 mb-1.5">${r.text}</p>
+                  <p class="text-[11px] text-slate-400">${r.date}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <form onsubmit="submitNewReview(event, '${fac.id}')" class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+              <p class="text-[12px] font-extrabold text-slate-800">인증 후기 작성하기 (급여명세서·인정서 검증)</p>
+              <div class="flex gap-2">
+                <input id="rev-author-input" type="text" required placeholder="보호자 성함 (예: 최*민 보호자)"
+                       class="touch-target flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-[12px]" />
+                <select id="rev-rating-select" class="touch-target px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-[12px] font-bold text-amber-600">
+                  <option value="5.0">★ 5.0</option>
+                  <option value="4.8">★ 4.8</option>
+                  <option value="4.5">★ 4.5</option>
+                </select>
+              </div>
+              <textarea id="rev-text-input" rows="2" required placeholder="실제 이용하시면서 느끼신 식단, 시설 청결도, 직원 친절도를 남겨주세요."
+                        class="w-full p-2.5 rounded-xl border border-slate-200 bg-white text-[12px]"></textarea>
+              <button type="submit" class="touch-target w-full py-2.5 rounded-xl bg-slate-900 text-white text-[12px] font-bold">
+                인증 후기 등록하기
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+
+      openModal('detail-modal');
+    }
+
+    function toggleDetailBookmark() {
+      if (!appState.activeDetailId) return;
+      const db = loadDB();
+      const idx = db.bookmarkedIds.indexOf(appState.activeDetailId);
+      if (idx > -1) {
+        db.bookmarkedIds.splice(idx, 1);
+        showToast('찜 목록에서 해제되었습니다.');
+      } else {
+        db.bookmarkedIds.push(appState.activeDetailId);
+        showToast('찜목록에 저장되었습니다.');
+      }
+      saveDB(db);
+      openDetailModal(appState.activeDetailId);
+      renderCurrentGuardianView();
+    }
+
+    function submitNewReview(e, facilityId) {
+      e.preventDefault();
+      const author = document.getElementById('rev-author-input').value.trim();
+      const rating = parseFloat(document.getElementById('rev-rating-select').value);
+      const text = document.getElementById('rev-text-input').value.trim();
+      if (!author || !text) return;
+
+      const db = loadDB();
+      const fac = db.facilities.find(f => f.id === facilityId);
+      if (fac) {
+        fac.reviews.unshift({
+          id: 'R_' + Date.now(),
+          author,
+          badge: '급여명세서 인증',
+          rating,
+          date: '방금 전 인증',
+          text
+        });
+        saveDB(db);
+        openDetailModal(facilityId);
+        renderCurrentGuardianView();
+        showToast('인증 후기가 등록되었습니다!');
+      }
+    }
+
+    function openConsultModal() {
+      const db = loadDB();
+      const fac = db.facilities.find(f => f.id === appState.activeDetailId);
+      if (!fac) return;
+      document.getElementById('consult-target-title').textContent = fac.name;
+      openModal('consult-modal');
+    }
+
+    function submitConsultRequest(e) {
+      e.preventDefault();
+      const elderName = document.getElementById('consult-elder-name').value.trim();
+      const guardianPhone = document.getElementById('consult-guardian-phone').value.trim();
+      const type = document.querySelector('input[name="consultType"]:checked').value;
+
+      if (!elderName || !guardianPhone || !appState.activeDetailId) return;
+
+      const db = loadDB();
+      db.consultations.unshift({
+        id: 'CS_' + Date.now(),
+        facilityId: appState.activeDetailId,
+        elderName,
+        guardianPhone,
+        type,
+        status: '신규접수',
+        timeAgo: '방금 전'
+      });
+      saveDB(db);
+
+      appState.partnerFacilityId = appState.activeDetailId;
+
+      document.getElementById('consult-elder-name').value = '';
+      document.getElementById('consult-guardian-phone').value = '';
+      closeModal('consult-modal');
+      showToast('무료 상담 신청 완료! [원장님 파트너 센터]에 실시간 접수되었습니다.');
+    }
+
+    function renderPartnerCenter() {
+      const db = loadDB();
+      const selectEl = document.getElementById('partner-facility-select');
+
+      selectEl.innerHTML = db.facilities.map(f => `
+        <option value="${f.id}" ${f.id === appState.partnerFacilityId ? 'selected' : ''}>
+          ${f.name} (${f.region} · ${f.serviceType})
+        </option>
+      `).join('');
+
+      const fac = db.facilities.find(f => f.id === appState.partnerFacilityId) || db.facilities[0];
+      appState.partnerFacilityId = fac.id;
+
+      document.getElementById('p-stat-views').textContent = fac.views;
+      const facConsults = db.consultations.filter(c => c.facilityId === fac.id);
+      document.getElementById('p-stat-consults').textContent = facConsults.length;
+      document.getElementById('p-inbox-count-pill').textContent = facConsults.length;
+
+      renderPartnerConsultList(facConsults);
+
+      document.getElementById('p-input-vacancy').checked = fac.vacancy;
+      document.getElementById('p-seats-text').textContent = `${fac.remainingSeats}석`;
+      document.getElementById('p-input-meal').value = fac.mealFee;
+      document.getElementById('p-input-snack').value = fac.snackFee;
+      document.getElementById('p-input-room').value = fac.roomFee;
+      previewPartnerCost();
+
+      renderPartnerVisualCards(fac);
+    }
+
+    function changePartnerFacility(id) {
+      appState.partnerFacilityId = id;
+      renderPartnerCenter();
+    }
+
+    function switchPartnerTab(tab) {
+      appState.partnerTab = tab;
+      ['inbox', 'cost', 'photo'].forEach(t => {
+        const btn = document.getElementById(`ptab-btn-${t}`);
+        const panel = document.getElementById(`ppanel-${t}`);
+        if (t === tab) {
+          btn.className = 'touch-target py-3 text-center border-b-2 border-mint-600 text-mint-700 transition';
+          panel.classList.remove('hidden');
+        } else {
+          btn.className = 'touch-target py-3 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition';
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    function renderPartnerConsultList(list) {
+      const container = document.getElementById('partner-consults-container');
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-8 text-center">
+            <p class="text-[14px] font-bold text-slate-700 mb-1">접수된 상담 신청이 없습니다</p>
+            <p class="text-[12px] text-slate-400">보호자 검색 화면에서 무료 상담을 신청하면 이곳에 즉시 나타납니다.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(c => {
+        let badgeStyle = 'bg-rose-50 text-rose-600 border-rose-200';
+        if (c.status === '방문예약') badgeStyle = 'bg-amber-50 text-amber-700 border-amber-200';
+        if (c.status === '입소확정') badgeStyle = 'bg-mint-50 text-mint-800 border-mint-200';
+
+        return `
+          <div class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${badgeStyle}">${c.status}</span>
+                <span class="text-[11px] font-bold text-mint-700 bg-mint-50 px-2 py-0.5 rounded-md">${c.type}</span>
+              </div>
+              <span class="text-[11px] text-slate-400">${c.timeAgo}</span>
+            </div>
+
+            <div class="flex items-center justify-between py-2">
+              <div>
+                <p class="text-[15px] font-extrabold text-slate-900">${c.elderName}</p>
+                <p class="text-[13px] font-bold text-slate-600 mt-0.5">${c.guardianPhone}</p>
+              </div>
+              <a href="tel:${c.guardianPhone}" onclick="showToast('${c.guardianPhone} 번호로 전화를 연결합니다.')"
+                 class="touch-target px-3.5 py-2.5 rounded-xl bg-slate-900 text-white text-[12px] font-bold flex items-center gap-1.5 shrink-0">
+                <span>전화 연결</span>
+              </a>
+            </div>
+
+            <div class="pt-2.5 mt-1 border-t border-slate-100 flex items-center justify-between gap-1">
+              <span class="text-[11px] font-semibold text-slate-400">상태 변경:</span>
+              <div class="flex gap-1.5">
+                ${['신규접수', '방문예약', '입소확정'].map(st => `
+                  <button onclick="updateConsultStatus('${c.id}', '${st}')"
+                          class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${c.status === st ? 'bg-mint-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                    ${st}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateConsultStatus(consultId, status) {
+      const db = loadDB();
+      const target = db.consultations.find(c => c.id === consultId);
+      if (target) {
+        target.status = status;
+        saveDB(db);
+        renderPartnerCenter();
+        showToast(`상담 상태가 '${status}'(으)로 변경되었습니다.`);
+      }
+    }
+
+    function stepPartnerSeats(delta) {
+      const db = loadDB();
+      const fac = db.facilities.find(f => f.id === appState.partnerFacilityId);
+      if (!fac) return;
+      fac.remainingSeats = Math.max(0, Math.min(30, (fac.remainingSeats || 0) + delta));
+      document.getElementById('p-seats-text').textContent = `${fac.remainingSeats}석`;
+      saveDB(db);
+    }
+
+    function previewPartnerCost() {
+      const db = loadDB();
+      const fac = db.facilities.find(f => f.id === appState.partnerFacilityId);
+      if (!fac) return;
+
+      const isVacant = document.getElementById('p-input-vacancy').checked;
+      document.getElementById('p-seats-control-row').style.opacity = isVacant ? '1' : '0.4';
+
+      const temp = {
+        ...fac,
+        mealFee: Number(document.getElementById('p-input-meal').value || 0),
+        snackFee: Number(document.getElementById('p-input-snack').value || 0),
+        roomFee: Number(document.getElementById('p-input-room').value || 0)
+      };
+      const calc = calculateMonthlyOutOfPocket(temp, '3등급', 0.15);
+      document.getElementById('p-preview-total').textContent = formatMoney(calc.total);
+      document.getElementById('p-preview-breakdown').textContent =
+        `급여 본인부담 ${formatMoney(calc.careCopay)}원 + 비급여 합계 ${formatMoney(calc.nonBenefit)}원`;
+    }
+
+    function savePartnerCostChanges() {
+      const db = loadDB();
+      const fac = db.facilities.find(f => f.id === appState.partnerFacilityId);
+      if (!fac) return;
+
+      fac.vacancy = document.getElementById('p-input-vacancy').checked;
+      fac.mealFee = Math.max(0, Number(document.getElementById('p-input-meal').value || 0));
+      fac.snackFee = Math.max(0, Number(document.getElementById('p-input-snack').value || 0));
+      fac.roomFee = Math.max(0, Number(document.getElementById('p-input-room').value || 0));
+
+      saveDB(db);
+      showToast('저장 완료! 보호자 검색 화면의 빈자리와 예상 본인부담금이 즉시 업데이트되었습니다.');
+    }
+
+    function renderPartnerVisualCards(fac) {
+      document.getElementById('p-cards-count-badge').textContent = `${fac.photos.length}장`;
+
+      document.getElementById('p-cards-grid').innerHTML = fac.photos.map((p, idx) => `
+        <div class="relative rounded-2xl overflow-hidden border border-slate-200 h-32">
+          ${renderVisualSvgCard(p.theme, p.caption, p.imageUrl)}
+          <button type="button" onclick="removePartnerVisualCard(${idx})"
+                  class="absolute top-2 right-2 w-7 h-7 rounded-full bg-rose-600 text-white text-[13px] font-extrabold flex items-center justify-center shadow">
+            ×
+          </button>
+        </div>
+      `).join('');
+
+      document.getElementById('p-input-greeting').value = fac.greeting;
+
+      document.getElementById('p-tags-selector').innerHTML = ALL_SPECIALTY_TAGS.map(tag => {
+        const selected = fac.tags.includes(tag);
+        return `
+          <button type="button" onclick="togglePartnerSpecialtyTag('${tag}')"
+                  class="px-3 py-1.5 rounded-xl text-[12px] font-bold transition ${selected ? 'bg-mint-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+            ${tag}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function addPartnerVisualCard() {
+      const db = loadDB();
+      const fac = db.facilities.find(f => f.id === appState.partnerFacilityId);
+      if (!fac) return;
+      if (fac.photos.length >= 6) {
+        showToast('식단·생활실 카드는 최대 6장까지 등록할 수 있습니다.');
+        return;
+      }
+      const val = document.getElementById('p-new-card-select').value;
+      const [theme, caption] = val.split('|');
+      fac.photos.push({ theme, caption });
+      saveDB(db);
+      renderPartnerVisualCards(fac);
+      showToast(`'${caption}' 카드가 추가되었습니다.`);
+    }
+
+    function removePartnerVisualCard(idx) {
+      const db = loadDB();
+      const fac = db.facilities.find(f => f.id === appState.partnerFacilityId);
+      if (!fac) return;
+      fac.photos.splice(idx, 1);
+      saveDB(db);
+      renderPartnerVisualCards(fac);
+      showToast('카드가 삭제되었습니다.');
+    }
+
+    function togglePartnerSpecialtyTag(tag) {
+      const db = loadDB();
+      const fac = db.facilities.find(f => f.id === appState.partnerFacilityId);
+      if (!fac) return;
+      const idx = fac.tags.indexOf(tag);
+      if (idx > -1) fac.tags.splice(idx, 1);
+      else fac.tags.push(tag);
+      saveDB(db);
+      renderPartnerVisualCards(fac);
+    }
+
+    function savePartnerPromoChanges() {
+      const db = loadDB();
+      const fac = db.facilities.find(f => f.id === appState.partnerFacilityId);
+      if (!fac) return;
+      fac.greeting = document.getElementById('p-input-greeting').value.trim();
+      saveDB(db);
+      showToast('홍보 정보가 저장되어 보호자 검색 결과에 즉시 반영되었습니다!');
+    }
+
+    function openModal(id) {
+      if (id === 'register-facility-modal') {
+        renderRegisterTagsBox();
+        resetRegPhotoState();
+      }
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const el = document.getElementById('toast-message');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.add('opacity-0');
+      }, 2600);
+    }
+
+    // 앱 초기화
+    window.addEventListener('DOMContentLoaded', () => {
+      syncGlobalBadges();
+      renderCurrentGuardianView();
+      updateBottomNavStyles();
+      setPromoBanner(0);
+      setInterval(() => {
+        cyclePromoBanner(1);
+      }, 5000);
+    });
+  </script>
+</body>
+</html>
