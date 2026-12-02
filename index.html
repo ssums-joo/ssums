@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>썸스 (ssums.com) - 사람 더하기 사람, 전국 요양기관 실시간 검색·비교</title>
+  <title>썸스 (ssums.com) - 사람 더하기 사람, 요양기관 비교플랫폼</title>
   <!-- Pretendard 웹폰트 -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <!-- Leaflet 실제 위경도 지도 스타일 & 스크립트 (실제 GPS 좌표 지도 렌더링용) -->
@@ -158,19 +158,14 @@
       <div class="space-y-3.5 xl:space-y-4">
         <!-- 상단 콤팩트 브랜드 뱃지 바 -->
         <div class="flex items-center justify-between gap-2">
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-sm">
-            <span class="w-5 h-5 rounded-md bg-mint-500 text-white font-black text-[11px] flex items-center justify-center">S+</span>
-            <span class="text-[12px] font-extrabold text-slate-800">ssums.com</span>
-            <span class="text-[11px] font-semibold text-slate-400">사람 더하기 사람</span>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-sm shrink-0">
+            <span class="w-5 h-5 rounded-md bg-mint-500 text-white font-black text-[11px] flex items-center justify-center shrink-0">S+</span>
+            <span class="text-[12px] font-extrabold text-slate-800 whitespace-nowrap">ssums.com</span>
+            <span class="text-[11px] font-semibold text-slate-400 whitespace-nowrap">사람 더하기 사람</span>
           </div>
-          <button type="button" onclick="openChecklistModal()" aria-label="입소 준비 체크리스트"
-                  class="px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200/90 text-amber-900 flex items-center gap-1.5 text-[11px] font-extrabold shadow-sm transition">
-            <svg class="w-3.5 h-3.5 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <span>입소 체크리스트</span>
-            <span id="left-checklist-progress" class="text-[10px] bg-amber-500 text-white px-1.5 py-0.2 rounded-full">0%</span>
-          </button>
+          <span class="px-2.5 py-1 rounded-full bg-mint-50 border border-mint-200 text-[11px] font-extrabold text-mint-800 whitespace-nowrap shrink-0">
+            실시간 요양기관 비교플랫폼
+          </span>
         </div>
 
         <!-- 좌측 실시간 연동 통합 검색창 -->
@@ -227,27 +222,7 @@
           </div>
         </div>
 
-        <!-- 좌측 '장기요양등급 기준 안내' 배너 카드 -->
-        <button type="button" onclick="openModal('grade-guide-modal')"
-                class="w-full text-left bg-white hover:bg-mint-50/70 border border-mint-200/90 rounded-2xl p-3 shadow-sm flex items-center justify-between gap-3 transition group">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-xl bg-mint-50 group-hover:bg-mint-100 text-mint-600 flex items-center justify-center shrink-0 transition">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-              </svg>
-            </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="text-[12px] font-extrabold text-slate-900">장기요양등급 판정 기준 안내</span>
-                <span class="text-[10px] font-extrabold bg-mint-100 text-mint-800 px-1.5 py-0.2 rounded">1~5등급</span>
-              </div>
-              <p class="text-[11px] text-slate-500 truncate mt-0.5">등급별 인정점수 · 본인부담률(15%~0%) · 신청 절차 확인</p>
-            </div>
-          </div>
-          <span class="text-[12px] font-extrabold text-mint-700 shrink-0 group-hover:translate-x-0.5 transition">자세히 ›</span>
-        </button>
-
-        <!-- 좌측 하단 핵심 신뢰 지표 3단 카드 -->
+        <!-- 좌측 핵심 신뢰 지표 3단 카드 -->
         <div class="grid grid-cols-3 gap-2">
           <div class="bg-white rounded-xl p-2.5 border border-slate-200/80 shadow-sm">
             <p class="text-[10px] font-bold text-slate-400">비용 명세서</p>
@@ -298,7 +273,7 @@
                   <span id="cloud-sync-pill-text">클라우드 동기화</span>
                 </button>
               </div>
-              <p class="text-[10px] sm:text-[11px] font-medium text-slate-400 leading-none mt-0.5 truncate">사람 더하기 사람 · 전국 요양기관 비교</p>
+              <p class="text-[10px] sm:text-[11px] font-medium text-slate-400 leading-none mt-0.5 truncate">사람 더하기 사람 · 요양기관 비교플랫폼</p>
             </div>
           </div>
 
@@ -418,20 +393,6 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
               </svg>
             </div>
-          </div>
-
-          <!-- 1024px 미만(새 창·태블릿·모바일) 전용 요양등급 기준 & 입소 체크리스트 빠른 확인 바 -->
-          <div class="lg:hidden grid grid-cols-2 gap-1.5">
-            <button type="button" onclick="openModal('grade-guide-modal')"
-                    class="bg-slate-50 border border-slate-200/80 rounded-xl px-2.5 py-2 text-[11px] font-extrabold text-mint-700 flex items-center justify-between">
-              <span>요양등급 기준</span>
-              <span>›</span>
-            </button>
-            <button type="button" onclick="openChecklistModal()"
-                    class="bg-amber-50/80 border border-amber-200/80 rounded-xl px-2.5 py-2 text-[11px] font-extrabold text-amber-900 flex items-center justify-between">
-              <span>입소 체크리스트</span>
-              <span id="mobile-checklist-progress" class="bg-amber-500 text-white text-[10px] px-1.5 rounded-full">0%</span>
-            </button>
           </div>
 
           <!-- 서비스 유형 필터 탭 + 입소 가능만 보기 토글 -->
@@ -731,15 +692,28 @@
             <div class="flex items-center justify-between">
               <div>
                 <h3 class="text-[15px] font-extrabold text-slate-900">식단·생활실 카드 관리</h3>
-                <p class="text-[12px] text-slate-500">등록된 카드는 보호자 검색 결과 슬라이드에 노출됩니다.</p>
+                <p class="text-[12px] text-slate-500">최소 1장 ~ 최대 20장까지 등록 가능하며 보호자 슬라이드에 노출됩니다.</p>
               </div>
-              <span id="p-cards-count-badge" class="text-[12px] font-bold text-mint-700 bg-mint-50 px-2.5 py-1 rounded-lg">0장</span>
+              <span id="p-cards-count-badge" class="text-[12px] font-bold text-mint-700 bg-mint-50 px-2.5 py-1 rounded-lg shrink-0">0 / 20장</span>
             </div>
 
             <div id="p-cards-grid" class="grid grid-cols-2 gap-2.5"></div>
 
-            <div class="pt-3 border-t border-slate-100 space-y-2">
-              <label class="block text-[12px] font-bold text-slate-700">새 식단·시설 카드 추가하기</label>
+            <!-- 실제 이미지 파일 다중 업로드 지원 영역 -->
+            <div class="pt-3 border-t border-slate-100 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <label class="block text-[12px] font-extrabold text-slate-800">실제 식단·생활실 사진 파일 업로드 (최대 20장)</label>
+                <span class="text-[10px] font-bold text-slate-400">JPG / PNG / WEBP</span>
+              </div>
+              <label class="touch-target w-full py-2.5 px-3 rounded-xl bg-mint-600 hover:bg-mint-700 text-white text-[13px] font-extrabold flex items-center justify-center gap-1.5 cursor-pointer shadow-sm transition">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                </svg>
+                <span>+ 내 기기에서 사진 파일 첨부하기</span>
+                <input id="partner-photo-file-input" type="file" accept="image/*" multiple onchange="handlePartnerPhotoFiles(event)" class="hidden" />
+              </label>
+
+              <label class="block text-[12px] font-bold text-slate-700 pt-1">또는 안내 일러스트 카드 추가하기</label>
               <div class="flex gap-2">
                 <select id="p-new-card-select" class="touch-target flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-[13px] font-bold text-slate-800">
                   <option value="meal|오늘의 영양 건강식단">오늘의 영양 건강식단</option>
@@ -1003,44 +977,7 @@
     </div>
   </div>
 
-  <!-- 4. 입소 준비 체크리스트 모달 -->
-  <div id="checklist-modal" class="fixed inset-0 z-50 hidden modal-viewport-wrap">
-    <div class="absolute inset-0 bg-black/50 animate-fade-in" onclick="closeModal('checklist-modal')"></div>
-    <div class="relative z-10 modal-dialog-card max-w-[540px] bg-white rounded-t-3xl sm:rounded-3xl p-5 animate-slide-up shadow-2xl">
-      <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-4 sm:hidden"></div>
-      <div class="flex items-center justify-between mb-1">
-        <span class="text-[11px] font-extrabold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">보호자 입소 준비 도우미</span>
-        <button onclick="closeModal('checklist-modal')" class="text-slate-400 text-[13px] font-bold">닫기</button>
-      </div>
-      <h3 class="text-[18px] font-extrabold text-slate-900 mb-1">요양원 입소 필수 서류·준비물 체크리스트</h3>
-      <p class="text-[12px] text-slate-500 mb-4">체크하신 항목은 클라우드 동기화 코드와 브라우저에 자동 저장되어 이어서 확인하실 수 있습니다.</p>
-
-      <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 mb-4">
-        <div class="flex items-center justify-between text-[12px] font-extrabold mb-1.5">
-          <span class="text-slate-700">입소 준비 완료율</span>
-          <span id="checklist-modal-percent" class="text-mint-700">0% (0/7)</span>
-        </div>
-        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-          <div id="checklist-modal-bar" class="h-full bg-mint-600 rounded-full transition-all duration-300" style="width: 0%"></div>
-        </div>
-      </div>
-
-      <div id="checklist-items-container" class="space-y-2.5 mb-4"></div>
-
-      <div class="flex gap-2">
-        <button type="button" onclick="resetChecklistItems()"
-                class="touch-target px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-[12px] font-bold">
-          체크 초기화
-        </button>
-        <button type="button" onclick="closeModal('checklist-modal')"
-                class="touch-target flex-1 py-3 rounded-xl bg-mint-600 hover:bg-mint-700 text-white text-[14px] font-extrabold">
-          확인 완료
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 5. 새 요양기관 등록 폼 모달 -->
+  <!-- 4. 새 요양기관 등록 폼 모달 (사진 최소 1장 ~ 최대 20장 필수 검증 적용) -->
   <div id="register-facility-modal" class="fixed inset-0 z-50 hidden modal-viewport-wrap">
     <div class="absolute inset-0 bg-black/50 animate-fade-in" onclick="closeModal('register-facility-modal')"></div>
     <div class="relative z-10 modal-dialog-card max-w-[540px] bg-white rounded-t-3xl sm:rounded-3xl p-5 animate-slide-up shadow-2xl">
@@ -1149,19 +1086,19 @@
           <div id="reg-tags-box" class="flex flex-wrap gap-1.5"></div>
         </div>
 
-        <!-- 다중 사진 첨부 영역 -->
-        <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-3 space-y-2.5">
-          <div class="flex items-center justify-between">
+        <!-- 다중 사진 첨부 영역 (최소 1장 ~ 최대 20장 필수) -->
+        <div id="reg-photo-section" class="bg-slate-50 border border-slate-200/90 rounded-2xl p-3 space-y-2.5 transition">
+          <div class="flex items-center justify-between gap-2">
             <div>
-              <label class="block text-[12px] font-extrabold text-slate-800">식단·생활실·시설 사진 첨부 (최대 6장)</label>
-              <p class="text-[11px] text-slate-500">첨부한 사진이 보호자 검색 카드와 상세 슬라이드에 즉시 노출됩니다.</p>
+              <label class="block text-[12px] font-extrabold text-slate-800">식단·생활실·시설 사진 첨부 (필수 최소 1장 ~ 최대 20장) *</label>
+              <p class="text-[11px] text-slate-500">최소 1장 이상의 사진을 첨부해야 기관 등록이 완료됩니다.</p>
             </div>
-            <span id="reg-photo-count" class="text-[11px] font-extrabold text-mint-700 bg-mint-50 px-2 py-0.5 rounded-full">0 / 6장</span>
+            <span id="reg-photo-count" class="text-[11px] font-extrabold text-rose-600 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full shrink-0">0 / 20장</span>
           </div>
 
           <div class="flex gap-2">
-            <label class="touch-target flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[12px] font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition">
-              <span>+ 사진 파일 첨부</span>
+            <label id="reg-photo-upload-label" class="touch-target flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[12px] font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition">
+              <span>+ 사진 파일 첨부 (최소 1장)</span>
               <input id="reg-photo-file-input" type="file" accept="image/*" multiple onchange="handleRegPhotoFiles(event)" class="hidden" />
             </label>
             <button type="button" onclick="addRegSamplePhotoCard()"
@@ -1187,113 +1124,7 @@
     </div>
   </div>
 
-  <!-- 6. 장기요양등급 상세 안내 모달 -->
-  <div id="grade-guide-modal" class="fixed inset-0 z-50 hidden modal-viewport-wrap">
-    <div class="absolute inset-0 bg-black/50 animate-fade-in" onclick="closeModal('grade-guide-modal')"></div>
-    <div class="relative z-10 modal-dialog-card max-w-[540px] bg-white rounded-t-3xl sm:rounded-3xl p-5 animate-slide-up shadow-2xl">
-      <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-4 sm:hidden"></div>
-      <div class="flex items-center justify-between mb-1">
-        <span class="text-[11px] font-extrabold text-mint-700 bg-mint-50 border border-mint-200 px-2.5 py-0.5 rounded-full">국민건강보험공단 기준</span>
-        <button onclick="closeModal('grade-guide-modal')" class="text-slate-400 text-[13px] font-bold">닫기</button>
-      </div>
-      <h3 class="text-[19px] font-extrabold text-slate-900 mb-1">장기요양등급 판정 기준 및 지원 안내</h3>
-      <p class="text-[12px] text-slate-500 mb-4 leading-relaxed">
-        65세 이상 노인 또는 65세 미만 노인성 질병(치매·뇌혈관질환 등)을 가진 분 중 6개월 이상 혼자서 일상생활이 어려운 경우 등급 판정을 받으실 수 있습니다.
-      </p>
-
-      <div class="space-y-2.5 mb-5">
-        <h4 class="text-[13px] font-extrabold text-slate-800">① 등급별 판정 기준(인정점수) 및 이용 가능 서비스</h4>
-
-        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-[13px] font-extrabold text-mint-700">1등급 (최중증 · 95점 이상)</span>
-            <span class="text-[11px] font-bold bg-mint-100 text-mint-800 px-2 py-0.5 rounded-md">시설급여(요양원) 가능</span>
-          </div>
-          <p class="text-[12px] text-slate-600 leading-relaxed">
-            일상생활에서 전적으로 다른 사람의 도움이 필요한 상태 (와상 상태, 전적인 식사·배설·이동 보조 필요).
-          </p>
-        </div>
-
-        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-[13px] font-extrabold text-mint-700">2등급 (중증 · 75점~95점 미만)</span>
-            <span class="text-[11px] font-bold bg-mint-100 text-mint-800 px-2 py-0.5 rounded-md">시설급여(요양원) 가능</span>
-          </div>
-          <p class="text-[12px] text-slate-600 leading-relaxed">
-            일상생활에서 상당 부분 다른 사람의 도움이 필요한 상태 (휠체어 이동, 식사·옷 갈아입기 상당 보조 필요).
-          </p>
-        </div>
-
-        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-[13px] font-extrabold text-slate-900">3등급 (중등증 · 60점~75점 미만)</span>
-            <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md">재가급여 · 조건부 시설급여</span>
-          </div>
-          <p class="text-[12px] text-slate-600 leading-relaxed">
-            일상생활에서 부분적으로 다른 사람의 도움이 필요한 상태. 주간보호·방문요양 우선 이용 및 가정 돌봄 불가 사유 인정 시 요양원 입소 가능.
-          </p>
-        </div>
-
-        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-[13px] font-extrabold text-slate-900">4등급 (경증 · 51점~60점 미만)</span>
-            <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md">주간보호 · 방문요양 중심</span>
-          </div>
-          <p class="text-[12px] text-slate-600 leading-relaxed">
-            일상생활에서 일정 부분 다른 사람의 도움이 필요한 상태로 주간보호센터, 방문요양, 방문간호, 복지용구 서비스를 이용할 수 있습니다.
-          </p>
-        </div>
-
-        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-[13px] font-extrabold text-slate-900">5등급 (45점~51점 미만) · 인지지원등급 (45점 미만)</span>
-            <span class="text-[11px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-md">치매 특화 급여</span>
-          </div>
-          <p class="text-[12px] text-slate-600 leading-relaxed">
-            치매(의사소견서 치매 상병 기재) 어르신을 위한 등급으로, 주간보호센터 인지 프로그램 및 치매전담 방문요양을 지원받습니다.
-          </p>
-        </div>
-      </div>
-
-      <div class="bg-mint-50/80 border border-mint-200 rounded-2xl p-4 mb-5">
-        <h4 class="text-[13px] font-extrabold text-mint-900 mb-2">② 대상자별 급여 본인부담률 (비급여 식대·간식비 별도)</h4>
-        <div class="grid grid-cols-2 gap-2 text-[12px]">
-          <div class="bg-white rounded-xl p-2.5 border border-mint-100">
-            <p class="font-extrabold text-slate-800">일반 대상자</p>
-            <p class="text-mint-700 font-black text-[14px] mt-0.5">15% <span class="text-[11px] font-medium text-slate-400">(시설 20%)</span></p>
-          </div>
-          <div class="bg-white rounded-xl p-2.5 border border-mint-100">
-            <p class="font-extrabold text-slate-800">감경 대상자 (건보료 기준)</p>
-            <p class="text-mint-700 font-black text-[14px] mt-0.5">6% 또는 9% <span class="text-[11px] font-medium text-slate-400">(40~60% 감경)</span></p>
-          </div>
-          <div class="bg-white rounded-xl p-2.5 border border-mint-100">
-            <p class="font-extrabold text-slate-800">의료급여 수급권자</p>
-            <p class="text-mint-700 font-black text-[14px] mt-0.5">6% <span class="text-[11px] font-medium text-slate-400">(60% 감경)</span></p>
-          </div>
-          <div class="bg-white rounded-xl p-2.5 border border-mint-100">
-            <p class="font-extrabold text-slate-800">기초생활수급자</p>
-            <p class="text-mint-700 font-black text-[14px] mt-0.5">0% <span class="text-[11px] font-medium text-slate-400">(전액 면제)</span></p>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-slate-900 text-white rounded-2xl p-4 mb-4">
-        <h4 class="text-[13px] font-extrabold text-mint-300 mb-2">③ 장기요양등급 신청 절차 (평균 30일 소요)</h4>
-        <ol class="text-[12px] text-slate-300 space-y-1.5 list-decimal list-inside">
-          <li>국민건강보험공단 지사 방문·우편·인터넷(<span class="text-white font-bold">The건강보험</span>) 신청</li>
-          <li>공단 직원의 어르신 댁 방문 인정조사 (신체·인지·행동변화 52개 항목)</li>
-          <li>의사소견서 제출 및 등급판정위원회 심의 후 <span class="text-white font-bold">장기요양인정서</span> 발급</li>
-        </ol>
-      </div>
-
-      <button type="button" onclick="closeModal('grade-guide-modal')"
-              class="touch-target w-full py-3.5 rounded-2xl bg-mint-600 hover:bg-mint-700 text-white font-extrabold text-[14px]">
-        내용 확인 및 닫기
-      </button>
-    </div>
-  </div>
-
-  <!-- 7. 보호자 / 원장님 구분 로그인 · 회원가입 모달 -->
+  <!-- 5. 보호자 / 원장님 구분 로그인 · 회원가입 모달 -->
   <div id="auth-modal" class="fixed inset-0 z-50 hidden modal-viewport-wrap">
     <div class="absolute inset-0 bg-black/50 animate-fade-in" onclick="closeModal('auth-modal')"></div>
     <div class="relative z-10 modal-dialog-card max-w-[520px] bg-white rounded-t-3xl sm:rounded-3xl p-5 animate-slide-up shadow-2xl">
@@ -1317,6 +1148,27 @@
                   class="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-[12px] font-bold text-slate-700 shrink-0">
             로그아웃
           </button>
+        </div>
+      </div>
+
+      <!-- 베타테스트 전용 원클릭 테스트 계정 (보호자 5개 · 원장님 5개) -->
+      <div class="bg-slate-900 text-white rounded-2xl p-3.5 mb-4 space-y-2.5 border border-slate-800">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span class="text-[11px] font-extrabold text-amber-300">BETA TEST · 원클릭 테스트 계정 (총 10개)</span>
+          </div>
+          <span class="text-[10px] font-bold text-slate-400">터치 시 즉시 로그인</span>
+        </div>
+
+        <div class="space-y-1.5">
+          <p class="text-[10px] font-extrabold text-mint-300">① 보호자 테스트 권한 (5개)</p>
+          <div id="beta-guardian-accounts" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
+        </div>
+
+        <div class="space-y-1.5 pt-1 border-t border-white/10">
+          <p class="text-[10px] font-extrabold text-amber-300">② 원장님 테스트 권한 · 공단 11자리 인증완료 (5개)</p>
+          <div id="beta-partner-accounts" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
         </div>
       </div>
 
@@ -1406,7 +1258,7 @@
     </div>
   </div>
 
-  <!-- 8. 여러 기기 간 클라우드 데이터 동기화 모달 -->
+  <!-- 6. 여러 기기 간 클라우드 데이터 동기화 모달 -->
   <div id="sync-modal" class="fixed inset-0 z-50 hidden modal-viewport-wrap">
     <div class="absolute inset-0 bg-black/50 animate-fade-in" onclick="closeModal('sync-modal')"></div>
     <div class="relative z-10 modal-dialog-card max-w-[520px] bg-white rounded-t-3xl sm:rounded-3xl p-5 animate-slide-up shadow-2xl">
@@ -1417,7 +1269,7 @@
       </div>
       <h3 class="text-[18px] font-extrabold text-slate-900 mb-1">PC · 스마트폰 · 태블릿 데이터 동기화</h3>
       <p class="text-[12px] text-slate-500 mb-4 leading-relaxed">
-        동일한 <strong>동기화 방 코드(Sync ID)</strong>를 입력하면 가족의 스마트폰과 원장님 PC 간에 빈자리, 상담 내역, 찜목록, 입소 체크리스트가 실시간으로 동기화됩니다.
+        동일한 <strong>동기화 방 코드(Sync ID)</strong>를 입력하면 가족의 스마트폰과 원장님 PC 간에 빈자리, 상담 내역, 찜목록 데이터가 실시간으로 동기화됩니다.
       </p>
 
       <div class="bg-slate-900 text-white rounded-2xl p-4 mb-4 space-y-2.5">
@@ -1461,7 +1313,7 @@
     </div>
   </div>
 
-  <!-- 9. 실제 카카오맵 API 키 연동 설정 모달 -->
+  <!-- 7. 실제 카카오맵 API 키 연동 설정 모달 -->
   <div id="kakao-map-config-modal" class="fixed inset-0 z-50 hidden modal-viewport-wrap">
     <div class="absolute inset-0 bg-black/50 animate-fade-in" onclick="closeModal('kakao-map-config-modal')"></div>
     <div class="relative z-10 modal-dialog-card max-w-[500px] bg-white rounded-t-3xl sm:rounded-3xl p-5 animate-slide-up shadow-2xl">
@@ -1495,7 +1347,7 @@
     </div>
   </div>
 
-  <!-- 10. 입소 비용 명세서 저장 및 가족 카카오톡 공유 카드 생성 모달 -->
+  <!-- 8. 입소 비용 명세서 저장 및 가족 카카오톡 공유 카드 생성 모달 -->
   <div id="statement-modal" class="fixed inset-0 z-50 hidden modal-viewport-wrap">
     <div class="absolute inset-0 bg-black/55 animate-fade-in no-print" onclick="closeModal('statement-modal')"></div>
     <div class="relative z-10 modal-dialog-card max-w-[520px] bg-white rounded-t-3xl sm:rounded-3xl p-5 animate-slide-up shadow-2xl">
@@ -1608,6 +1460,9 @@
     // =========================================================================
     // 1. 깨지지 않는 자체 SVG 일러스트 및 첨부 사진 카드 빌더
     // =========================================================================
+    const MAX_FACILITY_PHOTOS = 20;
+    const MIN_FACILITY_PHOTOS = 1;
+
     function renderVisualSvgCard(theme, caption, imageUrl = '') {
       const safeCaption = escapeHtml(caption || '시설 안내 사진');
       if (imageUrl) {
@@ -1700,7 +1555,7 @@
     // =========================================================================
     // 2. 데이터베이스 및 실제 위·경도 좌표(WGS84), 공단 기관번호(11자리) 시드 데이터
     // =========================================================================
-    const DB_KEY = 'ssums_realtime_search_db_v5';
+    const DB_KEY = 'ssums_realtime_search_db_v6';
     const SYNC_ROOM_KEY = 'ssums_cloud_sync_room';
     const KAKAO_KEY_STORAGE = 'ssums_kakao_maps_appkey';
 
@@ -1709,19 +1564,8 @@
       '#24시간면회', '#집앞안전송영', '#촉탁의주2회', '#도심형요양'
     ];
 
-    const DEFAULT_CHECKLIST = [
-      { id: 'CHK_1', title: '장기요양인정서 및 표준장기요양이용계획서', desc: '국민건강보험공단 발급 서류 (등급 확인 필수)', done: true },
-      { id: 'CHK_2', title: '입소용 건강진단서 (전염성 질환 검사 포함)', desc: '결핵, B형간염, 피부질환 등 입소 1개월 이내 발급본', done: false },
-      { id: 'CHK_3', title: '현재 복용 중인 약 및 처방전·의사소견서', desc: '복용 시간과 용량이 적힌 약봉투 또는 처방전 지참', done: false },
-      { id: 'CHK_4', title: '어르신 신분증 및 주보호자 신분증·도장', desc: '입소 계약서 작성 및 본인 확인용', done: false },
-      { id: 'CHK_5', title: '가족관계증명서 및 주민등록등본 (각 1통)', desc: '보호자 관계 확인 및 기초생활·감경 대상 확인', done: false },
-      { id: 'CHK_6', title: '어르신 개인 물품 (여벌 옷, 미끄럼방지 실내화)', desc: '이름표(네임펜) 표기 권장, 개인 세면도구', done: false },
-      { id: 'CHK_7', title: '월 예상 본인부담금 및 비급여 식대·간식비 최종 확인', desc: '썸스 상세 페이지에서 급여+비급여 합계 사전 비교', done: false }
-    ];
-
     const SEED_DATABASE = {
       bookmarkedIds: ['FAC_01', 'FAC_04'],
-      checklist: DEFAULT_CHECKLIST,
       facilities: [
         {
           id: 'FAC_01',
@@ -2070,11 +1914,20 @@
         const roomKey = `${DB_KEY}_${getSyncRoomId()}`;
         const raw = localStorage.getItem(roomKey) || localStorage.getItem(DB_KEY);
         if (!raw) {
-          localStorage.setItem(roomKey, JSON.stringify(SEED_DATABASE));
-          return JSON.parse(JSON.stringify(SEED_DATABASE));
+          const initial = JSON.parse(JSON.stringify(SEED_DATABASE));
+          try {
+            localStorage.setItem(roomKey, JSON.stringify(initial));
+          } catch (storageErr) {
+            // 초기 저장 실패 시 메모리 객체 반환
+          }
+          return initial;
         }
         const parsed = JSON.parse(raw);
-        if (!parsed.checklist) parsed.checklist = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+        if (!parsed || !Array.isArray(parsed.facilities)) {
+          return JSON.parse(JSON.stringify(SEED_DATABASE));
+        }
+        if (!Array.isArray(parsed.bookmarkedIds)) parsed.bookmarkedIds = [];
+        if (!Array.isArray(parsed.consultations)) parsed.consultations = [];
         return parsed;
       } catch (e) {
         return JSON.parse(JSON.stringify(SEED_DATABASE));
@@ -2086,8 +1939,14 @@
       const roomKey = `${DB_KEY}_${roomId}`;
       db.updatedAt = new Date().toISOString();
       const serialized = JSON.stringify(db);
-      localStorage.setItem(roomKey, serialized);
-      localStorage.setItem(DB_KEY, serialized);
+
+      try {
+        localStorage.setItem(roomKey, serialized);
+        localStorage.setItem(DB_KEY, serialized);
+      } catch (err) {
+        // QuotaExceededError 등 브라우저 저장 용량 초과 시 예외 전파
+        throw err;
+      }
 
       const syncTimeEl = document.getElementById('sync-last-time');
       if (syncTimeEl) {
@@ -2096,7 +1955,11 @@
       }
 
       if (broadcast && syncChannel) {
-        syncChannel.postMessage({ type: 'DB_SYNC', roomId, payload: db });
+        try {
+          syncChannel.postMessage({ type: 'DB_SYNC', roomId, payload: db });
+        } catch (bcErr) {
+          // BroadcastChannel 전송 실패 무시
+        }
       }
       syncGlobalBadges();
     }
@@ -2104,7 +1967,9 @@
     if (syncChannel) {
       syncChannel.onmessage = (ev) => {
         if (ev.data && ev.data.type === 'DB_SYNC' && ev.data.roomId === getSyncRoomId()) {
-          localStorage.setItem(`${DB_KEY}_${ev.data.roomId}`, JSON.stringify(ev.data.payload));
+          try {
+            localStorage.setItem(`${DB_KEY}_${ev.data.roomId}`, JSON.stringify(ev.data.payload));
+          } catch (e) {}
           syncGlobalBadges();
           if (appState.mode === 'partner') renderPartnerCenter();
           else renderCurrentGuardianView();
@@ -2129,7 +1994,7 @@
       }
       localStorage.setItem(SYNC_ROOM_KEY, newRoom);
       const pillText = document.getElementById('cloud-sync-pill-text');
-      if (pillText) pillText.textContent = newRoom;
+      if (pillText) pillText.textContent = '클라우드 동기화';
       syncGlobalBadges();
       renderCurrentGuardianView();
       if (appState.mode === 'partner') renderPartnerCenter();
@@ -2163,7 +2028,7 @@
           localStorage.setItem(SYNC_ROOM_KEY, decoded.room);
           document.getElementById('cloud-sync-room-input').value = decoded.room;
           const pillText = document.getElementById('cloud-sync-pill-text');
-          if (pillText) pillText.textContent = decoded.room;
+          if (pillText) pillText.textContent = '클라우드 동기화';
         }
         saveDB(decoded.db);
         closeModal('sync-modal');
@@ -2171,7 +2036,7 @@
         if (appState.mode === 'partner') renderPartnerCenter();
         showToast('다른 기기의 모든 데이터가 성공적으로 동기화되었습니다!');
       } catch (err) {
-        showToast('올바르지 않은 동기화 코드입니다. 다시 확인해 주세요.');
+        showToast('올바르지 않은 동기화 코드 또는 저장 공간 부족입니다.');
       }
     }
 
@@ -3053,7 +2918,7 @@
         let statusDesc = '원장님 파트너 센터에 상담 요청이 전달되어 확인 중입니다.';
         if (c.status === '방문예약') {
           statusBadge = 'bg-amber-50 text-amber-800 border-amber-200';
-          statusDesc = '기관 방문 상담 일정이 확정되었습니다. [입소 체크리스트]를 함께 준비해 보세요.';
+          statusDesc = '기관 방문 상담 일정이 확정되었습니다. 방문 전 궁금한 점을 미리 메모해 두세요.';
         } else if (c.status === '입소확정') {
           statusBadge = 'bg-mint-50 text-mint-800 border-mint-200';
           statusDesc = '최종 입소 절차가 확정되었습니다. 축하드립니다!';
@@ -3228,7 +3093,7 @@
     }
 
     // =========================================================================
-    // 7. 공단 장기요양기관 번호(11자리) 검증 & 새 요양기관 등록 폼 로직
+    // 7. 공단 장기요양기관 번호(11자리) 검증 & 새 요양기관 등록 (최소 1장 ~ 최대 20장 필수)
     // =========================================================================
     function formatNhisCodeInput(inputEl, statusElId) {
       const digits = inputEl.value.replace(/\D/g, '').slice(0, 11);
@@ -3302,20 +3167,21 @@
       renderRegPhotoPreviews();
     }
 
+    // 20장 다중 업로드 시 localStorage 용량 초과(QuotaExceededError)를 방지하기 위한 이미지 최적화 압축
     function compressImageToDataUrl(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
           const img = new Image();
           img.onload = () => {
-            const maxW = 720;
+            const maxW = 560;
             const scale = img.width > maxW ? maxW / img.width : 1;
             const canvas = document.createElement('canvas');
             canvas.width = Math.round(img.width * scale);
             canvas.height = Math.round(img.height * scale);
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', 0.78));
+            resolve(canvas.toDataURL('image/jpeg', 0.68));
           };
           img.onerror = reject;
           img.src = ev.target.result;
@@ -3329,14 +3195,15 @@
       const files = Array.from(event.target.files || []);
       if (files.length === 0) return;
 
-      const remain = 6 - regAttachedPhotos.length;
+      const remain = MAX_FACILITY_PHOTOS - regAttachedPhotos.length;
       if (remain <= 0) {
-        showToast('사진은 최대 6장까지 첨부할 수 있습니다.');
+        showToast(`사진은 최대 ${MAX_FACILITY_PHOTOS}장까지 첨부할 수 있습니다.`);
         event.target.value = '';
         return;
       }
 
       const targetFiles = files.slice(0, remain);
+      let addedCount = 0;
       for (const file of targetFiles) {
         try {
           const dataUrl = await compressImageToDataUrl(file);
@@ -3346,6 +3213,7 @@
             caption: cleanName,
             imageUrl: dataUrl
           });
+          addedCount++;
         } catch (err) {
           showToast('일부 이미지 파일을 읽지 못했습니다.');
         }
@@ -3353,12 +3221,16 @@
 
       event.target.value = '';
       renderRegPhotoPreviews();
-      showToast(`사진 ${targetFiles.length}장이 첨부되었습니다.`);
+      if (files.length > remain) {
+        showToast(`최대 ${MAX_FACILITY_PHOTOS}장 한도로 ${addedCount}장만 추가되었습니다.`);
+      } else if (addedCount > 0) {
+        showToast(`사진 ${addedCount}장이 첨부되었습니다. (총 ${regAttachedPhotos.length}/${MAX_FACILITY_PHOTOS}장)`);
+      }
     }
 
     function addRegSamplePhotoCard() {
-      if (regAttachedPhotos.length >= 6) {
-        showToast('사진은 최대 6장까지 등록할 수 있습니다.');
+      if (regAttachedPhotos.length >= MAX_FACILITY_PHOTOS) {
+        showToast(`사진은 최대 ${MAX_FACILITY_PHOTOS}장까지 등록할 수 있습니다.`);
         return;
       }
       const preset = SAMPLE_PHOTO_PRESETS[regAttachedPhotos.length % SAMPLE_PHOTO_PRESETS.length];
@@ -3384,14 +3256,21 @@
     function renderRegPhotoPreviews() {
       const countEl = document.getElementById('reg-photo-count');
       const gridEl = document.getElementById('reg-photo-preview-grid');
+      const sectionEl = document.getElementById('reg-photo-section');
       if (!countEl || !gridEl) return;
 
-      countEl.textContent = `${regAttachedPhotos.length} / 6장`;
+      countEl.textContent = `${regAttachedPhotos.length} / ${MAX_FACILITY_PHOTOS}장`;
+      if (regAttachedPhotos.length >= MIN_FACILITY_PHOTOS) {
+        countEl.className = 'text-[11px] font-extrabold text-mint-700 bg-mint-50 border border-mint-200 px-2 py-0.5 rounded-full shrink-0';
+        if (sectionEl) sectionEl.className = 'bg-slate-50 border border-slate-200/90 rounded-2xl p-3 space-y-2.5 transition';
+      } else {
+        countEl.className = 'text-[11px] font-extrabold text-rose-600 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full shrink-0';
+      }
 
       if (regAttachedPhotos.length === 0) {
         gridEl.innerHTML = `
-          <div class="col-span-2 py-4 px-3 rounded-xl border border-dashed border-slate-300 bg-white text-center text-[11px] text-slate-400">
-            첨부된 사진이 없습니다. 위 [사진 파일 첨부] 버튼으로 식단·생활실·재활실 사진을 선택해 보세요.
+          <div class="col-span-2 py-4 px-3 rounded-xl border border-dashed border-rose-300 bg-white text-center text-[11px] text-rose-600 font-bold">
+            필수 안내: 최소 1장 이상의 사진을 첨부해 주세요. 위 [사진 파일 첨부] 또는 [샘플 카드 추가]를 눌러주세요.
           </div>
         `;
         return;
@@ -3451,6 +3330,21 @@
         return;
       }
 
+      // 최소 1장 ~ 최대 20장 필수 검증 (0장일 경우 자동 대체하지 않고 차단 및 안내)
+      if (regAttachedPhotos.length < MIN_FACILITY_PHOTOS) {
+        const sectionEl = document.getElementById('reg-photo-section');
+        const uploadLabel = document.getElementById('reg-photo-upload-label');
+        if (sectionEl) {
+          sectionEl.className = 'bg-rose-50/70 border-2 border-rose-500 rounded-2xl p-3 space-y-2.5 transition';
+          sectionEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        if (uploadLabel) {
+          uploadLabel.focus();
+        }
+        showToast('최소 1장 이상의 식단·생활실·시설 사진을 첨부해야 등록할 수 있습니다!');
+        return;
+      }
+
       const nhisOrgCode = document.getElementById('reg-nhis-code').value.trim();
       const serviceType = document.getElementById('reg-service-type').value;
       const nhisGrade = document.getElementById('reg-nhis-grade').value;
@@ -3470,16 +3364,11 @@
         ? { lat: parsedLat, lng: parsedLng }
         : resolveCoordinatesFromRegion(region, address);
 
-      const finalPhotos = regAttachedPhotos.length > 0
-        ? regAttachedPhotos.map((p, idx) => ({
-            theme: p.theme || 'room',
-            caption: (p.caption || '').trim() || `시설 안내 사진 ${idx + 1}`,
-            imageUrl: p.imageUrl || ''
-          }))
-        : [
-            { theme: 'meal', caption: '오늘의 영양 건강식단', imageUrl: '' },
-            { theme: 'room', caption: '쾌적한 어르신 생활실', imageUrl: '' }
-          ];
+      const finalPhotos = regAttachedPhotos.slice(0, MAX_FACILITY_PHOTOS).map((p, idx) => ({
+        theme: p.theme || 'room',
+        caption: (p.caption || '').trim() || `시설 안내 사진 ${idx + 1}`,
+        imageUrl: p.imageUrl || ''
+      }));
 
       const db = loadDB();
       const newId = 'FAC_' + Date.now();
@@ -3519,7 +3408,7 @@
       try {
         saveDB(db);
       } catch (err) {
-        showToast('브라우저 저장 용량을 초과했습니다. 사진 장수를 줄여서 등록해 주세요.');
+        showToast('브라우저 저장 용량(5MB) 한도를 초과했습니다. 사진 장수를 줄이거나 용량이 작은 사진으로 다시 시도해 주세요.');
         return;
       }
 
@@ -3533,66 +3422,11 @@
       closeModal('register-facility-modal');
       renderCurrentGuardianView();
       if (appState.mode === 'partner') renderPartnerCenter();
-      showToast(`'${name}' 기관이 공단번호(${nhisOrgCode}) 인증과 함께 GPS 지도에 등록되었습니다!`);
+      showToast(`'${name}' 기관이 사진 ${finalPhotos.length}장과 함께 GPS 지도에 등록되었습니다!`);
     }
 
     // =========================================================================
-    // 8. 입소 준비 체크리스트 로직
-    // =========================================================================
-    function renderChecklistItems() {
-      const db = loadDB();
-      const items = db.checklist || [];
-      const doneCount = items.filter(i => i.done).length;
-      const percent = items.length ? Math.round((doneCount / items.length) * 100) : 0;
-
-      document.getElementById('checklist-modal-percent').textContent = `${percent}% (${doneCount}/${items.length})`;
-      document.getElementById('checklist-modal-bar').style.width = `${percent}%`;
-      const leftChkBadge = document.getElementById('left-checklist-progress');
-      if (leftChkBadge) leftChkBadge.textContent = `${percent}%`;
-      const mobileChkBadge = document.getElementById('mobile-checklist-progress');
-      if (mobileChkBadge) mobileChkBadge.textContent = `${percent}%`;
-
-      document.getElementById('checklist-items-container').innerHTML = items.map(item => `
-        <label class="flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer transition ${
-          item.done ? 'bg-mint-50/60 border-mint-200' : 'bg-white border-slate-200 hover:bg-slate-50'
-        }">
-          <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')"
-                 class="mt-0.5 w-5 h-5 rounded-md accent-mint-600 cursor-pointer shrink-0" />
-          <div class="min-w-0 flex-1">
-            <p class="text-[13px] font-extrabold ${item.done ? 'line-through text-slate-400' : 'text-slate-900'}">
-              ${escapeHtml(item.title)}
-            </p>
-            <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">${escapeHtml(item.desc)}</p>
-          </div>
-        </label>
-      `).join('');
-    }
-
-    function toggleChecklistItem(id) {
-      const db = loadDB();
-      const target = db.checklist.find(i => i.id === id);
-      if (target) {
-        target.done = !target.done;
-        saveDB(db);
-        renderChecklistItems();
-      }
-    }
-
-    function resetChecklistItems() {
-      const db = loadDB();
-      db.checklist.forEach(i => { i.done = false; });
-      saveDB(db);
-      renderChecklistItems();
-      showToast('입소 체크리스트가 초기화되었습니다.');
-    }
-
-    function openChecklistModal() {
-      renderChecklistItems();
-      openModal('checklist-modal');
-    }
-
-    // =========================================================================
-    // 9. 모드 전환 & 원장님 회원(공단 번호 인증) 권한 검증 & 배지 동기화
+    // 8. 모드 전환 & 원장님 회원(공단 번호 인증) 권한 검증 & 배지 동기화
     // =========================================================================
     function isPartnerAuthenticated() {
       const db = loadDB();
@@ -3721,14 +3555,6 @@
         partnerBanner.textContent = `${db.currentUser.name} 원장님${facInfo}${codeInfo}`;
       }
 
-      const items = db.checklist || [];
-      const doneCount = items.filter(i => i.done).length;
-      const percent = items.length ? Math.round((doneCount / items.length) * 100) : 0;
-      const leftChkBadge = document.getElementById('left-checklist-progress');
-      if (leftChkBadge) leftChkBadge.textContent = `${percent}%`;
-      const mobileChkBadge = document.getElementById('mobile-checklist-progress');
-      if (mobileChkBadge) mobileChkBadge.textContent = `${percent}%`;
-
       const authText = document.getElementById('header-auth-text');
       const authBtn = document.getElementById('header-auth-btn');
       if (authText && authBtn) {
@@ -3744,8 +3570,115 @@
     }
 
     // =========================================================================
-    // 9-1. 보호자 / 원장님 구분 로그인 · 회원가입 로직 (공단 11자리 번호 인증)
+    // 9. 보호자 / 원장님 구분 로그인 · 회원가입 로직 (공단 11자리 번호 인증)
     // =========================================================================
+    const BETA_TEST_ACCOUNTS = {
+      guardians: [
+        { id: 'BETA_G1', role: 'guardian', name: '김보호1 (3등급)', phone: '010-1001-0001', grade: '3등급', copayRate: 0.15, desc: '일반 15%' },
+        { id: 'BETA_G2', role: 'guardian', name: '이보호2 (1~2등급)', phone: '010-1001-0002', grade: '1~2등급', copayRate: 0.09, desc: '감경 9%' },
+        { id: 'BETA_G3', role: 'guardian', name: '박보호3 (4~5등급)', phone: '010-1001-0003', grade: '4~5등급', copayRate: 0.06, desc: '감경 6%' },
+        { id: 'BETA_G4', role: 'guardian', name: '최보호4 (기초수급)', phone: '010-1001-0004', grade: '1~2등급', copayRate: 0, desc: '수급 0%' },
+        { id: 'BETA_G5', role: 'guardian', name: '정보호5 (등급신청전)', phone: '010-1001-0005', grade: '등급 신청전', copayRate: 0.15, desc: '예상 15%' }
+      ],
+      partners: [
+        { id: 'BETA_P1', role: 'partner', name: '김천사', phone: '010-2002-0001', facilityId: 'FAC_01', facilityName: '천사의집노인요양원', nhisOrgCode: '2-28170-00114' },
+        { id: 'BETA_P2', role: 'partner', name: '박해오름', phone: '010-2002-0002', facilityId: 'FAC_02', facilityName: '해오름요양원', nhisOrgCode: '2-28185-00208' },
+        { id: 'BETA_P3', role: 'partner', name: '정인하', phone: '010-2002-0003', facilityId: 'FAC_03', facilityName: '인하요양원', nhisOrgCode: '2-28170-00319' },
+        { id: 'BETA_P4', role: 'partner', name: '최송도', phone: '010-2002-0004', facilityId: 'FAC_04', facilityName: '송도요양원', nhisOrgCode: '2-28185-00412' },
+        { id: 'BETA_P5', role: 'partner', name: '오사랑', phone: '010-2002-0005', facilityId: 'FAC_06', facilityName: '사랑실버요양원', nhisOrgCode: '2-28200-00615' }
+      ]
+    };
+
+    function renderBetaTestAccountButtons() {
+      const gBox = document.getElementById('beta-guardian-accounts');
+      const pBox = document.getElementById('beta-partner-accounts');
+      if (!gBox || !pBox) return;
+
+      const db = loadDB();
+      const currentPhone = db.currentUser ? db.currentUser.phone : '';
+
+      gBox.innerHTML = BETA_TEST_ACCOUNTS.guardians.map((acc, idx) => {
+        const isCurrent = currentPhone === acc.phone;
+        return `
+          <button type="button" onclick="loginWithBetaAccount('guardian', ${idx})"
+                  class="px-2.5 py-2 rounded-xl text-left border transition ${
+                    isCurrent
+                      ? 'bg-mint-500 text-slate-950 border-mint-300 font-black'
+                      : 'bg-white/10 hover:bg-white/20 text-white border-white/15'
+                  }">
+            <p class="text-[11px] font-extrabold truncate">${escapeHtml(acc.name)}</p>
+            <p class="text-[10px] ${isCurrent ? 'text-slate-900 font-bold' : 'text-slate-300'}">${acc.phone.slice(-4)} · ${acc.desc}</p>
+          </button>
+        `;
+      }).join('');
+
+      pBox.innerHTML = BETA_TEST_ACCOUNTS.partners.map((acc, idx) => {
+        const isCurrent = currentPhone === acc.phone;
+        return `
+          <button type="button" onclick="loginWithBetaAccount('partner', ${idx})"
+                  class="px-2.5 py-2 rounded-xl text-left border transition ${
+                    isCurrent
+                      ? 'bg-amber-300 text-slate-950 border-amber-200 font-black'
+                      : 'bg-white/10 hover:bg-white/20 text-white border-white/15'
+                  }">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-extrabold truncate">${escapeHtml(acc.facilityName)}</span>
+              <span class="text-[9px] px-1.5 py-0.5 rounded ${isCurrent ? 'bg-slate-900 text-white' : 'bg-mint-500/20 text-mint-300'} shrink-0">${acc.name} 원장</span>
+            </div>
+            <p class="text-[10px] mt-0.5 ${isCurrent ? 'text-slate-900 font-bold' : 'text-slate-300'}">기관기호 ${acc.nhisOrgCode}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function loginWithBetaAccount(role, index) {
+      const list = role === 'partner' ? BETA_TEST_ACCOUNTS.partners : BETA_TEST_ACCOUNTS.guardians;
+      const acc = list[index];
+      if (!acc) return;
+
+      const db = loadDB();
+      if (!Array.isArray(db.users)) db.users = [];
+
+      const userRecord = {
+        role: acc.role,
+        name: acc.name,
+        phone: acc.phone,
+        facilityName: acc.facilityName || '',
+        nhisOrgCode: acc.nhisOrgCode || ''
+      };
+
+      const existingIdx = db.users.findIndex(u => u.phone === acc.phone && u.role === acc.role);
+      if (existingIdx > -1) db.users[existingIdx] = userRecord;
+      else db.users.push(userRecord);
+
+      db.currentUser = userRecord;
+
+      if (acc.role === 'partner' && acc.facilityId) {
+        appState.partnerFacilityId = acc.facilityId;
+        const targetFac = db.facilities.find(f => f.id === acc.facilityId);
+        if (targetFac) targetFac.nhisOrgCode = acc.nhisOrgCode;
+      } else if (acc.role === 'guardian') {
+        appState.grade = acc.grade || '3등급';
+        appState.copayRate = typeof acc.copayRate === 'number' ? acc.copayRate : 0.15;
+        const gradeSel = document.getElementById('calc-grade-select');
+        const copaySel = document.getElementById('calc-copay-select');
+        if (gradeSel) gradeSel.value = appState.grade;
+        if (copaySel) copaySel.value = String(appState.copayRate);
+      }
+
+      saveDB(db);
+      closeModal('auth-modal');
+
+      if (acc.role === 'partner') {
+        switchMode('partner');
+        showToast(`[베타테스트] ${acc.facilityName} (${acc.name} 원장님) 권한으로 로그인되었습니다.`);
+      } else {
+        if (appState.mode !== 'guardian') switchMode('guardian');
+        else renderCurrentGuardianView();
+        showToast(`[베타테스트] ${acc.name} 보호자 권한으로 로그인되었습니다.`);
+      }
+    }
+
     let authModalState = {
       role: 'guardian',
       tab: 'login'
@@ -3759,21 +3692,25 @@
         subtitleEl.textContent = customSubtitle || '회원 유형을 선택하시면 맞춤 화면(보호자 비교 / 원장님 파트너 센터)으로 바로 연결됩니다.';
       }
 
+      renderBetaTestAccountButtons();
+
       if (db.currentUser) {
         loggedBox.classList.remove('hidden');
         const isPartner = db.currentUser.role === 'partner';
         document.getElementById('auth-current-role-badge').textContent = isPartner
-          ? `원장님 (공단기호 ${db.currentUser.nhisOrgCode || '인증완료'})`
+          ? `원장님 회원 · 기관기호 ${db.currentUser.nhisOrgCode || '미인증'}`
           : '보호자 회원';
-        document.getElementById('auth-current-user-info').textContent = isPartner && db.currentUser.facilityName
-          ? `${db.currentUser.name} 원장님 (${db.currentUser.facilityName})`
+        document.getElementById('auth-current-user-info').textContent = isPartner
+          ? `${db.currentUser.name} 원장님 (${db.currentUser.facilityName || '소속기관'})`
           : `${db.currentUser.name} 보호자님`;
-        document.getElementById('auth-current-user-sub').textContent = db.currentUser.phone || '';
-        selectAuthRole(forcedRole || db.currentUser.role);
+        document.getElementById('auth-current-user-sub').textContent = db.currentUser.phone;
       } else {
         loggedBox.classList.add('hidden');
-        selectAuthRole(forcedRole || (appState.mode === 'partner' ? 'partner' : 'guardian'));
       }
+
+      const targetRole = forcedRole || (db.currentUser ? db.currentUser.role : 'guardian');
+      selectAuthRole(targetRole);
+      switchAuthTab('login');
       openModal('auth-modal');
     }
 
@@ -3787,50 +3724,49 @@
       const facInput = document.getElementById('auth-facility-input');
       const nhisInput = document.getElementById('auth-nhis-input');
       const nameLabel = document.getElementById('auth-name-label');
-      const nameInput = document.getElementById('auth-name-input');
 
       if (role === 'guardian') {
         gBtn.className = 'p-3 rounded-2xl border-2 border-mint-600 bg-mint-50/70 text-left transition';
-        pBtn.className = 'p-3 rounded-2xl border-2 border-slate-200 bg-white hover:bg-slate-50 text-left transition';
         gDot.className = 'w-2.5 h-2.5 rounded-full bg-mint-600';
+        pBtn.className = 'p-3 rounded-2xl border-2 border-slate-200 bg-white hover:bg-slate-50 text-left transition';
         pDot.className = 'w-2.5 h-2.5 rounded-full bg-slate-300';
         facField.classList.add('hidden');
         facInput.required = false;
-        if (nhisInput) nhisInput.required = false;
+        nhisInput.required = false;
         nameLabel.textContent = '보호자 성함 *';
-        nameInput.placeholder = '예: 김민수';
       } else {
         pBtn.className = 'p-3 rounded-2xl border-2 border-mint-600 bg-mint-50/70 text-left transition';
-        gBtn.className = 'p-3 rounded-2xl border-2 border-slate-200 bg-white hover:bg-slate-50 text-left transition';
         pDot.className = 'w-2.5 h-2.5 rounded-full bg-mint-600';
+        gBtn.className = 'p-3 rounded-2xl border-2 border-slate-200 bg-white hover:bg-slate-50 text-left transition';
         gDot.className = 'w-2.5 h-2.5 rounded-full bg-slate-300';
         facField.classList.remove('hidden');
         facInput.required = true;
-        if (nhisInput) nhisInput.required = true;
-        nameLabel.textContent = '원장님(담당자) 성함 *';
-        nameInput.placeholder = '예: 이영희';
+        nhisInput.required = true;
+        nameLabel.textContent = '원장님(대표자) 성함 *';
       }
-      updateAuthSubmitLabel();
+      updateAuthSubmitButtonText();
     }
 
     function switchAuthTab(tab) {
       authModalState.tab = tab;
-      const loginBtn = document.getElementById('auth-tab-login');
-      const signupBtn = document.getElementById('auth-tab-signup');
+      const loginTab = document.getElementById('auth-tab-login');
+      const signupTab = document.getElementById('auth-tab-signup');
       if (tab === 'login') {
-        loginBtn.className = 'py-2 rounded-lg bg-white text-slate-900 shadow-sm transition';
-        signupBtn.className = 'py-2 rounded-lg text-slate-500 hover:text-slate-900 transition';
+        loginTab.className = 'py-2 rounded-lg bg-white text-slate-900 shadow-sm transition';
+        signupTab.className = 'py-2 rounded-lg text-slate-500 hover:text-slate-900 transition';
       } else {
-        signupBtn.className = 'py-2 rounded-lg bg-white text-slate-900 shadow-sm transition';
-        loginBtn.className = 'py-2 rounded-lg text-slate-500 hover:text-slate-900 transition';
+        signupTab.className = 'py-2 rounded-lg bg-white text-slate-900 shadow-sm transition';
+        loginTab.className = 'py-2 rounded-lg text-slate-500 hover:text-slate-900 transition';
       }
-      updateAuthSubmitLabel();
+      updateAuthSubmitButtonText();
     }
 
-    function updateAuthSubmitLabel() {
-      const roleText = authModalState.role === 'partner' ? '원장님 회원' : '보호자 회원';
-      const actionText = authModalState.tab === 'signup' ? '간편 가입 및 시작하기' : '로그인하기';
-      document.getElementById('auth-submit-btn').textContent = `${roleText}으로 ${actionText}`;
+    function updateAuthSubmitButtonText() {
+      const btn = document.getElementById('auth-submit-btn');
+      if (!btn) return;
+      const roleText = authModalState.role === 'partner' ? '원장님 회원(공단인증)' : '보호자 회원';
+      const actionText = authModalState.tab === 'signup' ? '회원가입 완료하기' : '로그인하기';
+      btn.textContent = `${roleText}으로 ${actionText}`;
     }
 
     function submitAuthForm(e) {
@@ -3839,177 +3775,104 @@
       const phone = document.getElementById('auth-phone-input').value.trim();
       const facilityName = document.getElementById('auth-facility-input').value.trim();
       const nhisOrgCode = document.getElementById('auth-nhis-input').value.trim();
-      if (!name || !phone) return;
+      const pw = document.getElementById('auth-pw-input').value.trim();
+
+      if (!name || !phone || !pw) return;
 
       if (authModalState.role === 'partner') {
+        if (!facilityName) {
+          showToast('원장님 회원은 소속 요양기관명을 입력해 주세요.');
+          document.getElementById('auth-facility-input').focus();
+          return;
+        }
         if (!verifyNhisCodeField('auth-nhis-input', 'auth-nhis-status')) {
           return;
         }
       }
 
       const db = loadDB();
-      db.currentUser = {
+      if (!Array.isArray(db.users)) db.users = [];
+
+      const userRecord = {
         role: authModalState.role,
         name,
         phone,
         facilityName: authModalState.role === 'partner' ? facilityName : '',
         nhisOrgCode: authModalState.role === 'partner' ? nhisOrgCode : ''
       };
-      saveDB(db);
 
+      const existingIdx = db.users.findIndex(u => u.phone === phone && u.role === authModalState.role);
+      if (existingIdx > -1) db.users[existingIdx] = userRecord;
+      else db.users.push(userRecord);
+
+      db.currentUser = userRecord;
+
+      if (authModalState.role === 'partner' && facilityName) {
+        const matchedFac = db.facilities.find(f => f.name.includes(facilityName) || facilityName.includes(f.name));
+        if (matchedFac) {
+          matchedFac.nhisOrgCode = nhisOrgCode;
+          appState.partnerFacilityId = matchedFac.id;
+        }
+      }
+
+      try {
+        saveDB(db);
+      } catch (err) {
+        showToast('브라우저 저장 용량 부족으로 로그인 상태를 저장하지 못했습니다.');
+        return;
+      }
       closeModal('auth-modal');
+
       if (authModalState.role === 'partner') {
         switchMode('partner');
-        showToast(`${name} 원장님 (기관기호 ${nhisOrgCode}) 인증 완료! 파트너 센터로 이동했습니다.`);
+        showToast(`${name} 원장님(공단번호 ${nhisOrgCode}) 인증 완료! 파트너 센터로 이동합니다.`);
       } else {
-        switchMode('guardian');
-        showToast(`${name} 보호자님 환영합니다! 맞춤 요양기관을 비교해 보세요.`);
+        if (appState.mode !== 'guardian') switchMode('guardian');
+        else renderCurrentGuardianView();
+        showToast(`${name} 보호자님 환영합니다!`);
       }
     }
 
     function logoutAuthUser() {
       const db = loadDB();
-      delete db.currentUser;
+      db.currentUser = null;
       saveDB(db);
       closeModal('auth-modal');
       if (appState.mode === 'partner') {
         switchMode('guardian');
-      }
-      showToast('로그아웃되어 보호자 검색 화면으로 전환되었습니다.');
-    }
-
-    // =========================================================================
-    // 10. 1:1 비교함, 상세 모달, 입소 비용 명세서 & 가족 카카오톡 공유 카드, 원장님 파트너 센터
-    // =========================================================================
-    function toggleCompareItem(event, id) {
-      if (event) event.stopPropagation();
-      const idx = appState.compareIds.indexOf(id);
-      if (idx > -1) {
-        appState.compareIds.splice(idx, 1);
       } else {
-        if (appState.compareIds.length >= 2) {
-          showToast('1:1 비교는 최대 2곳까지 담을 수 있습니다.');
-          return;
-        }
-        appState.compareIds.push(id);
-        showToast('비교함에 담았습니다.');
+        renderCurrentGuardianView();
       }
-      renderCurrentGuardianView();
+      showToast('로그아웃되었습니다. 원장님 파트너 센터 접근이 잠금 처리되었습니다.');
     }
 
-    function updateCompareBar() {
-      const bar = document.getElementById('compare-floating-bar');
-      const dot = document.getElementById('nav-compare-dot');
-
-      if (appState.compareIds.length === 0) {
-        bar.classList.add('hidden');
-        dot.classList.add('hidden');
-        return;
-      }
-
-      bar.classList.remove('hidden');
-      dot.classList.remove('hidden');
-      document.getElementById('compare-count-circle').textContent = appState.compareIds.length;
-
-      const db = loadDB();
-      const names = appState.compareIds.map(id => db.facilities.find(f => f.id === id)?.name).filter(Boolean);
-      document.getElementById('compare-names-text').textContent = names.join(' vs ');
-    }
-
-    function clearCompareList() {
-      appState.compareIds = [];
-      renderCurrentGuardianView();
-    }
-
-    function openCompareModal() {
-      if (appState.compareIds.length < 2) {
-        showToast('비교할 기관을 2곳 선택해 주세요.');
-        return;
-      }
-      const db = loadDB();
-      const [f1, f2] = appState.compareIds.map(id => db.facilities.find(f => f.id === id));
-      const c1 = calculateMonthlyOutOfPocket(f1);
-      const c2 = calculateMonthlyOutOfPocket(f2);
-
-      document.getElementById('compare-table-container').innerHTML = `
-        <table class="w-full text-left border-collapse text-[12px]">
-          <thead>
-            <tr class="border-b border-slate-200">
-              <th class="py-2.5 text-slate-400 font-semibold w-[26%]">비교 항목</th>
-              <th class="py-2.5 font-extrabold text-slate-900 w-[37%] pr-2">${f1.name}</th>
-              <th class="py-2.5 font-extrabold text-slate-900 w-[37%]">${f2.name}</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            <tr>
-              <td class="py-3 text-slate-500">소재지</td>
-              <td class="py-3 font-semibold text-slate-700">${f1.region}</td>
-              <td class="py-3 font-semibold text-slate-700">${f2.region}</td>
-            </tr>
-            <tr>
-              <td class="py-3 text-slate-500">공단 평가</td>
-              <td class="py-3 font-bold text-slate-800">${f1.nhisGrade}</td>
-              <td class="py-3 font-bold text-slate-800">${f2.nhisGrade}</td>
-            </tr>
-            <tr>
-              <td class="py-3 text-slate-500">빈자리 여부</td>
-              <td class="py-3 font-bold ${f1.vacancy && f1.remainingSeats > 0 ? 'text-mint-600' : 'text-slate-400'}">
-                ${f1.vacancy && f1.remainingSeats > 0 ? `입소 가능 (${f1.remainingSeats}석)` : '대기 필요'}
-              </td>
-              <td class="py-3 font-bold ${f2.vacancy && f2.remainingSeats > 0 ? 'text-mint-600' : 'text-slate-400'}">
-                ${f2.vacancy && f2.remainingSeats > 0 ? `입소 가능 (${f2.remainingSeats}석)` : '대기 필요'}
-              </td>
-            </tr>
-            <tr>
-              <td class="py-3 text-slate-500">급여 본인부담</td>
-              <td class="py-3 font-semibold">${formatMoney(c1.careCopay)}원</td>
-              <td class="py-3 font-semibold">${formatMoney(c2.careCopay)}원</td>
-            </tr>
-            <tr>
-              <td class="py-3 text-slate-500">비급여 식대·간식</td>
-              <td class="py-3 font-semibold">${formatMoney(c1.nonBenefit)}원</td>
-              <td class="py-3 font-semibold">${formatMoney(c2.nonBenefit)}원</td>
-            </tr>
-            <tr class="bg-mint-50/70">
-              <td class="py-3 font-bold text-slate-800">총 예상 납부액</td>
-              <td class="py-3 font-extrabold text-mint-700 text-[14px]">${formatMoney(c1.total)}원</td>
-              <td class="py-3 font-extrabold text-mint-700 text-[14px]">${formatMoney(c2.total)}원</td>
-            </tr>
-            <tr>
-              <td class="py-3 text-slate-500">인증 후기</td>
-              <td class="py-3 font-bold text-amber-500">★ ${getAverageRating(f1)} (${f1.reviews.length}개)</td>
-              <td class="py-3 font-bold text-amber-500">★ ${getAverageRating(f2)} (${f2.reviews.length}개)</td>
-            </tr>
-          </tbody>
-        </table>
-        <div class="grid grid-cols-2 gap-2.5 mt-4">
-          <button onclick="closeModal('compare-modal'); openDetailModal('${f1.id}')" class="touch-target py-3 rounded-xl bg-slate-100 font-bold text-[13px] text-slate-800">첫 번째 기관 보기</button>
-          <button onclick="closeModal('compare-modal'); openDetailModal('${f2.id}')" class="touch-target py-3 rounded-xl bg-mint-600 font-bold text-[13px] text-white">두 번째 기관 보기</button>
-        </div>
-        <button type="button" onclick="shareCompareKakaoSummary('${f1.id}', '${f2.id}')"
-                class="touch-target w-full mt-2.5 py-3 rounded-xl bg-[#FEE500] hover:bg-[#FADB00] text-[#191919] text-[13px] font-black flex items-center justify-center gap-1.5 transition">
-          <span>1:1 비교 결과표 가족 카카오톡 공유하기</span>
-        </button>
-      `;
-      openModal('compare-modal');
-    }
-
+    // =========================================================================
+    // 10. 보호자 기관 상세 모달 & 30초 무료 상담 신청 & 인증 후기 등록
+    // =========================================================================
     function openDetailModal(id) {
       const db = loadDB();
       const fac = db.facilities.find(f => f.id === id);
       if (!fac) return;
 
+      fac.views = (fac.views || 0) + 1;
+      try {
+        saveDB(db);
+      } catch (e) {}
+
       appState.activeDetailId = id;
       const cost = calculateMonthlyOutOfPocket(fac);
-      const isBookmarked = db.bookmarkedIds.includes(id);
+      const isBookmarked = db.bookmarkedIds.includes(fac.id);
+      const hasSeats = fac.vacancy && fac.remainingSeats > 0;
+      const ratePercent = Math.round(appState.copayRate * 100);
+      const photos = (fac.photos && fac.photos.length > 0)
+        ? fac.photos
+        : [{ theme: 'room', caption: '쾌적한 생활실' }];
 
       document.getElementById('detail-header-name').textContent = fac.name;
       const heartBtn = document.getElementById('detail-heart-btn');
       heartBtn.innerHTML = isBookmarked
         ? `<svg class="w-6 h-6 text-rose-500 fill-rose-500" viewBox="0 0 24 24"><path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z"/></svg>`
-        : `<svg class="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>`;
-
-      const photos = (fac.photos && fac.photos.length > 0) ? fac.photos : [{ theme: 'room', caption: '쾌적한 생활실' }];
+        : `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" /></svg>`;
 
       document.getElementById('detail-modal-body').innerHTML = `
         <div class="relative">
@@ -4017,8 +3880,8 @@
             ${photos.map(p => renderVisualSvgCard(p.theme, p.caption, p.imageUrl)).join('')}
           </div>
           ${photos.length > 1 ? `
-            <span class="absolute bottom-2.5 right-2.5 bg-black/65 backdrop-blur-sm text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full pointer-events-none">
-              사진 ${photos.length}장 · 좌우 스와이프
+            <span class="absolute top-2.5 right-2.5 bg-black/65 backdrop-blur-sm text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full pointer-events-none">
+              사진 ${photos.length}장 · 좌우 슬라이드
             </span>
           ` : ''}
         </div>
@@ -4026,331 +3889,411 @@
         <div class="p-5 space-y-6">
           <div>
             <div class="flex flex-wrap items-center gap-1.5 mb-2">
-              <span class="bg-mint-600 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-lg">✓ 공단기호 ${fac.nhisOrgCode || '인증완료'}</span>
-              <span class="bg-slate-100 text-slate-800 text-[11px] font-bold px-2.5 py-1 rounded-lg">${fac.nhisGrade}</span>
-              <span class="bg-slate-100 text-slate-600 text-[11px] font-bold px-2.5 py-1 rounded-lg">${fac.serviceType}</span>
+              <span class="bg-mint-600 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-md">✓ 공단번호 인증 (${escapeHtml(fac.nhisOrgCode || '2-28170-00114')})</span>
+              <span class="bg-slate-100 text-slate-700 text-[11px] font-bold px-2.5 py-0.5 rounded-md">${fac.nhisGrade}</span>
+              ${hasSeats
+                ? `<span class="bg-mint-50 text-mint-800 border border-mint-200 text-[11px] font-extrabold px-2.5 py-0.5 rounded-md">● 입소 가능 (${fac.remainingSeats}석)</span>`
+                : `<span class="bg-slate-100 text-slate-500 text-[11px] font-bold px-2.5 py-0.5 rounded-md">정원 만석 (대기)</span>`
+              }
             </div>
-            <h1 class="text-[22px] font-extrabold text-slate-900 tracking-tight mb-1">${fac.name}</h1>
-            <p class="text-[13px] text-slate-500 mb-1.5">${fac.address}</p>
-            <div class="flex items-center gap-1.5 text-[14px]">
-              <span class="text-amber-500 font-extrabold">★ ${getAverageRating(fac)}</span>
-              <span class="font-bold text-slate-700">보호자 인증후기 ${fac.reviews.length}개</span>
-            </div>
+            <h1 class="text-[22px] font-extrabold text-slate-900 leading-tight mb-1">${escapeHtml(fac.name)}</h1>
+            <p class="text-[13px] text-slate-500">${escapeHtml(fac.address)}</p>
           </div>
 
-          <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4">
+          <section class="bg-mint-50/70 border border-mint-200/80 rounded-2xl p-4">
             <div class="flex items-center justify-between gap-2 mb-3">
-              <h3 class="text-[15px] font-extrabold text-slate-900">투명 월 납부액 상세 내역 (${appState.grade} 기준)</h3>
+              <div>
+                <h2 class="text-[15px] font-extrabold text-slate-900">100% 투명 월 예상 비용표</h2>
+                <p class="text-[11px] text-slate-500">${appState.grade} · 본인부담 ${ratePercent}% 기준</p>
+              </div>
               <button type="button" onclick="openStatementModal('${fac.id}')"
-                      class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-mint-500 text-[11px] font-extrabold text-mint-700 shrink-0 transition">
-                명세서 저장·공유
+                      class="px-3 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-400 text-slate-950 text-[11px] font-extrabold shadow-sm shrink-0 transition">
+                명세서 저장·가족공유
               </button>
             </div>
-            <div class="space-y-2 text-[13px] text-slate-600 pb-3 border-b border-slate-200">
-              <div class="flex justify-between">
-                <span>① 공단 지원금 제외 법정 본인부담금</span>
-                <span class="font-bold text-slate-800">${formatMoney(cost.careCopay)}원</span>
+            <div class="space-y-2 text-[13px]">
+              <div class="flex justify-between text-slate-600">
+                <span>공단 지원 제외 급여 본인부담금</span>
+                <span class="font-bold text-slate-900">${formatMoney(cost.careCopay)}원</span>
               </div>
-              <div class="flex justify-between">
-                <span>② 원장님 공개 월 식대 (1일 3식)</span>
-                <span class="font-bold text-slate-800">${formatMoney(fac.mealFee)}원</span>
+              <div class="flex justify-between text-slate-600">
+                <span>월 비급여 식대 (1일 3식)</span>
+                <span class="font-bold text-slate-900">${formatMoney(fac.mealFee)}원</span>
               </div>
-              <div class="flex justify-between">
-                <span>③ 월 간식비</span>
-                <span class="font-bold text-slate-800">${formatMoney(fac.snackFee)}원</span>
+              <div class="flex justify-between text-slate-600">
+                <span>월 비급여 간식비</span>
+                <span class="font-bold text-slate-900">${formatMoney(fac.snackFee)}원</span>
               </div>
-              <div class="flex justify-between">
-                <span>④ 상급병실료 (선택 사항)</span>
-                <span class="font-bold text-slate-800">${formatMoney(fac.roomFee)}원</span>
+              <div class="flex justify-between text-slate-600 pb-2.5 border-b border-mint-200/70">
+                <span>상급병실료 (선택 시)</span>
+                <span class="font-bold text-slate-900">${formatMoney(fac.roomFee)}원</span>
+              </div>
+              <div class="flex justify-between items-baseline pt-1">
+                <span class="text-[14px] font-extrabold text-slate-900">총 예상 월 납부액</span>
+                <span class="text-[20px] font-extrabold text-mint-700">${formatMoney(cost.total)}원</span>
               </div>
             </div>
-            <div class="pt-3 flex items-center justify-between">
-              <span class="text-[14px] font-extrabold text-slate-900">총 예상 월 납부액</span>
-              <span class="text-[21px] font-extrabold text-mint-600">${formatMoney(cost.total)}원</span>
-            </div>
-          </div>
+          </section>
 
-          <div>
-            <h3 class="text-[15px] font-extrabold text-slate-900 mb-2">원장님 인사말</h3>
-            <p class="text-[14px] leading-relaxed text-slate-600 bg-white border border-slate-200/80 rounded-2xl p-4">
-              "${fac.greeting}"
-            </p>
-          </div>
+          <section class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+            <h2 class="text-[14px] font-extrabold text-slate-900 mb-1.5">원장님 인사말</h2>
+            <p class="text-[13px] text-slate-600 leading-relaxed">${escapeHtml(fac.greeting)}</p>
+          </section>
 
-          <div>
+          <section>
             <div class="flex items-center justify-between mb-3">
-              <h3 class="text-[15px] font-extrabold text-slate-900">보호자 인증 후기 <span class="text-mint-600">${fac.reviews.length}</span></h3>
-              <span class="text-[11px] font-bold text-mint-800 bg-mint-50 border border-mint-200 px-2 py-0.5 rounded-md">✓ 장기요양급여명세서 인증</span>
+              <h2 class="text-[15px] font-extrabold text-slate-900">인증 보호자 실제 후기 (${fac.reviews.length})</h2>
+              <span class="text-[11px] font-bold text-mint-700 bg-mint-50 px-2 py-0.5 rounded-md">급여명세서 검증 완료</span>
             </div>
 
-            <div class="space-y-3 mb-4">
+            <div class="space-y-2.5 mb-4">
               ${fac.reviews.map(r => `
-                <div class="border border-slate-200/80 rounded-2xl p-4 bg-white">
+                <div class="bg-white border border-slate-200/80 rounded-2xl p-3.5 shadow-sm">
                   <div class="flex items-center justify-between mb-1.5">
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                      <span class="font-bold text-[13px] text-slate-900">${r.author}</span>
-                      <span class="text-[10px] font-extrabold text-mint-800 bg-mint-50 px-2 py-0.5 rounded">${r.badge}</span>
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-[12px] font-bold text-slate-800">${escapeHtml(r.author)}</span>
+                      <span class="text-[10px] font-bold text-mint-700 bg-mint-50 px-1.5 py-0.5 rounded">${escapeHtml(r.badge)}</span>
                     </div>
                     <span class="text-[12px] font-extrabold text-amber-500">★ ${Number(r.rating).toFixed(1)}</span>
                   </div>
-                  <p class="text-[13px] leading-relaxed text-slate-700 mb-1.5">${r.text}</p>
-                  <p class="text-[11px] text-slate-400">${r.date}</p>
+                  <p class="text-[13px] text-slate-600 leading-relaxed">${escapeHtml(r.text)}</p>
                 </div>
               `).join('')}
             </div>
 
-            <form onsubmit="submitNewReview(event, '${fac.id}')" class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
-              <p class="text-[12px] font-extrabold text-slate-800">인증 후기 작성하기 (급여명세서·인정서 검증)</p>
-              <div class="flex gap-2">
-                <input id="rev-author-input" type="text" required placeholder="보호자 성함 (예: 최*민 보호자)"
-                       class="touch-target flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-[12px]" />
-                <select id="rev-rating-select" class="touch-target px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-[12px] font-bold text-amber-600">
-                  <option value="5.0">★ 5.0</option>
-                  <option value="4.8">★ 4.8</option>
-                  <option value="4.5">★ 4.5</option>
+            <form onsubmit="submitVerifiedReview(event)" class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 space-y-2.5">
+              <p class="text-[12px] font-extrabold text-slate-800">인증 후기 남기기 (장기요양 급여명세서 번호 인증)</p>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="rev-author-input" type="text" required placeholder="작성자 (예: 이*호 자녀)"
+                       class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-[12px] focus:outline-none focus:border-mint-600" />
+                <select id="rev-rating-input" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-[12px] font-bold">
+                  <option value="5.0">★★★★★ (5.0점)</option>
+                  <option value="4.8" selected>★★★★★ (4.8점)</option>
+                  <option value="4.5">★★★★☆ (4.5점)</option>
                 </select>
               </div>
-              <textarea id="rev-text-input" rows="2" required placeholder="실제 이용하시면서 느끼신 식단, 시설 청결도, 직원 친절도를 남겨주세요."
-                        class="w-full p-2.5 rounded-xl border border-slate-200 bg-white text-[12px]"></textarea>
+              <textarea id="rev-text-input" rows="2" required placeholder="어르신을 모시며 느끼신 식단, 간호, 위생 만족도를 솔직하게 적어주세요."
+                        class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-[12px] focus:outline-none focus:border-mint-600"></textarea>
               <button type="submit" class="touch-target w-full py-2.5 rounded-xl bg-slate-900 text-white text-[12px] font-bold">
                 인증 후기 등록하기
               </button>
             </form>
-          </div>
+          </section>
         </div>
       `;
 
       openModal('detail-modal');
     }
 
+    function toggleDetailBookmark() {
+      const db = loadDB();
+      const id = appState.activeDetailId;
+      if (!id) return;
+
+      const idx = db.bookmarkedIds.indexOf(id);
+      if (idx > -1) {
+        db.bookmarkedIds.splice(idx, 1);
+        showToast('찜 목록에서 해제되었습니다.');
+      } else {
+        db.bookmarkedIds.push(id);
+        showToast('찜 목록에 저장되었습니다.');
+      }
+      saveDB(db);
+      openDetailModal(id);
+      if (appState.bottomTab === 'saved') renderCurrentGuardianView();
+    }
+
+    function submitVerifiedReview(e) {
+      e.preventDefault();
+      const db = loadDB();
+      const fac = db.facilities.find(f => f.id === appState.activeDetailId);
+      if (!fac) return;
+
+      const author = document.getElementById('rev-author-input').value.trim();
+      const rating = parseFloat(document.getElementById('rev-rating-input').value);
+      const text = document.getElementById('rev-text-input').value.trim();
+      if (!author || !text) return;
+
+      fac.reviews.unshift({
+        id: 'R_' + Date.now(),
+        author,
+        badge: '급여명세서 인증',
+        rating,
+        date: '방금 전 인증',
+        text
+      });
+
+      saveDB(db);
+      openDetailModal(fac.id);
+      renderCurrentGuardianView();
+      showToast('인증 후기가 등록되었습니다!');
+    }
+
+    function openConsultModal() {
+      const db = loadDB();
+      const fac = db.facilities.find(f => f.id === appState.activeDetailId);
+      if (!fac) return;
+
+      document.getElementById('consult-target-title').textContent = fac.name;
+      initConsultCalendar();
+      toggleConsultScheduleVisibility();
+
+      if (db.currentUser && db.currentUser.role === 'guardian') {
+        const phoneInput = document.getElementById('consult-guardian-phone');
+        if (phoneInput && !phoneInput.value) phoneInput.value = db.currentUser.phone;
+      }
+      openModal('consult-modal');
+    }
+
+    function submitConsultRequest(e) {
+      e.preventDefault();
+      const db = loadDB();
+      const fac = db.facilities.find(f => f.id === appState.activeDetailId);
+      if (!fac) return;
+
+      const type = document.querySelector('input[name="consultType"]:checked').value;
+      const elderName = document.getElementById('consult-elder-name').value.trim();
+      const guardianPhone = document.getElementById('consult-guardian-phone').value.trim();
+      if (!elderName || !guardianPhone) return;
+
+      const preferredDate = appState.selectedConsultDate || buildUpcomingCalendarDays(1)[0].value;
+      const preferredTime = appState.selectedConsultTime || CONSULT_TIME_SLOTS[2];
+
+      db.consultations.unshift({
+        id: 'CS_' + Date.now(),
+        facilityId: fac.id,
+        elderName,
+        guardianPhone,
+        type,
+        preferredDate,
+        preferredTime,
+        status: '신규접수',
+        timeAgo: '방금 전'
+      });
+
+      saveDB(db);
+      e.target.reset();
+      closeModal('consult-modal');
+      closeModal('detail-modal');
+      appState.partnerFacilityId = fac.id;
+
+      const mySearchInput = document.getElementById('my-consult-search-input');
+      if (mySearchInput) mySearchInput.value = guardianPhone;
+
+      showToast(`[${preferredDate} ${preferredTime.split(' ')[0]}] 상담 신청 완료! [내상담]에서 진행 상태를 확인하세요.`);
+    }
+
     // =========================================================================
-    // 10-1. 입소 비용 명세서 이미지/PDF 저장 & 가족 카카오톡 공유 카드 생성 엔진
+    // 10-1. 입소 비용 명세서 저장(PNG 이미지 · PDF 인쇄) 및 가족 카카오톡 공유 카드 생성
     // =========================================================================
     function openStatementModal(facilityId) {
       const db = loadDB();
-      const targetId = facilityId || appState.activeDetailId || db.facilities[0]?.id;
+      const targetId = facilityId || appState.activeDetailId || appState.selectedMapId || (db.facilities[0] && db.facilities[0].id);
       const fac = db.facilities.find(f => f.id === targetId);
       if (!fac) return;
 
       appState.activeStatementId = fac.id;
       const cost = calculateMonthlyOutOfPocket(fac);
       const ratePercent = Math.round(appState.copayRate * 100);
+      const hasSeats = fac.vacancy && fac.remainingSeats > 0;
       const now = new Date();
       const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')} 기준`;
 
       document.getElementById('stmt-date-badge').textContent = dateStr;
       document.getElementById('stmt-facility-name').textContent = fac.name;
-      document.getElementById('stmt-facility-meta').textContent = `${fac.region} · ${fac.serviceType} · ${fac.nhisGrade} (기호 ${fac.nhisOrgCode || '인증'})`;
+      document.getElementById('stmt-facility-meta').textContent = `${fac.region} · ${fac.serviceType} · ${fac.nhisGrade} (기관기호 ${fac.nhisOrgCode || '인증완료'})`;
       document.getElementById('stmt-grade-basis').textContent = `장기요양 ${appState.grade} · 본인부담 ${ratePercent}% 기준`;
 
       const vacBadge = document.getElementById('stmt-vacancy-badge');
-      if (fac.vacancy && fac.remainingSeats > 0) {
-        vacBadge.textContent = `● 입소 가능 (잔여 ${fac.remainingSeats}석)`;
+      if (hasSeats) {
+        vacBadge.textContent = `● 입소 가능 (${fac.remainingSeats}석)`;
         vacBadge.className = 'text-[11px] font-extrabold bg-mint-600 text-white px-2.5 py-0.5 rounded-full';
       } else {
-        vacBadge.textContent = '정원 만석 (대기 상담 가능)';
-        vacBadge.className = 'text-[11px] font-bold bg-slate-500 text-white px-2.5 py-0.5 rounded-full';
+        vacBadge.textContent = '정원 만석 (대기)';
+        vacBadge.className = 'text-[11px] font-bold bg-slate-600 text-white px-2.5 py-0.5 rounded-full';
       }
 
       document.getElementById('stmt-care-copay').textContent = `${formatMoney(cost.careCopay)}원`;
       document.getElementById('stmt-meal-fee').textContent = `${formatMoney(fac.mealFee)}원`;
       document.getElementById('stmt-snack-fee').textContent = `${formatMoney(fac.snackFee)}원`;
       document.getElementById('stmt-room-fee').textContent = `${formatMoney(fac.roomFee)}원`;
-      document.getElementById('stmt-total-fee').textContent = `${formatMoney(cost.total)}원~`;
-      document.getElementById('stmt-address-text').textContent = `📍 ${fac.address}`;
+      document.getElementById('stmt-total-fee').textContent = `${formatMoney(cost.total)}원`;
+      document.getElementById('stmt-address-text').textContent = `위치: ${fac.address}`;
       document.getElementById('stmt-tags-row').innerHTML = (fac.tags || []).map(t =>
-        `<span class="text-[10px] font-extrabold text-mint-800 bg-white border border-mint-200 px-2 py-0.5 rounded-md">${escapeHtml(t)}</span>`
+        `<span class="text-[10px] font-extrabold bg-white border border-slate-200 text-slate-700 px-2 py-0.5 rounded-md">${escapeHtml(t)}</span>`
       ).join('');
 
       openModal('statement-modal');
     }
 
     function updateStatementKakaoPreview() {
-      // 메모 입력 시 실시간 반영용 훅
+      // 메모 입력 상태 유지
     }
 
-    function buildFamilyShareText(fac) {
+    function buildStatementSummaryText(fac) {
       const cost = calculateMonthlyOutOfPocket(fac);
       const ratePercent = Math.round(appState.copayRate * 100);
+      const hasSeats = fac.vacancy && fac.remainingSeats > 0;
       const memo = (document.getElementById('stmt-family-memo')?.value || '').trim();
-      const seatText = (fac.vacancy && fac.remainingSeats > 0)
-        ? `입소 가능 (잔여 ${fac.remainingSeats}석)`
-        : '정원 만석 (대기 가능)';
 
       const lines = [
-        `[썸스 ssums.com] 요양기관 입소 비용 명세서`,
-        `━━━━━━━━━━━━━━━━━━`,
+        `[썸스(ssums.com) 입소 비용 명세서]`,
         `■ 기관명: ${fac.name} (${fac.nhisGrade})`,
         `■ 위치: ${fac.address}`,
-        `■ 현재 공실: ${seatText}`,
+        `■ 현재 입소: ${hasSeats ? `입소 가능 (잔여 ${fac.remainingSeats}석)` : '정원 만석 (대기 가능)'}`,
         `■ 산정 기준: 장기요양 ${appState.grade} · 본인부담 ${ratePercent}%`,
-        ``,
-        `[월 예상 납부액 상세 내역]`,
-        `• 급여 본인부담금: ${formatMoney(cost.careCopay)}원`,
-        `• 월 식대(1일 3식): ${formatMoney(fac.mealFee)}원`,
-        `• 월 간식비: ${formatMoney(fac.snackFee)}원`,
-        `• 상급병실료: ${formatMoney(fac.roomFee)}원`,
-        `▶ 총 예상 월 납부액: ${formatMoney(cost.total)}원~`,
-        ``,
-        `■ 주요 특징: ${(fac.tags || []).join(' ')}`,
+        `──────────────────`,
+        `① 급여 본인부담금: ${formatMoney(cost.careCopay)}원`,
+        `② 월 비급여 식대: ${formatMoney(fac.mealFee)}원`,
+        `③ 월 비급여 간식비: ${formatMoney(fac.snackFee)}원`,
+        `④ 상급병실료: ${formatMoney(fac.roomFee)}원`,
+        `▶ 총 예상 월 납부액: ${formatMoney(cost.total)}원`,
+        `──────────────────`
       ];
-
       if (memo) {
-        lines.push(`■ 가족 메모: "${memo}"`);
+        lines.push(`💬 가족 메모: ${memo}`);
       }
-      lines.push(`━━━━━━━━━━━━━━━━━━`);
-      lines.push(`썸스(ssums.com)에서 실시간 빈자리 및 무료 상담 확인하기`);
+      lines.push(`👉 상세보기 및 30초 무료 상담: https://ssums.com`);
       return lines.join('\n');
     }
 
-    function renderStatementCanvasBlob(fac) {
-      return new Promise((resolve) => {
-        const cost = calculateMonthlyOutOfPocket(fac);
-        const ratePercent = Math.round(appState.copayRate * 100);
-        const memo = (document.getElementById('stmt-family-memo')?.value || '').trim();
+    function generateStatementCanvasBlob(fac, callback) {
+      const cost = calculateMonthlyOutOfPocket(fac);
+      const ratePercent = Math.round(appState.copayRate * 100);
+      const hasSeats = fac.vacancy && fac.remainingSeats > 0;
+      const memo = (document.getElementById('stmt-family-memo')?.value || '').trim();
 
-        const canvas = document.createElement('canvas');
-        const W = 840;
-        const H = memo ? 1060 : 980;
-        canvas.width = W;
-        canvas.height = H;
-        const ctx = canvas.getContext('2d');
+      const canvas = document.createElement('canvas');
+      canvas.width = 760;
+      canvas.height = memo ? 980 : 900;
+      const ctx = canvas.getContext('2d');
 
-        // 배경
-        ctx.fillStyle = '#F8FAFC';
-        ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#F8FAFC';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        // 외곽 카드
-        ctx.fillStyle = '#FFFFFF';
-        ctx.strokeStyle = '#0F172A';
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.roundRect(32, 32, W - 64, H - 64, 28);
-        ctx.fill();
-        ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = '#0F172A';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(30, 30, 700, canvas.height - 60, 28);
+      ctx.fill();
+      ctx.stroke();
 
-        // 상단 다크 헤더
-        ctx.fillStyle = '#0F172A';
-        ctx.beginPath();
-        ctx.roundRect(32, 32, W - 64, 210, [26, 26, 0, 0]);
-        ctx.fill();
+      ctx.fillStyle = '#0F172A';
+      ctx.beginPath();
+      ctx.roundRect(30, 30, 700, 175, [24, 24, 0, 0]);
+      ctx.fill();
 
-        ctx.fillStyle = '#6EE7B7';
-        ctx.font = 'bold 22px Pretendard, sans-serif';
-        ctx.fillText('S+  썸스 (ssums.com) 공식 입소 비용 명세서', 68, 86);
+      ctx.fillStyle = '#10B981';
+      ctx.beginPath();
+      ctx.roundRect(62, 58, 34, 34, 8);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 18px sans-serif';
+      ctx.fillText('S+', 68, 81);
 
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '900 40px Pretendard, sans-serif';
-        ctx.fillText(fac.name, 68, 148);
+      ctx.fillStyle = '#6EE7B7';
+      ctx.font = '800 18px sans-serif';
+      ctx.fillText('썸스 (ssums.com) 공식 입소 비용 명세서', 108, 81);
 
-        ctx.fillStyle = '#CBD5E1';
-        ctx.font = '600 22px Pretendard, sans-serif';
-        ctx.fillText(`${fac.region} · ${fac.serviceType} · ${fac.nhisGrade} (기관기호 ${fac.nhisOrgCode || '인증'})`, 68, 195);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 32px sans-serif';
+      ctx.fillText(fac.name, 62, 134);
 
-        // 민트 요약 바
-        ctx.fillStyle = '#ECFDF5';
-        ctx.fillRect(34, 242, W - 68, 68);
-        ctx.fillStyle = '#065F46';
-        ctx.font = '800 23px Pretendard, sans-serif';
-        ctx.fillText(`산정 기준: 장기요양 ${appState.grade} · 본인부담 ${ratePercent}%`, 68, 284);
+      ctx.fillStyle = '#CBD5E1';
+      ctx.font = '600 18px sans-serif';
+      ctx.fillText(`${fac.region} · ${fac.serviceType} · ${fac.nhisGrade}`, 62, 170);
 
-        const seatText = (fac.vacancy && fac.remainingSeats > 0)
-          ? `입소 가능 (${fac.remainingSeats}석)`
-          : '정원 만석(대기)';
-        ctx.fillStyle = '#0D9488';
-        ctx.font = '800 22px Pretendard, sans-serif';
-        ctx.textAlign = 'right';
-        ctx.fillText(`● ${seatText}`, W - 68, 284);
-        ctx.textAlign = 'left';
+      ctx.fillStyle = '#ECFDF5';
+      ctx.fillRect(34, 205, 692, 64);
+      ctx.fillStyle = '#065F46';
+      ctx.font = '800 19px sans-serif';
+      ctx.fillText(`산정 기준: 장기요양 ${appState.grade} · 본인부담 ${ratePercent}%`, 62, 244);
 
-        // 비용 항목 리스트
-        const rows = [
-          ['① 공단 지원금 제외 급여 본인부담금', `${formatMoney(cost.careCopay)}원`],
-          ['② 월 비급여 식대 (1일 3식 기준)', `${formatMoney(fac.mealFee)}원`],
-          ['③ 월 비급여 간식비', `${formatMoney(fac.snackFee)}원`],
-          ['④ 상급병실료 (선택 시)', `${formatMoney(fac.roomFee)}원`]
-        ];
+      ctx.fillStyle = hasSeats ? '#0D9488' : '#475569';
+      ctx.beginPath();
+      ctx.roundRect(515, 220, 182, 34, 17);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 16px sans-serif';
+      ctx.fillText(hasSeats ? `● 입소 가능 (${fac.remainingSeats}석)` : '정원 만석 (대기)', 535, 243);
 
-        let y = 385;
-        rows.forEach(([label, val]) => {
-          ctx.fillStyle = '#475569';
-          ctx.font = '600 25px Pretendard, sans-serif';
-          ctx.fillText(label, 68, y);
+      const rows = [
+        ['① 공단 지원 제외 급여 본인부담금', `${formatMoney(cost.careCopay)}원`],
+        ['② 월 비급여 식대 (1일 3식 기준)', `${formatMoney(fac.mealFee)}원`],
+        ['③ 월 비급여 간식비', `${formatMoney(fac.snackFee)}원`],
+        ['④ 상급병실료 (선택 시)', `${formatMoney(fac.roomFee)}원`]
+      ];
 
-          ctx.fillStyle = '#0F172A';
-          ctx.font = '800 26px Pretendard, sans-serif';
-          ctx.textAlign = 'right';
-          ctx.fillText(val, W - 68, y);
-          ctx.textAlign = 'left';
-          y += 66;
-        });
-
-        // 구분선
-        ctx.strokeStyle = '#CBD5E1';
-        ctx.lineWidth = 2;
-        ctx.setLineDash([8, 6]);
-        ctx.beginPath();
-        ctx.moveTo(68, y - 18);
-        ctx.lineTo(W - 68, y - 18);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        // 총 합계
-        y += 42;
-        ctx.fillStyle = '#0F172A';
-        ctx.font = '800 28px Pretendard, sans-serif';
-        ctx.fillText('총 예상 월 납부액 (급여+비급여)', 68, y);
-
-        ctx.fillStyle = '#0D9488';
-        ctx.font = '900 44px Pretendard, sans-serif';
-        ctx.textAlign = 'right';
-        ctx.fillText(`${formatMoney(cost.total)}원~`, W - 68, y + 4);
-        ctx.textAlign = 'left';
-
-        // 하단 주소 및 태그 박스
-        y += 56;
-        ctx.fillStyle = '#F1F5F9';
-        ctx.beginPath();
-        ctx.roundRect(68, y, W - 136, memo ? 185 : 120, 18);
-        ctx.fill();
-
-        ctx.fillStyle = '#0F766E';
-        ctx.font = '800 21px Pretendard, sans-serif';
-        ctx.fillText((fac.tags || []).join('   '), 92, y + 44);
-
+      let y = 330;
+      rows.forEach(([label, val]) => {
         ctx.fillStyle = '#475569';
-        ctx.font = '600 21px Pretendard, sans-serif';
-        ctx.fillText(`주소: ${fac.address}`, 92, y + 86);
+        ctx.font = '600 21px sans-serif';
+        ctx.fillText(label, 62, y);
 
-        if (memo) {
-          ctx.fillStyle = '#0F172A';
-          ctx.font = '700 21px Pretendard, sans-serif';
-          ctx.fillText(`가족 메모: ${memo.slice(0, 34)}`, 92, y + 136);
-        }
+        ctx.fillStyle = '#0F172A';
+        ctx.font = '800 22px sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(val, 695, y);
+        ctx.textAlign = 'left';
 
-        canvas.toBlob((blob) => resolve(blob), 'image/png');
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(62, y + 22);
+        ctx.lineTo(695, y + 22);
+        ctx.stroke();
+
+        y += 66;
       });
+
+      ctx.fillStyle = '#0F172A';
+      ctx.font = '800 22px sans-serif';
+      ctx.fillText('총 예상 월 납부액 (급여+비급여)', 62, y + 28);
+
+      ctx.fillStyle = '#0D9488';
+      ctx.font = '900 38px sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(`${formatMoney(cost.total)}원`, 695, y + 34);
+      ctx.textAlign = 'left';
+
+      ctx.fillStyle = '#F1F5F9';
+      ctx.beginPath();
+      ctx.roundRect(62, y + 65, 634, memo ? 145 : 85, 16);
+      ctx.fill();
+
+      ctx.fillStyle = '#334155';
+      ctx.font = '700 17px sans-serif';
+      ctx.fillText(`특화 강점: ${(fac.tags || []).join('  ')}`, 82, y + 100);
+      ctx.fillStyle = '#64748B';
+      ctx.font = '600 16px sans-serif';
+      ctx.fillText(`위치 안내: ${fac.address}`, 82, y + 130);
+
+      if (memo) {
+        ctx.fillStyle = '#0F766E';
+        ctx.font = '800 17px sans-serif';
+        ctx.fillText(`가족 메모: ${memo}`, 82, y + 175);
+      }
+
+      canvas.toBlob((blob) => {
+        callback(blob, canvas.toDataURL('image/png'));
+      }, 'image/png');
     }
 
-    async function downloadStatementPng() {
+    function downloadStatementPng() {
       const db = loadDB();
       const fac = db.facilities.find(f => f.id === appState.activeStatementId);
       if (!fac) return;
 
-      const blob = await renderStatementCanvasBlob(fac);
-      if (!blob) {
-        showToast('명세서 이미지 생성 중 오류가 발생했습니다.');
-        return;
-      }
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `썸스_입소비용명세서_${fac.name}.png`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-      showToast(`'${fac.name}' 입소 비용 명세서 이미지(PNG)가 저장되었습니다!`);
+      generateStatementCanvasBlob(fac, (blob, dataUrl) => {
+        const link = document.createElement('a');
+        link.href = blob ? URL.createObjectURL(blob) : dataUrl;
+        link.download = `썸스_입소비용명세서_${fac.name}.png`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast(`'${fac.name}' 입소 비용 명세서 이미지가 저장되었습니다!`);
+      });
     }
 
     function printStatementPdf() {
@@ -4362,182 +4305,186 @@
       const fac = db.facilities.find(f => f.id === appState.activeStatementId);
       if (!fac) return;
 
-      const shareText = buildFamilyShareText(fac);
+      const summaryText = buildStatementSummaryText(fac);
 
       if (navigator.clipboard) {
-        await navigator.clipboard.writeText(shareText).catch(() => {});
+        await navigator.clipboard.writeText(summaryText).catch(() => {});
       }
 
-      if (navigator.share) {
-        try {
-          const blob = await renderStatementCanvasBlob(fac);
-          const file = blob ? new File([blob], `썸스_${fac.name}_비용명세서.png`, { type: 'image/png' }) : null;
-          if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      generateStatementCanvasBlob(fac, async (blob) => {
+        if (navigator.share && blob) {
+          try {
+            const file = new File([blob], `썸스_명세서_${fac.name}.png`, { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                title: `[썸스] ${fac.name} 입소 비용 명세서`,
+                text: summaryText,
+                files: [file]
+              });
+              showToast('가족 공유 카드를 전송했습니다!');
+              return;
+            }
+          } catch (err) {
+            // 공유 취소 시 클립보드 안내로 폴백
+          }
+        }
+
+        if (navigator.share) {
+          try {
             await navigator.share({
               title: `[썸스] ${fac.name} 입소 비용 명세서`,
-              text: shareText,
-              files: [file]
+              text: summaryText
             });
-            showToast('가족 공유 카드가 전송되었습니다!');
+            showToast('가족 공유 카드를 전송했습니다!');
             return;
-          }
-          await navigator.share({
-            title: `[썸스] ${fac.name} 입소 비용 명세서`,
-            text: shareText
-          });
-          showToast('가족 공유 카드가 전송되었습니다!');
-          return;
-        } catch (err) {
-          // 사용자가 공유 창을 닫은 경우 클립보드 복사 안내로 폴백
+          } catch (err) {}
         }
-      }
 
-      showToast('가족 카카오톡 공유 카드가 클립보드에 복사되었습니다! 단톡방에 붙여넣기(Ctrl+V) 해주세요.');
+        showToast('가족 카카오톡 공유용 명세서 카드 내용이 클립보드에 복사되었습니다! 단톡방에 붙여넣기 하세요.');
+      });
     }
 
-    async function shareCompareKakaoSummary(id1, id2) {
+    // =========================================================================
+    // 11. 1:1 기관 비교함 기능
+    // =========================================================================
+    function toggleCompareItem(e, id) {
+      e.stopPropagation();
+      const idx = appState.compareIds.indexOf(id);
+      if (idx > -1) {
+        appState.compareIds.splice(idx, 1);
+      } else {
+        if (appState.compareIds.length >= 2) {
+          appState.compareIds.shift();
+        }
+        appState.compareIds.push(id);
+      }
+      renderCurrentGuardianView();
+    }
+
+    function clearCompareList() {
+      appState.compareIds = [];
+      renderCurrentGuardianView();
+    }
+
+    function updateCompareBar() {
+      const bar = document.getElementById('compare-floating-bar');
+      const dot = document.getElementById('nav-compare-dot');
+      const count = appState.compareIds.length;
+
+      if (count === 0 || appState.mode === 'partner') {
+        bar.classList.add('hidden');
+        if (dot) dot.classList.add('hidden');
+        return;
+      }
+
       const db = loadDB();
-      const f1 = db.facilities.find(f => f.id === id1);
-      const f2 = db.facilities.find(f => f.id === id2);
+      const names = appState.compareIds
+        .map(id => db.facilities.find(f => f.id === id)?.name)
+        .filter(Boolean)
+        .join(' vs ');
+
+      document.getElementById('compare-count-circle').textContent = count;
+      document.getElementById('compare-names-text').textContent = names;
+      bar.classList.remove('hidden');
+      if (dot) dot.classList.remove('hidden');
+    }
+
+    function openCompareModal() {
+      if (appState.compareIds.length < 2) {
+        showToast('비교할 요양기관 2곳을 먼저 담아주세요.');
+        return;
+      }
+
+      const db = loadDB();
+      const [f1, f2] = appState.compareIds.map(id => db.facilities.find(f => f.id === id));
       if (!f1 || !f2) return;
 
       const c1 = calculateMonthlyOutOfPocket(f1);
       const c2 = calculateMonthlyOutOfPocket(f2);
       const ratePercent = Math.round(appState.copayRate * 100);
 
-      const text = [
-        `[썸스 ssums.com] 요양기관 1:1 비교 요약표`,
-        `기준: 장기요양 ${appState.grade} · 본인부담 ${ratePercent}%`,
-        `━━━━━━━━━━━━━━━━━━`,
-        `① ${f1.name} (${f1.region})`,
-        `• 평가/공실: ${f1.nhisGrade} / ${f1.vacancy && f1.remainingSeats > 0 ? `입소가능 ${f1.remainingSeats}석` : '대기'}`,
-        `• 월 예상 납부액: ${formatMoney(c1.total)}원~ (급여 ${formatMoney(c1.careCopay)} + 비급여 ${formatMoney(c1.nonBenefit)})`,
-        ``,
-        `② ${f2.name} (${f2.region})`,
-        `• 평가/공실: ${f2.nhisGrade} / ${f2.vacancy && f2.remainingSeats > 0 ? `입소가능 ${f2.remainingSeats}석` : '대기'}`,
-        `• 월 예상 납부액: ${formatMoney(c2.total)}원~ (급여 ${formatMoney(c2.careCopay)} + 비급여 ${formatMoney(c2.nonBenefit)})`,
-        `━━━━━━━━━━━━━━━━━━`,
-        `어느 곳이 더 좋을지 가족들과 함께 확인해 보세요!`
-      ].join('\n');
+      document.getElementById('compare-table-container').innerHTML = `
+        <p class="text-[12px] text-slate-500 mb-3">현재 선택 기준: <strong>${appState.grade} · 본인부담 ${ratePercent}%</strong></p>
+        <div class="border border-slate-200 rounded-2xl overflow-hidden text-[12px]">
+          <div class="grid grid-cols-3 bg-slate-50 font-extrabold text-slate-800 border-b border-slate-200">
+            <div class="p-3 text-slate-400">비교 항목</div>
+            <div class="p-3 text-center border-l border-slate-200 truncate">${escapeHtml(f1.name)}</div>
+            <div class="p-3 text-center border-l border-slate-200 truncate">${escapeHtml(f2.name)}</div>
+          </div>
 
-      if (navigator.clipboard) {
-        await navigator.clipboard.writeText(text).catch(() => {});
-      }
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: '[썸스] 요양기관 1:1 비교표', text });
-          return;
-        } catch (e) {}
-      }
-      showToast('1:1 비교 요약표가 클립보드에 복사되었습니다! 카카오톡 단톡방에 붙여넣기 해주세요.');
+          <div class="grid grid-cols-3 border-b border-slate-100">
+            <div class="p-3 font-semibold text-slate-500 bg-slate-50/50">공단 등급</div>
+            <div class="p-3 text-center font-bold border-l border-slate-100">${f1.nhisGrade}</div>
+            <div class="p-3 text-center font-bold border-l border-slate-100">${f2.nhisGrade}</div>
+          </div>
+
+          <div class="grid grid-cols-3 border-b border-slate-100">
+            <div class="p-3 font-semibold text-slate-500 bg-slate-50/50">빈자리 여부</div>
+            <div class="p-3 text-center font-extrabold border-l border-slate-100 ${f1.vacancy && f1.remainingSeats > 0 ? 'text-mint-600' : 'text-slate-400'}">
+              ${f1.vacancy && f1.remainingSeats > 0 ? `가능 (${f1.remainingSeats}석)` : '대기'}
+            </div>
+            <div class="p-3 text-center font-extrabold border-l border-slate-100 ${f2.vacancy && f2.remainingSeats > 0 ? 'text-mint-600' : 'text-slate-400'}">
+              ${f2.vacancy && f2.remainingSeats > 0 ? `가능 (${f2.remainingSeats}석)` : '대기'}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 border-b border-slate-100 bg-mint-50/50">
+            <div class="p-3 font-bold text-slate-700">월 예상 부담금</div>
+            <div class="p-3 text-center font-extrabold text-mint-700 text-[14px] border-l border-slate-100">${formatMoney(c1.total)}원</div>
+            <div class="p-3 text-center font-extrabold text-mint-700 text-[14px] border-l border-slate-100">${formatMoney(c2.total)}원</div>
+          </div>
+
+          <div class="grid grid-cols-3 border-b border-slate-100">
+            <div class="p-3 font-semibold text-slate-500 bg-slate-50/50">비급여 식대</div>
+            <div class="p-3 text-center font-semibold border-l border-slate-100">${formatMoney(f1.mealFee)}원</div>
+            <div class="p-3 text-center font-semibold border-l border-slate-100">${formatMoney(f2.mealFee)}원</div>
+          </div>
+
+          <div class="grid grid-cols-3">
+            <div class="p-3 font-semibold text-slate-500 bg-slate-50/50">인증 평점</div>
+            <div class="p-3 text-center font-extrabold text-amber-500 border-l border-slate-100">★ ${getAverageRating(f1)}</div>
+            <div class="p-3 text-center font-extrabold text-amber-500 border-l border-slate-100">★ ${getAverageRating(f2)}</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 mt-4">
+          <button onclick="closeModal('compare-modal'); openDetailModal('${f1.id}')"
+                  class="touch-target py-3 rounded-xl bg-mint-600 text-white text-[13px] font-bold">
+            ${escapeHtml(f1.name.slice(0, 7))} 상담하기
+          </button>
+          <button onclick="closeModal('compare-modal'); openDetailModal('${f2.id}')"
+                  class="touch-target py-3 rounded-xl bg-slate-900 text-white text-[13px] font-bold">
+            ${escapeHtml(f2.name.slice(0, 7))} 상담하기
+          </button>
+        </div>
+      `;
+
+      openModal('compare-modal');
     }
 
-    function toggleDetailBookmark() {
-      if (!appState.activeDetailId) return;
-      const db = loadDB();
-      const idx = db.bookmarkedIds.indexOf(appState.activeDetailId);
-      if (idx > -1) {
-        db.bookmarkedIds.splice(idx, 1);
-        showToast('찜 목록에서 해제되었습니다.');
-      } else {
-        db.bookmarkedIds.push(appState.activeDetailId);
-        showToast('찜목록에 저장되었습니다.');
-      }
-      saveDB(db);
-      openDetailModal(appState.activeDetailId);
-      renderCurrentGuardianView();
-    }
-
-    function submitNewReview(e, facilityId) {
-      e.preventDefault();
-      const author = document.getElementById('rev-author-input').value.trim();
-      const rating = parseFloat(document.getElementById('rev-rating-select').value);
-      const text = document.getElementById('rev-text-input').value.trim();
-      if (!author || !text) return;
-
-      const db = loadDB();
-      const fac = db.facilities.find(f => f.id === facilityId);
-      if (fac) {
-        fac.reviews.unshift({
-          id: 'R_' + Date.now(),
-          author,
-          badge: '급여명세서 인증',
-          rating,
-          date: '방금 전 인증',
-          text
-        });
-        saveDB(db);
-        openDetailModal(facilityId);
-        renderCurrentGuardianView();
-        showToast('인증 후기가 등록되었습니다!');
-      }
-    }
-
-    function openConsultModal() {
-      const db = loadDB();
-      const fac = db.facilities.find(f => f.id === appState.activeDetailId);
-      if (!fac) return;
-      document.getElementById('consult-target-title').textContent = fac.name;
-      if (db.currentUser && db.currentUser.role === 'guardian' && db.currentUser.phone) {
-        document.getElementById('consult-guardian-phone').value = db.currentUser.phone;
-      }
-      initConsultCalendar();
-      toggleConsultScheduleVisibility();
-      openModal('consult-modal');
-    }
-
-    function submitConsultRequest(e) {
-      e.preventDefault();
-      const elderName = document.getElementById('consult-elder-name').value.trim();
-      const guardianPhone = document.getElementById('consult-guardian-phone').value.trim();
-      const type = document.querySelector('input[name="consultType"]:checked').value;
-
-      if (!elderName || !guardianPhone || !appState.activeDetailId) return;
-
-      const db = loadDB();
-      db.consultations.unshift({
-        id: 'CS_' + Date.now(),
-        facilityId: appState.activeDetailId,
-        elderName,
-        guardianPhone,
-        type,
-        preferredDate: appState.selectedConsultDate,
-        preferredTime: appState.selectedConsultTime,
-        status: '신규접수',
-        timeAgo: '방금 전'
-      });
-      saveDB(db);
-
-      appState.partnerFacilityId = appState.activeDetailId;
-
-      document.getElementById('consult-elder-name').value = '';
-      document.getElementById('consult-guardian-phone').value = '';
-      closeModal('consult-modal');
-      closeModal('detail-modal');
-      showToast(`상담 예약 완료 (${appState.selectedConsultDate} ${appState.selectedConsultTime.split(' ')[0]})! [내상담]에서 확인하세요.`);
-    }
-
+    // =========================================================================
+    // 12. 원장님 파트너 센터 로직
+    // =========================================================================
     function renderPartnerCenter() {
       const db = loadDB();
-      const selectEl = document.getElementById('partner-facility-select');
+      const select = document.getElementById('partner-facility-select');
 
-      selectEl.innerHTML = db.facilities.map(f => `
-        <option value="${f.id}" ${f.id === appState.partnerFacilityId ? 'selected' : ''}>
-          ${f.name} (${f.region} · ${f.serviceType})
-        </option>
-      `).join('');
+      select.innerHTML = db.facilities.map(f =>
+        `<option value="${f.id}" ${f.id === appState.partnerFacilityId ? 'selected' : ''}>${escapeHtml(f.name)} (${escapeHtml(f.region)})</option>`
+      ).join('');
 
       const fac = db.facilities.find(f => f.id === appState.partnerFacilityId) || db.facilities[0];
+      if (!fac) return;
       appState.partnerFacilityId = fac.id;
 
-      document.getElementById('p-stat-views').textContent = fac.views;
       const facConsults = db.consultations.filter(c => c.facilityId === fac.id);
+      document.getElementById('p-stat-views').textContent = formatMoney(fac.views || 410);
       document.getElementById('p-stat-consults').textContent = facConsults.length;
       document.getElementById('p-inbox-count-pill').textContent = facConsults.length;
 
-      renderPartnerConsultList(facConsults);
+      renderPartnerConsultInbox(facConsults);
 
-      document.getElementById('p-input-vacancy').checked = fac.vacancy;
+      document.getElementById('p-input-vacancy').checked = fac.vacancy && fac.remainingSeats > 0;
       document.getElementById('p-seats-text').textContent = `${fac.remainingSeats}석`;
       document.getElementById('p-input-meal').value = fac.mealFee;
       document.getElementById('p-input-snack').value = fac.snackFee;
@@ -4545,6 +4492,8 @@
       previewPartnerCost();
 
       renderPartnerVisualCards(fac);
+      document.getElementById('p-input-greeting').value = fac.greeting;
+      renderPartnerTagSelector(fac);
     }
 
     function changePartnerFacility(id) {
@@ -4552,12 +4501,12 @@
       renderPartnerCenter();
     }
 
-    function switchPartnerTab(tab) {
-      appState.partnerTab = tab;
+    function switchPartnerTab(tabName) {
+      appState.partnerTab = tabName;
       ['inbox', 'cost', 'photo'].forEach(t => {
         const btn = document.getElementById(`ptab-btn-${t}`);
         const panel = document.getElementById(`ppanel-${t}`);
-        if (t === tab) {
+        if (t === tabName) {
           btn.className = 'touch-target py-3 px-1 text-center border-b-2 border-mint-600 text-mint-700 transition whitespace-nowrap';
           panel.classList.remove('hidden');
         } else {
@@ -4567,70 +4516,70 @@
       });
     }
 
-    function renderPartnerConsultList(list) {
+    function renderPartnerConsultInbox(consultList) {
       const container = document.getElementById('partner-consults-container');
-      if (list.length === 0) {
+      if (consultList.length === 0) {
         container.innerHTML = `
           <div class="bg-white border border-slate-200/80 rounded-2xl p-8 text-center">
-            <p class="text-[14px] font-bold text-slate-700 mb-1">접수된 상담 신청이 없습니다</p>
-            <p class="text-[12px] text-slate-400">보호자 검색 화면에서 무료 상담을 신청하면 이곳에 즉시 나타납니다.</p>
+            <p class="text-[14px] font-bold text-slate-700 mb-1">아직 접수된 상담 요청이 없습니다</p>
+            <p class="text-[12px] text-slate-400">보호자가 상담을 신청하면 이곳에서 일정을 확인하고 상태를 관리할 수 있습니다.</p>
           </div>
         `;
         return;
       }
 
-      container.innerHTML = list.map(c => {
-        let badgeStyle = 'bg-rose-50 text-rose-600 border-rose-200';
-        if (c.status === '방문예약') badgeStyle = 'bg-amber-50 text-amber-700 border-amber-200';
-        if (c.status === '입소확정') badgeStyle = 'bg-mint-50 text-mint-800 border-mint-200';
-        const scheduleLabel = c.preferredDate ? `${c.preferredDate} ${c.preferredTime || ''}`.trim() : '일정 협의 필요';
+      container.innerHTML = consultList.map(c => {
+        const statusColors = {
+          '신규접수': 'bg-rose-50 text-rose-600 border-rose-200',
+          '방문예약': 'bg-amber-50 text-amber-700 border-amber-200',
+          '입소확정': 'bg-mint-50 text-mint-700 border-mint-200'
+        };
+        const badgeStyle = statusColors[c.status] || statusColors['신규접수'];
+        const scheduleText = c.preferredDate ? `${c.preferredDate} ${c.preferredTime || ''}`.trim() : '일정 협의 필요';
 
         return `
-          <div class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-sm">
-            <div class="flex items-center justify-between mb-2">
-              <div class="flex items-center gap-1.5">
-                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${badgeStyle}">${c.status}</span>
-                <span class="text-[11px] font-bold text-mint-700 bg-mint-50 px-2 py-0.5 rounded-md">${c.type}</span>
-              </div>
-              <span class="text-[11px] text-slate-400">${c.timeAgo}</span>
-            </div>
-
-            <div class="flex items-center justify-between py-2">
+          <div class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-sm space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
               <div>
-                <p class="text-[15px] font-extrabold text-slate-900">${c.elderName}</p>
-                <p class="text-[13px] font-bold text-slate-600 mt-0.5">${c.guardianPhone}</p>
-                <p class="text-[11px] font-extrabold text-mint-700 mt-1">희망일정: ${escapeHtml(scheduleLabel)}</p>
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md border ${badgeStyle}">${c.status}</span>
+                  <span class="text-[11px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">${c.type}</span>
+                  <span class="text-[11px] text-slate-400">${c.timeAgo}</span>
+                </div>
+                <p class="text-[16px] font-extrabold text-slate-900">${escapeHtml(c.elderName)}</p>
+                <p class="text-[13px] font-semibold text-mint-700 mt-0.5">보호자 연락처: ${escapeHtml(c.guardianPhone)}</p>
+                <p class="text-[12px] font-extrabold text-slate-800 bg-amber-50 border border-amber-200/80 inline-block px-2.5 py-1 rounded-lg mt-1.5">
+                  희망 일정: ${escapeHtml(scheduleText)}
+                </p>
               </div>
-              <a href="tel:${c.guardianPhone}" onclick="showToast('${c.guardianPhone} 번호로 전화를 연결합니다.')"
-                 class="touch-target px-3.5 py-2.5 rounded-xl bg-slate-900 text-white text-[12px] font-bold flex items-center gap-1.5 shrink-0">
-                <span>전화 연결</span>
+              <a href="tel:${c.guardianPhone}" onclick="showToast('보호자(${escapeHtml(c.guardianPhone)})에게 전화를 연결합니다.')"
+                 class="touch-target px-3 py-2 rounded-xl bg-slate-900 text-white text-[12px] font-bold flex items-center justify-center shrink-0">
+                전화걸기
               </a>
             </div>
 
-            <div class="pt-2.5 mt-1 border-t border-slate-100 flex items-center justify-between gap-1">
-              <span class="text-[11px] font-semibold text-slate-400">상태 변경:</span>
-              <div class="flex gap-1.5">
-                ${['신규접수', '방문예약', '입소확정'].map(st => `
-                  <button onclick="updateConsultStatus('${c.id}', '${st}')"
-                          class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${c.status === st ? 'bg-mint-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
-                    ${st}
-                  </button>
-                `).join('')}
-              </div>
+            <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-slate-400">진행 상태 변경 (보호자 화면 즉시 반영)</span>
+              <select onchange="updateConsultStatus('${c.id}', this.value)"
+                      class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-[12px] font-bold text-slate-700">
+                <option value="신규접수" ${c.status === '신규접수' ? 'selected' : ''}>신규접수</option>
+                <option value="방문예약" ${c.status === '방문예약' ? 'selected' : ''}>방문예약 완료</option>
+                <option value="입소확정" ${c.status === '입소확정' ? 'selected' : ''}>입소확정</option>
+              </select>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function updateConsultStatus(consultId, status) {
+    function updateConsultStatus(consultId, newStatus) {
       const db = loadDB();
       const target = db.consultations.find(c => c.id === consultId);
       if (target) {
-        target.status = status;
+        target.status = newStatus;
         saveDB(db);
         renderPartnerCenter();
-        showToast(`상담 상태가 '${status}'(으)로 변경되어 보호자 [내상담] 화면에 반영되었습니다.`);
+        showToast(`상담 상태가 '${newStatus}'(으)로 변경되어 보호자 마이페이지에 반영되었습니다.`);
       }
     }
 
@@ -4638,9 +4587,14 @@
       const db = loadDB();
       const fac = db.facilities.find(f => f.id === appState.partnerFacilityId);
       if (!fac) return;
-      fac.remainingSeats = Math.max(0, Math.min(30, (fac.remainingSeats || 0) + delta));
-      document.getElementById('p-seats-text').textContent = `${fac.remainingSeats}석`;
+
+      fac.remainingSeats = Math.max(0, Math.min(30, Number(fac.remainingSeats || 0) + delta));
+      fac.vacancy = fac.remainingSeats > 0;
       saveDB(db);
+
+      document.getElementById('p-input-vacancy').checked = fac.vacancy;
+      document.getElementById('p-seats-text').textContent = `${fac.remainingSeats}석`;
+      showToast(`잔여 석수가 ${fac.remainingSeats}석으로 변경되었습니다.`);
     }
 
     function previewPartnerCost() {
@@ -4648,19 +4602,16 @@
       const fac = db.facilities.find(f => f.id === appState.partnerFacilityId);
       if (!fac) return;
 
-      const isVacant = document.getElementById('p-input-vacancy').checked;
-      document.getElementById('p-seats-control-row').style.opacity = isVacant ? '1' : '0.4';
+      const meal = Number(document.getElementById('p-input-meal').value || 0);
+      const snack = Number(document.getElementById('p-input-snack').value || 0);
+      const room = Number(document.getElementById('p-input-room').value || 0);
 
-      const temp = {
-        ...fac,
-        mealFee: Number(document.getElementById('p-input-meal').value || 0),
-        snackFee: Number(document.getElementById('p-input-snack').value || 0),
-        roomFee: Number(document.getElementById('p-input-room').value || 0)
-      };
-      const calc = calculateMonthlyOutOfPocket(temp, '3등급', 0.15);
-      document.getElementById('p-preview-total').textContent = formatMoney(calc.total);
+      const mockFac = { ...fac, mealFee: meal, snackFee: snack, roomFee: room };
+      const preview = calculateMonthlyOutOfPocket(mockFac, '3등급', 0.15);
+
+      document.getElementById('p-preview-total').textContent = formatMoney(preview.total);
       document.getElementById('p-preview-breakdown').textContent =
-        `급여 본인부담 ${formatMoney(calc.careCopay)}원 + 비급여 합계 ${formatMoney(calc.nonBenefit)}원`;
+        `급여 본인부담 ${formatMoney(preview.careCopay)}원 + 비급여 합계 ${formatMoney(preview.nonBenefit)}원`;
     }
 
     function savePartnerCostChanges() {
@@ -4668,168 +4619,254 @@
       const fac = db.facilities.find(f => f.id === appState.partnerFacilityId);
       if (!fac) return;
 
-      fac.vacancy = document.getElementById('p-input-vacancy').checked;
+      const isVacancy = document.getElementById('p-input-vacancy').checked;
+      fac.vacancy = isVacancy;
+      if (isVacancy && fac.remainingSeats === 0) fac.remainingSeats = 1;
+      if (!isVacancy) fac.remainingSeats = 0;
+
       fac.mealFee = Math.max(0, Number(document.getElementById('p-input-meal').value || 0));
       fac.snackFee = Math.max(0, Number(document.getElementById('p-input-snack').value || 0));
       fac.roomFee = Math.max(0, Number(document.getElementById('p-input-room').value || 0));
 
       saveDB(db);
-      showToast('저장 완료! 보호자 검색 화면의 빈자리와 예상 본인부담금이 즉시 업데이트되었습니다.');
+      renderPartnerCenter();
+      showToast('빈자리 및 식대·간식비가 저장되어 보호자 검색 화면에 즉시 반영되었습니다!');
     }
 
     function renderPartnerVisualCards(fac) {
-      document.getElementById('p-cards-count-badge').textContent = `${fac.photos.length}장`;
+      const photos = fac.photos || [];
+      document.getElementById('p-cards-count-badge').textContent = `${photos.length} / ${MAX_FACILITY_PHOTOS}장`;
+      const grid = document.getElementById('p-cards-grid');
 
-      document.getElementById('p-cards-grid').innerHTML = fac.photos.map((p, idx) => `
-        <div class="relative rounded-2xl overflow-hidden border border-slate-200 h-32">
-          ${renderVisualSvgCard(p.theme, p.caption, p.imageUrl)}
-          <button type="button" onclick="removePartnerVisualCard(${idx})"
-                  class="absolute top-2 right-2 w-7 h-7 rounded-full bg-rose-600 text-white text-[13px] font-extrabold flex items-center justify-center shadow">
+      grid.innerHTML = photos.map((p, idx) => `
+        <div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
+          <div class="h-28 overflow-hidden pointer-events-none">
+            ${renderVisualSvgCard(p.theme, p.caption, p.imageUrl)}
+          </div>
+          <span class="absolute top-2 left-2 bg-slate-900/75 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded">
+            ${idx === 0 ? '대표' : `#${idx + 1}`}
+          </span>
+          <button type="button" onclick="removePartnerVisualCard(${idx})" aria-label="카드 삭제"
+                  class="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/65 hover:bg-rose-600 text-white text-[13px] font-bold flex items-center justify-center transition">
             ×
           </button>
         </div>
       `).join('');
+    }
 
-      document.getElementById('p-input-greeting').value = fac.greeting;
+    async function handlePartnerPhotoFiles(event) {
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
 
-      document.getElementById('p-tags-selector').innerHTML = ALL_SPECIALTY_TAGS.map(tag => {
-        const selected = fac.tags.includes(tag);
-        return `
-          <button type="button" onclick="togglePartnerSpecialtyTag('${tag}')"
-                  class="px-3 py-1.5 rounded-xl text-[12px] font-bold transition ${selected ? 'bg-mint-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
-            ${tag}
-          </button>
-        `;
-      }).join('');
+      const db = loadDB();
+      const fac = db.facilities.find(f => f.id === appState.partnerFacilityId);
+      if (!fac) return;
+      if (!Array.isArray(fac.photos)) fac.photos = [];
+
+      const remain = MAX_FACILITY_PHOTOS - fac.photos.length;
+      if (remain <= 0) {
+        showToast(`최대 ${MAX_FACILITY_PHOTOS}장까지 등록 가능합니다.`);
+        event.target.value = '';
+        return;
+      }
+
+      const targetFiles = files.slice(0, remain);
+      let addedCount = 0;
+      for (const file of targetFiles) {
+        try {
+          const dataUrl = await compressImageToDataUrl(file);
+          const cleanName = file.name.replace(/\.[^/.]+$/, '').slice(0, 16) || '시설 안내 사진';
+          fac.photos.push({
+            theme: 'room',
+            caption: cleanName,
+            imageUrl: dataUrl
+          });
+          addedCount++;
+        } catch (err) {
+          showToast('일부 이미지 파일을 읽지 못했습니다.');
+        }
+      }
+
+      event.target.value = '';
+      if (addedCount === 0) return;
+
+      try {
+        saveDB(db);
+      } catch (err) {
+        showToast('브라우저 저장 용량(5MB) 한도를 초과했습니다. 사진 장수를 줄여서 등록해 주세요.');
+        return;
+      }
+
+      renderPartnerVisualCards(fac);
+      if (files.length > remain) {
+        showToast(`최대 ${MAX_FACILITY_PHOTOS}장 한도로 ${addedCount}장만 추가되었습니다.`);
+      } else {
+        showToast(`사진 ${addedCount}장이 등록되어 보호자 슬라이드에 즉시 반영되었습니다!`);
+      }
     }
 
     function addPartnerVisualCard() {
       const db = loadDB();
       const fac = db.facilities.find(f => f.id === appState.partnerFacilityId);
       if (!fac) return;
-      if (fac.photos.length >= 6) {
-        showToast('식단·생활실 카드는 최대 6장까지 등록할 수 있습니다.');
+      if (!Array.isArray(fac.photos)) fac.photos = [];
+
+      if (fac.photos.length >= MAX_FACILITY_PHOTOS) {
+        showToast(`최대 ${MAX_FACILITY_PHOTOS}장까지 등록 가능합니다.`);
         return;
       }
-      const val = document.getElementById('p-new-card-select').value;
-      const [theme, caption] = val.split('|');
-      fac.photos.push({ theme, caption });
-      saveDB(db);
+
+      const raw = document.getElementById('p-new-card-select').value;
+      const [theme, caption] = raw.split('|');
+      fac.photos.push({ theme, caption, imageUrl: '' });
+      try {
+        saveDB(db);
+      } catch (err) {
+        showToast('브라우저 저장 용량 한도를 초과했습니다.');
+        return;
+      }
       renderPartnerVisualCards(fac);
-      showToast(`'${caption}' 카드가 추가되었습니다.`);
+      showToast('새 식단·생활실 안내 카드가 등록되었습니다.');
     }
 
-    function removePartnerVisualCard(idx) {
+    function removePartnerVisualCard(index) {
+      const db = loadDB();
+      const fac = db.facilities.find(f => f.id === appState.partnerFacilityId);
+      if (!fac || !Array.isArray(fac.photos)) return;
+
+      if (fac.photos.length <= MIN_FACILITY_PHOTOS) {
+        showToast('최소 1장의 사진 카드는 유지해야 합니다.');
+        return;
+      }
+
+      fac.photos.splice(index, 1);
+      saveDB(db);
+      renderPartnerVisualCards(fac);
+      showToast('사진 카드가 삭제되었습니다.');
+    }
+
+    function renderPartnerTagSelector(fac) {
+      const box = document.getElementById('p-tags-selector');
+      box.innerHTML = ALL_SPECIALTY_TAGS.map(tag => {
+        const active = fac.tags.includes(tag);
+        return `
+          <button type="button" onclick="togglePartnerTag('${tag}')"
+                  class="px-3 py-1.5 rounded-xl text-[12px] font-bold transition ${
+                    active ? 'bg-mint-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }">
+            ${tag}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function togglePartnerTag(tag) {
       const db = loadDB();
       const fac = db.facilities.find(f => f.id === appState.partnerFacilityId);
       if (!fac) return;
-      fac.photos.splice(idx, 1);
-      saveDB(db);
-      renderPartnerVisualCards(fac);
-      showToast('카드가 삭제되었습니다.');
-    }
 
-    function togglePartnerSpecialtyTag(tag) {
-      const db = loadDB();
-      const fac = db.facilities.find(f => f.id === appState.partnerFacilityId);
-      if (!fac) return;
       const idx = fac.tags.indexOf(tag);
-      if (idx > -1) fac.tags.splice(idx, 1);
-      else fac.tags.push(tag);
+      if (idx > -1) {
+        if (fac.tags.length <= 1) {
+          showToast('최소 1개의 특화 태그는 유지해야 합니다.');
+          return;
+        }
+        fac.tags.splice(idx, 1);
+      } else {
+        fac.tags.push(tag);
+      }
       saveDB(db);
-      renderPartnerVisualCards(fac);
+      renderPartnerTagSelector(fac);
     }
 
     function savePartnerPromoChanges() {
       const db = loadDB();
       const fac = db.facilities.find(f => f.id === appState.partnerFacilityId);
       if (!fac) return;
+
       fac.greeting = document.getElementById('p-input-greeting').value.trim();
       saveDB(db);
-      showToast('홍보 정보가 저장되어 보호자 검색 결과에 즉시 반영되었습니다!');
+      showToast('원장님 인사말과 특화 태그가 저장되어 즉시 반영되었습니다!');
+    }
+
+    // =========================================================================
+    // 13. 모달 제어, 회사정보 아코디언 푸터, 토스트 알림 유틸리티
+    // =========================================================================
+    function toggleCompanyInfoFooter() {
+      const details = document.getElementById('company-info-details');
+      const btn = document.getElementById('company-info-toggle-btn');
+      const label = document.getElementById('company-info-toggle-label');
+      const chevron = document.getElementById('company-info-chevron');
+      if (!details || !btn) return;
+
+      const isHidden = details.classList.contains('hidden');
+      if (isHidden) {
+        details.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        if (label) label.textContent = '접기';
+        if (chevron) chevron.classList.add('rotate-180');
+        setTimeout(() => {
+          details.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 60);
+      } else {
+        details.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        if (label) label.textContent = '상세정보';
+        if (chevron) chevron.classList.remove('rotate-180');
+      }
     }
 
     function openModal(id) {
-      if (id === 'register-facility-modal') {
-        if (!isPartnerAuthenticated()) {
-          requestPartnerAccess();
-          return;
-        }
-        renderRegisterTagsBox();
-        resetRegPhotoState();
-        const coordStatusEl = document.getElementById('reg-coord-status');
-        if (coordStatusEl) {
-          coordStatusEl.textContent = '주소 검색 버튼을 누르면 시·군·구와 GPS 좌표가 자동 입력됩니다.';
-          coordStatusEl.className = 'text-[11px] font-bold text-slate-500 mt-0.5';
-        }
-        const db = loadDB();
-        const regNhisInput = document.getElementById('reg-nhis-code');
-        if (regNhisInput && db.currentUser && db.currentUser.nhisOrgCode) {
-          regNhisInput.value = db.currentUser.nhisOrgCode;
-          formatNhisCodeInput(regNhisInput, 'reg-nhis-code-status');
-        }
-      }
-      if (id === 'sync-modal') {
-        document.getElementById('cloud-sync-room-input').value = getSyncRoomId();
-      }
-      if (id === 'kakao-map-config-modal') {
-        document.getElementById('kakao-appkey-input').value = localStorage.getItem(KAKAO_KEY_STORAGE) || '';
-      }
-      document.getElementById(id).classList.remove('hidden');
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+
+      if (id === 'register-facility-modal') {
+        renderRegisterTagsBox();
+        renderRegPhotoPreviews();
+      } else if (id === 'sync-modal') {
+        const roomInput = document.getElementById('cloud-sync-room-input');
+        if (roomInput) roomInput.value = getSyncRoomId();
+      } else if (id === 'kakao-map-config-modal') {
+        const keyInput = document.getElementById('kakao-appkey-input');
+        if (keyInput) keyInput.value = localStorage.getItem(KAKAO_KEY_STORAGE) || '';
+      }
     }
 
     function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
-      const anyOpen = Array.from(document.querySelectorAll('[id$="-modal"]')).some(el => !el.classList.contains('hidden'));
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.add('hidden');
+      const anyOpen = ['detail-modal', 'consult-modal', 'compare-modal', 'register-facility-modal', 'auth-modal', 'sync-modal', 'kakao-map-config-modal', 'statement-modal']
+        .some(mId => {
+          const el = document.getElementById(mId);
+          return el && !el.classList.contains('hidden');
+        });
       if (!anyOpen) {
         document.body.style.overflow = '';
       }
     }
 
-    let toastTimeout;
+    let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast-message');
       el.textContent = msg;
       el.classList.remove('opacity-0');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
+      el.classList.add('opacity-100');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
         el.classList.add('opacity-0');
-      }, 2600);
+      }, 2800);
     }
 
-    function toggleCompanyInfoFooter() {
-      const detailsEl = document.getElementById('company-info-details');
-      const chevronEl = document.getElementById('company-info-chevron');
-      const labelEl = document.getElementById('company-info-toggle-label');
-      const btnEl = document.getElementById('company-info-toggle-btn');
-      if (!detailsEl) return;
+    // 앱 초기 실행
+    document.addEventListener('DOMContentLoaded', () => {
+      const pillText = document.getElementById('cloud-sync-pill-text');
+      if (pillText) pillText.textContent = '클라우드 동기화';
 
-      const isHidden = detailsEl.classList.contains('hidden');
-      if (isHidden) {
-        detailsEl.classList.remove('hidden');
-        if (chevronEl) chevronEl.style.transform = 'rotate(180deg)';
-        if (labelEl) labelEl.textContent = '접기';
-        if (btnEl) btnEl.setAttribute('aria-expanded', 'true');
-        detailsEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      } else {
-        detailsEl.classList.add('hidden');
-        if (chevronEl) chevronEl.style.transform = 'rotate(0deg)';
-        if (labelEl) labelEl.textContent = '상세정보';
-        if (btnEl) btnEl.setAttribute('aria-expanded', 'false');
-      }
-    }
-
-    // 새 창 리사이즈 시 지도 및 레이아웃 자동 재정렬
-    window.addEventListener('resize', () => {
-      if (appState.viewType === 'map') {
-        if (leafletMapInstance) leafletMapInstance.invalidateSize();
-        if (kakaoMapInstance) kakaoMapInstance.relayout();
-      }
-    });
-
-    // 앱 초기화
-    window.addEventListener('DOMContentLoaded', () => {
       const savedKakaoKey = localStorage.getItem(KAKAO_KEY_STORAGE);
       if (savedKakaoKey) {
         initKakaoMapSdk(savedKakaoKey, () => {
@@ -4840,10 +4877,6 @@
       syncGlobalBadges();
       renderCurrentGuardianView();
       updateBottomNavStyles();
-      setPromoBanner(0);
-      setInterval(() => {
-        cyclePromoBanner(1);
-      }, 5000);
     });
   </script>
 </body>
