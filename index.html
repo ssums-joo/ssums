@@ -92,6 +92,16 @@
       border: none !important;
     }
 
+    /* 숫자 입력칸 기본 증감 화살표 숨김으로 깔끔한 우측 정렬 유지 */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
     /* 팝업/새창/좁은 화면에서도 모달이 짤리지 않도록 뷰포트 안전 영역 적용 */
     .modal-viewport-wrap {
       display: flex;
@@ -154,17 +164,17 @@
     <!-- =====================================================================
          [LEFT PANEL] 데스크톱 좌측 사이드바 (1024px 이상에서 표시, 세로 짤림 방지)
          ===================================================================== -->
-    <aside class="hidden lg:flex lg:flex-col lg:justify-between lg:w-[390px] xl:w-[440px] lg:sticky lg:top-0 lg:max-h-[100dvh] py-5 xl:py-6 shrink-0 select-none overflow-y-auto no-scrollbar">
+    <aside class="hidden lg:flex lg:flex-col lg:justify-between lg:w-[410px] xl:w-[450px] lg:sticky lg:top-0 lg:max-h-[100dvh] py-5 xl:py-6 shrink-0 select-none overflow-y-auto no-scrollbar">
       <div class="space-y-3.5 xl:space-y-4">
         <!-- 상단 콤팩트 브랜드 뱃지 바 -->
         <div class="flex items-center justify-between gap-2">
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-sm shrink-0">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-sm shrink-0">
             <span class="w-5 h-5 rounded-md bg-mint-500 text-white font-black text-[11px] flex items-center justify-center shrink-0">S+</span>
             <span class="text-[12px] font-extrabold text-slate-800 whitespace-nowrap">ssums.com</span>
-            <span class="text-[11px] font-semibold text-slate-400 whitespace-nowrap">사람 더하기 사람</span>
+            <span class="text-[10px] xl:text-[11px] font-semibold text-slate-400 whitespace-nowrap">사람 더하기 사람</span>
           </div>
-          <span class="px-2.5 py-1 rounded-full bg-mint-50 border border-mint-200 text-[11px] font-extrabold text-mint-800 whitespace-nowrap shrink-0">
-            실시간 요양기관 비교플랫폼
+          <span class="px-2.5 py-1 rounded-full bg-mint-50 border border-mint-200 text-[10px] xl:text-[11px] font-extrabold text-mint-800 whitespace-nowrap shrink-0">
+            요양기관 비교플랫폼
           </span>
         </div>
 
@@ -175,9 +185,9 @@
           </svg>
           <input id="desktop-side-search" type="text" oninput="syncFromSideSearch(this.value)"
                  placeholder="지역(인천, 연수구), 기관명, #재활특화 검색"
-                 class="w-full py-1.5 px-1 text-[13px] font-bold text-slate-800 placeholder:text-slate-400 placeholder:font-medium focus:outline-none" />
+                 class="w-full min-w-0 py-1.5 px-1 text-[13px] font-bold text-slate-800 placeholder:text-slate-400 placeholder:font-medium focus:outline-none" />
           <button type="button" onclick="switchMode('guardian'); switchViewType('map');"
-                  class="px-3 py-1.5 rounded-xl bg-mint-600 hover:bg-mint-700 text-white text-[11px] font-extrabold shrink-0 transition">
+                  class="px-3 py-1.5 rounded-xl bg-mint-600 hover:bg-mint-700 text-white text-[11px] font-extrabold shrink-0 whitespace-nowrap transition">
             지도찾기
           </button>
         </div>
@@ -185,12 +195,12 @@
         <!-- 3단 프로모션 / 광고 배너 슬라이드 카드 -->
         <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-mint-900 text-white p-4 xl:p-4.5 shadow-lg">
           <div class="flex items-center justify-between mb-2">
-            <span id="promo-banner-badge" class="text-[10px] font-extrabold bg-mint-500/20 text-mint-300 border border-mint-400/30 px-2 py-0.5 rounded-full">
+            <span id="promo-banner-badge" class="text-[10px] font-extrabold bg-mint-500/20 text-mint-300 border border-mint-400/30 px-2 py-0.5 rounded-full whitespace-nowrap">
               원장님 파트너 모집
             </span>
-            <div class="flex items-center gap-1">
+            <div class="flex items-center gap-1 shrink-0">
               <button type="button" onclick="cyclePromoBanner(-1)" aria-label="이전 배너" class="w-5 h-5 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-[11px]">‹</button>
-              <span id="promo-banner-index" class="text-[10px] font-bold text-slate-300">1 / 3</span>
+              <span id="promo-banner-index" class="text-[10px] font-bold text-slate-300 whitespace-nowrap">1 / 3</span>
               <button type="button" onclick="cyclePromoBanner(1)" aria-label="다음 배너" class="w-5 h-5 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-[11px]">›</button>
             </div>
           </div>
@@ -203,18 +213,18 @@
           </p>
 
           <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5">
+            <div class="flex items-center gap-1.5 min-w-0">
               <button id="promo-banner-cta" type="button" onclick="handlePromoBannerAction()"
-                      class="px-3.5 py-2 rounded-xl bg-mint-500 hover:bg-mint-400 text-slate-950 font-extrabold text-[11px] xl:text-[12px] transition">
+                      class="px-3.5 py-2 rounded-xl bg-mint-500 hover:bg-mint-400 text-slate-950 font-extrabold text-[11px] xl:text-[12px] whitespace-nowrap transition">
                 원장님 파트너 시작 →
               </button>
               <button type="button" onclick="openModal('sync-modal')"
-                      class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-[11px] transition">
+                      class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-[11px] whitespace-nowrap transition">
                 기기 동기화
               </button>
             </div>
 
-            <div class="flex items-center gap-1 pr-0.5">
+            <div class="flex items-center gap-1 pr-0.5 shrink-0">
               <button type="button" onclick="setPromoBanner(0)" id="promo-dot-0" class="w-3.5 h-1.5 rounded-full bg-mint-400 transition-all"></button>
               <button type="button" onclick="setPromoBanner(1)" id="promo-dot-1" class="w-1.5 h-1.5 rounded-full bg-white/30 transition-all"></button>
               <button type="button" onclick="setPromoBanner(2)" id="promo-dot-2" class="w-1.5 h-1.5 rounded-full bg-white/30 transition-all"></button>
@@ -225,27 +235,27 @@
         <!-- 좌측 핵심 신뢰 지표 3단 카드 -->
         <div class="grid grid-cols-3 gap-2">
           <div class="bg-white rounded-xl p-2.5 border border-slate-200/80 shadow-sm">
-            <p class="text-[10px] font-bold text-slate-400">비용 명세서</p>
-            <p class="text-[15px] xl:text-[16px] font-black text-slate-900 mt-0.5">가족<span class="text-[11px] font-bold text-mint-600"> 카톡공유</span></p>
+            <p class="text-[10px] font-bold text-slate-400 whitespace-nowrap">비용 명세서</p>
+            <p class="text-[14px] xl:text-[15px] font-black text-slate-900 mt-0.5 whitespace-nowrap">가족<span class="text-[11px] font-bold text-mint-600"> 카톡공유</span></p>
           </div>
           <div class="bg-white rounded-xl p-2.5 border border-slate-200/80 shadow-sm">
-            <p class="text-[10px] font-bold text-slate-400">공단 기관번호</p>
-            <p class="text-[15px] xl:text-[16px] font-black text-slate-900 mt-0.5">11자리<span class="text-[11px] font-bold text-mint-600"> 검증</span></p>
+            <p class="text-[10px] font-bold text-slate-400 whitespace-nowrap">공단 기관번호</p>
+            <p class="text-[14px] xl:text-[15px] font-black text-slate-900 mt-0.5 whitespace-nowrap">11자리<span class="text-[11px] font-bold text-mint-600"> 검증</span></p>
           </div>
           <div class="bg-white rounded-xl p-2.5 border border-slate-200/80 shadow-sm">
-            <p class="text-[10px] font-bold text-slate-400">다중 기기 연동</p>
-            <p class="text-[15px] xl:text-[16px] font-black text-slate-900 mt-0.5">클라우드<span class="text-[11px] font-bold text-mint-600"> ON</span></p>
+            <p class="text-[10px] font-bold text-slate-400 whitespace-nowrap">다중 기기 연동</p>
+            <p class="text-[14px] xl:text-[15px] font-black text-slate-900 mt-0.5 whitespace-nowrap">클라우드<span class="text-[11px] font-bold text-mint-600"> ON</span></p>
           </div>
         </div>
       </div>
 
       <!-- 좌측 최하단 푸터 & 원장님 입점·제휴 문구 -->
-      <div class="pt-3 mt-4 border-t border-slate-200/80 flex items-center justify-between text-[11px] text-slate-400">
-        <div>
-          <p class="font-bold text-slate-600">썸스 (ssums.com) · 사람 더하기 사람</p>
-          <p class="text-[10px] mt-0.5">전국 요양원·주간보호·방문요양 홍보 및 실시간 비교 플랫폼</p>
+      <div class="pt-3 mt-4 border-t border-slate-200/80 flex items-center justify-between gap-2 text-[11px] text-slate-400">
+        <div class="min-w-0">
+          <p class="font-bold text-slate-600 truncate">썸스 (ssums.com) · 사람 더하기 사람</p>
+          <p class="text-[10px] mt-0.5 truncate">전국 요양원·주간보호·방문요양 홍보 및 실시간 비교 플랫폼</p>
         </div>
-        <button type="button" onclick="requestPartnerAccess()" class="text-[11px] font-extrabold text-mint-700 hover:underline shrink-0">
+        <button type="button" onclick="requestPartnerAccess()" class="text-[11px] font-extrabold text-mint-700 hover:underline shrink-0 whitespace-nowrap">
           원장님 입점 신청
         </button>
       </div>
@@ -329,39 +339,39 @@
           <!-- 빠른 지역 & 특화 키워드 칩 -->
           <div id="quick-chips-row" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
             <button type="button" onclick="applyQuickChip('')" data-chip=""
-                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-extrabold bg-mint-600 text-white shrink-0 transition">
+                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-extrabold bg-mint-600 text-white shrink-0 whitespace-nowrap transition">
               전국 전체
             </button>
             <button type="button" onclick="applyQuickChip('인천')" data-chip="인천"
-                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">
+                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 whitespace-nowrap transition">
               인천 전체
             </button>
             <button type="button" onclick="applyQuickChip('미추홀구')" data-chip="미추홀구"
-                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">
+                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 whitespace-nowrap transition">
               인천 미추홀구
             </button>
             <button type="button" onclick="applyQuickChip('연수구')" data-chip="연수구"
-                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">
+                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 whitespace-nowrap transition">
               인천 연수구
             </button>
             <button type="button" onclick="applyQuickChip('남동구')" data-chip="남동구"
-                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">
+                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 whitespace-nowrap transition">
               인천 남동구
             </button>
             <button type="button" onclick="applyQuickChip('강남구')" data-chip="강남구"
-                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">
+                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 whitespace-nowrap transition">
               서울 강남구
             </button>
             <button type="button" onclick="applyQuickChip('분당구')" data-chip="분당구"
-                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">
+                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 whitespace-nowrap transition">
               경기 분당구
             </button>
             <button type="button" onclick="applyQuickChip('재활특화')" data-chip="재활특화"
-                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 shrink-0 transition">
+                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 shrink-0 whitespace-nowrap transition">
               #재활특화
             </button>
             <button type="button" onclick="applyQuickChip('간호사상주')" data-chip="간호사상주"
-                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 shrink-0 transition">
+                    class="quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 shrink-0 whitespace-nowrap transition">
               #간호사상주
             </button>
           </div>
@@ -398,14 +408,14 @@
           <!-- 서비스 유형 필터 탭 + 입소 가능만 보기 토글 -->
           <div class="flex items-center justify-between gap-2 pt-0.5">
             <div id="service-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              <button data-stype="전체" class="stype-btn touch-target px-3 py-1.5 rounded-full text-[12px] font-extrabold bg-slate-900 text-white shrink-0 transition">전체</button>
-              <button data-stype="요양원" class="stype-btn touch-target px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-600 shrink-0 transition">요양원</button>
-              <button data-stype="주간보호" class="stype-btn touch-target px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-600 shrink-0 transition">주간보호</button>
-              <button data-stype="방문요양" class="stype-btn touch-target px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-600 shrink-0 transition">방문요양</button>
+              <button data-stype="전체" class="stype-btn touch-target px-3 py-1.5 rounded-full text-[12px] font-extrabold bg-slate-900 text-white shrink-0 whitespace-nowrap transition">전체</button>
+              <button data-stype="요양원" class="stype-btn touch-target px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-600 shrink-0 whitespace-nowrap transition">요양원</button>
+              <button data-stype="주간보호" class="stype-btn touch-target px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-600 shrink-0 whitespace-nowrap transition">주간보호</button>
+              <button data-stype="방문요양" class="stype-btn touch-target px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-600 shrink-0 whitespace-nowrap transition">방문요양</button>
             </div>
 
             <button id="vacancy-only-btn" onclick="toggleVacancyFilter()"
-                    class="touch-target flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-600 shrink-0 transition">
+                    class="touch-target flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-600 shrink-0 whitespace-nowrap transition">
               <span id="vacancy-only-dot" class="w-2 h-2 rounded-full bg-slate-300"></span>
               <span>빈자리만</span>
             </button>
@@ -425,15 +435,15 @@
 
           <div class="inline-flex bg-slate-100 p-1 rounded-xl shrink-0 border border-slate-200/70">
             <button id="view-btn-list" onclick="switchViewType('list')"
-                    class="px-2.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm text-[11px] font-extrabold flex items-center gap-1 transition">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    class="px-2.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm text-[11px] font-extrabold flex items-center gap-1 whitespace-nowrap transition">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
               </svg>
               <span>목록</span>
             </button>
             <button id="view-btn-map" onclick="switchViewType('map')"
-                    class="px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-900 text-[11px] font-bold flex items-center gap-1 transition">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    class="px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-900 text-[11px] font-bold flex items-center gap-1 whitespace-nowrap transition">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
               </svg>
@@ -452,13 +462,13 @@
           <!-- 지도 상단 컨트롤 바: 지역 빠른 이동 + 카카오맵 API 설정 -->
           <div class="flex items-center justify-between gap-1.5 bg-slate-50 border border-slate-200/80 rounded-2xl p-2">
             <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
-              <button type="button" onclick="focusMapRegion('all')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-extrabold text-slate-800 hover:border-mint-500 shrink-0">전체보기</button>
-              <button type="button" onclick="focusMapRegion('incheon')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-bold text-slate-600 hover:border-mint-500 shrink-0">인천권</button>
-              <button type="button" onclick="focusMapRegion('seoul')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-bold text-slate-600 hover:border-mint-500 shrink-0">서울 강남</button>
-              <button type="button" onclick="focusMapRegion('bundang')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-bold text-slate-600 hover:border-mint-500 shrink-0">경기 분당</button>
+              <button type="button" onclick="focusMapRegion('all')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-extrabold text-slate-800 hover:border-mint-500 shrink-0 whitespace-nowrap">전체보기</button>
+              <button type="button" onclick="focusMapRegion('incheon')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-bold text-slate-600 hover:border-mint-500 shrink-0 whitespace-nowrap">인천권</button>
+              <button type="button" onclick="focusMapRegion('seoul')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-bold text-slate-600 hover:border-mint-500 shrink-0 whitespace-nowrap">서울 강남</button>
+              <button type="button" onclick="focusMapRegion('bundang')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-bold text-slate-600 hover:border-mint-500 shrink-0 whitespace-nowrap">경기 분당</button>
             </div>
             <button type="button" onclick="openModal('kakao-map-config-modal')"
-                    class="px-2.5 py-1 rounded-lg bg-amber-300 hover:bg-amber-400 text-slate-900 text-[10px] font-extrabold shrink-0 transition">
+                    class="px-2.5 py-1 rounded-lg bg-amber-300 hover:bg-amber-400 text-slate-900 text-[10px] font-extrabold shrink-0 whitespace-nowrap transition">
               카카오맵 API 연동
             </button>
           </div>
@@ -475,7 +485,7 @@
               <span id="map-engine-status-badge" class="bg-white/95 backdrop-blur-sm text-slate-800 text-[11px] font-extrabold px-3 py-1.5 rounded-full shadow-sm border border-slate-200/80">
                 실좌표(GPS) 지도 · 핀을 터치하세요
               </span>
-              <span class="bg-mint-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-sm">
+              <span class="bg-mint-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-sm whitespace-nowrap">
                 ● 입소가능
               </span>
             </div>
@@ -539,8 +549,8 @@
               </div>
             </div>
             <div class="flex items-center gap-2 shrink-0 ml-2">
-              <button onclick="clearCompareList()" class="text-[12px] text-slate-400 px-2 py-1.5">초기화</button>
-              <button onclick="openCompareModal()" class="bg-mint-500 hover:bg-mint-600 text-white text-[13px] font-bold px-3.5 py-2 rounded-xl transition">비교하기</button>
+              <button onclick="clearCompareList()" class="text-[12px] text-slate-400 px-2 py-1.5 whitespace-nowrap">초기화</button>
+              <button onclick="openCompareModal()" class="bg-mint-500 hover:bg-mint-600 text-white text-[13px] font-bold px-3.5 py-2 rounded-xl whitespace-nowrap transition">비교하기</button>
             </div>
           </div>
         </div>
@@ -557,7 +567,7 @@
             <span class="w-2 h-2 rounded-full bg-mint-400 shrink-0"></span>
             <p id="partner-auth-banner-text" class="text-[11px] sm:text-[12px] font-bold truncate">원장님 회원 · 공단 기관기호 인증 완료</p>
           </div>
-          <button type="button" onclick="openAuthModal()" class="text-[11px] font-extrabold text-mint-300 hover:underline shrink-0">
+          <button type="button" onclick="openAuthModal()" class="text-[11px] font-extrabold text-mint-300 hover:underline shrink-0 whitespace-nowrap">
             계정·인증관리
           </button>
         </div>
@@ -566,7 +576,7 @@
           <div class="flex items-center justify-between mb-1.5">
             <label class="block text-[11px] font-bold text-slate-400">관리 중인 내 요양기관 선택</label>
             <button type="button" onclick="openModal('register-facility-modal')"
-                    class="px-2.5 py-1 rounded-lg bg-mint-600 hover:bg-mint-700 text-white text-[11px] font-extrabold shadow-sm transition">
+                    class="px-2.5 py-1 rounded-lg bg-mint-600 hover:bg-mint-700 text-white text-[11px] font-extrabold shadow-sm whitespace-nowrap transition">
               + 새 요양기관 등록
             </button>
           </div>
@@ -591,10 +601,12 @@
           </div>
         </section>
 
-        <nav id="partner-sticky-tabs" class="sticky top-[99px] sm:top-[105px] z-20 bg-white border-b border-slate-200 grid grid-cols-3 text-[12px] sm:text-[13px] font-bold">
+        <!-- 상단 헤더 실제 높이와 동적으로 동기화되어 절대 가려지지 않는 sticky 탭 -->
+        <nav id="partner-sticky-tabs" class="sticky top-[98px] z-30 bg-white border-b border-slate-200 grid grid-cols-3 text-[12px] sm:text-[13px] font-bold shadow-[0_2px_8px_rgba(15,23,42,0.03)]">
           <button id="ptab-btn-inbox" onclick="switchPartnerTab('inbox')"
-                  class="touch-target py-3 px-1 text-center border-b-2 border-mint-600 text-mint-700 transition whitespace-nowrap">
-            실시간 상담함 <span id="p-inbox-count-pill" class="ml-0.5 text-[10px] sm:text-[11px] bg-mint-100 text-mint-800 px-1.5 py-0.5 rounded-full">0</span>
+                  class="touch-target py-3 px-1 text-center border-b-2 border-mint-600 text-mint-700 transition whitespace-nowrap flex items-center justify-center gap-1">
+            <span>실시간 상담함</span>
+            <span id="p-inbox-count-pill" class="text-[10px] sm:text-[11px] bg-mint-100 text-mint-800 px-1.5 py-0.5 rounded-full">0</span>
           </button>
           <button id="ptab-btn-cost" onclick="switchPartnerTab('cost')"
                   class="touch-target py-3 px-1 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition whitespace-nowrap">
@@ -616,12 +628,12 @@
 
         <section id="ppanel-cost" class="hidden p-4 space-y-4 flex-1">
           <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm space-y-3.5">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2">
               <div>
                 <h3 class="text-[15px] font-extrabold text-slate-900">현재 입소 가능 (빈자리 있음)</h3>
                 <p class="text-[12px] text-slate-500">보호자 검색 결과 카드에 즉시 표시됩니다.</p>
               </div>
-              <label class="relative inline-flex items-center cursor-pointer">
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
                 <input type="checkbox" id="p-input-vacancy" class="sr-only peer" onchange="previewPartnerCost()" />
                 <div class="w-12 h-7 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-mint-600"></div>
               </label>
@@ -643,31 +655,48 @@
               <p class="text-[12px] text-slate-500">저장 즉시 보호자 화면의 월 예상 본인부담금이 재계산됩니다.</p>
             </div>
 
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <label class="text-[13px] font-semibold text-slate-700">월 식대 (1일 3식)</label>
-                <div class="flex items-center gap-1.5">
+            <div class="divide-y divide-slate-100">
+              <div class="py-2.5 first:pt-0 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <label for="p-input-meal" class="text-[13px] font-semibold text-slate-700 whitespace-nowrap">월 식대</label>
+                  <select id="p-input-meal-count" onchange="previewPartnerCost()"
+                          class="px-2 py-1 rounded-lg border border-mint-200 bg-mint-50 text-[11px] sm:text-[12px] font-extrabold text-mint-800 whitespace-nowrap focus:outline-none focus:border-mint-600">
+                    <option value="1">1일 1식</option>
+                    <option value="2">1일 2식</option>
+                    <option value="3" selected>1일 3식</option>
+                  </select>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
                   <input id="p-input-meal" type="number" step="10000" min="0" oninput="previewPartnerCost()"
-                         class="touch-target w-32 px-3 py-2 text-right font-bold border border-slate-200 rounded-xl text-[14px] focus:outline-none focus:border-mint-600" />
-                  <span class="text-[13px] font-bold text-slate-500">원</span>
+                         class="touch-target w-28 sm:w-32 px-3 py-2 text-right font-bold border border-slate-200 rounded-xl text-[14px] focus:outline-none focus:border-mint-600" />
+                  <span class="text-[13px] font-bold text-slate-500 w-4 text-right">원</span>
                 </div>
               </div>
 
-              <div class="flex items-center justify-between gap-2">
-                <label class="text-[13px] font-semibold text-slate-700">월 간식비</label>
-                <div class="flex items-center gap-1.5">
+              <div class="py-2.5 flex items-center justify-between gap-3">
+                <label for="p-input-snack" class="text-[13px] font-semibold text-slate-700 whitespace-nowrap">월 간식비</label>
+                <div class="flex items-center gap-1.5 shrink-0">
                   <input id="p-input-snack" type="number" step="5000" min="0" oninput="previewPartnerCost()"
-                         class="touch-target w-32 px-3 py-2 text-right font-bold border border-slate-200 rounded-xl text-[14px] focus:outline-none focus:border-mint-600" />
-                  <span class="text-[13px] font-bold text-slate-500">원</span>
+                         class="touch-target w-28 sm:w-32 px-3 py-2 text-right font-bold border border-slate-200 rounded-xl text-[14px] focus:outline-none focus:border-mint-600" />
+                  <span class="text-[13px] font-bold text-slate-500 w-4 text-right">원</span>
                 </div>
               </div>
 
-              <div class="flex items-center justify-between gap-2">
-                <label class="text-[13px] font-semibold text-slate-700">상급병실료 (선택)</label>
-                <div class="flex items-center gap-1.5">
+              <div class="py-2.5 flex items-center justify-between gap-3">
+                <label for="p-input-room" class="text-[13px] font-semibold text-slate-700 whitespace-nowrap">상급병실료 (선택)</label>
+                <div class="flex items-center gap-1.5 shrink-0">
                   <input id="p-input-room" type="number" step="10000" min="0" oninput="previewPartnerCost()"
-                         class="touch-target w-32 px-3 py-2 text-right font-bold border border-slate-200 rounded-xl text-[14px] focus:outline-none focus:border-mint-600" />
-                  <span class="text-[13px] font-bold text-slate-500">원</span>
+                         class="touch-target w-28 sm:w-32 px-3 py-2 text-right font-bold border border-slate-200 rounded-xl text-[14px] focus:outline-none focus:border-mint-600" />
+                  <span class="text-[13px] font-bold text-slate-500 w-4 text-right">원</span>
+                </div>
+              </div>
+
+              <div class="py-2.5 last:pb-0 flex items-center justify-between gap-3">
+                <label for="p-input-etc" class="text-[13px] font-semibold text-slate-700 whitespace-nowrap">기타비용 (선택)</label>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <input id="p-input-etc" type="number" step="5000" min="0" oninput="previewPartnerCost()"
+                         class="touch-target w-28 sm:w-32 px-3 py-2 text-right font-bold border border-slate-200 rounded-xl text-[14px] focus:outline-none focus:border-mint-600" />
+                  <span class="text-[13px] font-bold text-slate-500 w-4 text-right">원</span>
                 </div>
               </div>
             </div>
@@ -694,7 +723,7 @@
                 <h3 class="text-[15px] font-extrabold text-slate-900">식단·생활실 카드 관리</h3>
                 <p class="text-[12px] text-slate-500">최소 1장 ~ 최대 20장까지 등록 가능하며 보호자 슬라이드에 노출됩니다.</p>
               </div>
-              <span id="p-cards-count-badge" class="text-[12px] font-bold text-mint-700 bg-mint-50 px-2.5 py-1 rounded-lg shrink-0">0 / 20장</span>
+              <span id="p-cards-count-badge" class="text-[12px] font-bold text-mint-700 bg-mint-50 px-2.5 py-1 rounded-lg shrink-0 whitespace-nowrap">0 / 20장</span>
             </div>
 
             <div id="p-cards-grid" class="grid grid-cols-2 gap-2.5"></div>
@@ -722,7 +751,7 @@
                   <option value="garden|산책 및 인지 힐링라운지">산책 및 인지 힐링라운지</option>
                 </select>
                 <button type="button" onclick="addPartnerVisualCard()"
-                        class="touch-target px-4 py-2 rounded-xl bg-slate-900 text-white text-[13px] font-bold shrink-0">
+                        class="touch-target px-4 py-2 rounded-xl bg-slate-900 text-white text-[13px] font-bold shrink-0 whitespace-nowrap">
                   + 카드 추가
                 </button>
               </div>
@@ -763,10 +792,10 @@
                 <span class="text-[13px] font-black tracking-tight text-slate-900">SSUMS.COM</span>
                 <span class="text-[10px] font-bold text-slate-400">사람 더하기 사람</span>
               </div>
-              <p class="text-[11px] text-slate-500 truncate">회사정보 · 사업자정보 · 고객센터 연락처 보기</p>
+              <p class="text-[11px] text-slate-500 truncate">회사정보 · 고객센터 연락처 보기</p>
             </div>
           </div>
-          <div class="flex items-center gap-1 text-[11px] font-extrabold text-mint-700 shrink-0">
+          <div class="flex items-center gap-1 text-[11px] font-extrabold text-mint-700 shrink-0 whitespace-nowrap">
             <span id="company-info-toggle-label">상세정보</span>
             <svg id="company-info-chevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -778,15 +807,12 @@
         <div id="company-info-details" class="hidden px-4 pb-4 pt-3 border-t border-slate-200/80 bg-white text-[11px] text-slate-500 space-y-2.5 animate-fade-in">
           <div class="flex items-center justify-between pb-2 border-b border-slate-100">
             <span class="font-extrabold text-slate-800 text-[12px]">주식회사 썸스 (SSUMS Inc.)</span>
-            <span class="text-[10px] font-bold bg-mint-50 text-mint-700 border border-mint-200 px-2 py-0.5 rounded-full">요양기관 비교·중개 플랫폼</span>
+            <span class="text-[10px] font-bold bg-mint-50 text-mint-700 border border-mint-200 px-2 py-0.5 rounded-full">요양기관 비교플랫폼</span>
           </div>
 
           <dl class="grid grid-cols-[78px_1fr] gap-y-1.5 gap-x-2 leading-relaxed">
             <dt class="font-bold text-slate-400">대표이사</dt>
             <dd class="font-semibold text-slate-700">김썸스</dd>
-
-            <dt class="font-bold text-slate-400">사업자번호</dt>
-            <dd class="font-semibold text-slate-700">123-86-00456 <span class="text-slate-400 font-normal">(통신판매업 제2026-인천연수-0123호)</span></dd>
 
             <dt class="font-bold text-slate-400">고객센터</dt>
             <dd class="font-extrabold text-mint-700">
@@ -798,7 +824,7 @@
             <dd class="font-semibold text-slate-700">contact@ssums.com</dd>
 
             <dt class="font-bold text-slate-400">본사 주소</dt>
-            <dd class="font-semibold text-slate-700">인천광역시 연수구 송도과학로 32, IT센터 1204호</dd>
+            <dd class="font-semibold text-slate-700">인천광역시 연수구 송도과학로 32</dd>
           </dl>
 
           <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-400">
@@ -817,45 +843,45 @@
       <!-- 하단 고정 5개 탭 내비게이션 바 (홈 · 맞춤비교 · 찜목록 · 내상담 · 원장님) -->
       <nav class="sticky bottom-0 mt-auto w-full z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/80 grid grid-cols-5 px-1 py-1.5 shadow-[0_-4px_16px_rgba(15,23,42,0.04)]">
         <button id="nav-tab-home" onclick="handleBottomTab('home')"
-                class="touch-target flex flex-col items-center justify-center gap-0.5 text-mint-600 font-extrabold transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                class="touch-target flex flex-col items-center justify-center gap-0.5 text-mint-600 font-extrabold transition px-0.5">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
           </svg>
-          <span class="text-[10px] sm:text-[11px]">홈(검색)</span>
+          <span class="text-[10px] sm:text-[11px] whitespace-nowrap">홈(검색)</span>
         </button>
 
         <button id="nav-tab-compare" onclick="handleBottomTab('compare')"
-                class="touch-target flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-slate-900 font-semibold transition relative">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                class="touch-target flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-slate-900 font-semibold transition relative px-0.5">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
           </svg>
-          <span class="text-[10px] sm:text-[11px]">맞춤비교</span>
-          <span id="nav-compare-dot" class="hidden absolute top-1.5 right-4 w-2 h-2 rounded-full bg-mint-500"></span>
+          <span class="text-[10px] sm:text-[11px] whitespace-nowrap">맞춤비교</span>
+          <span id="nav-compare-dot" class="hidden absolute top-1.5 right-3 sm:right-4 w-2 h-2 rounded-full bg-mint-500"></span>
         </button>
 
         <button id="nav-tab-saved" onclick="handleBottomTab('saved')"
-                class="touch-target flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-slate-900 font-semibold transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                class="touch-target flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-slate-900 font-semibold transition px-0.5">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
           </svg>
-          <span class="text-[10px] sm:text-[11px]">찜목록</span>
+          <span class="text-[10px] sm:text-[11px] whitespace-nowrap">찜목록</span>
         </button>
 
         <button id="nav-tab-myconsult" onclick="handleBottomTab('myconsult')"
-                class="touch-target flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-slate-900 font-semibold transition relative">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
+                class="touch-target flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-slate-900 font-semibold transition relative px-0.5">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c-.621-.504-1.125-1.125-1.125-1.125H8.25z" />
           </svg>
-          <span class="text-[10px] sm:text-[11px]">내상담</span>
-          <span id="nav-myconsult-badge" class="hidden absolute top-1 right-2.5 bg-mint-600 text-white text-[9px] font-extrabold px-1 rounded-full">0</span>
+          <span class="text-[10px] sm:text-[11px] whitespace-nowrap">내상담</span>
+          <span id="nav-myconsult-badge" class="hidden absolute top-1 right-2 bg-mint-600 text-white text-[9px] font-extrabold px-1 rounded-full">0</span>
         </button>
 
         <button id="nav-tab-partner" onclick="handleBottomTab('partner')"
-                class="touch-target flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-slate-900 font-semibold transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                class="touch-target flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-slate-900 font-semibold transition px-0.5">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.016a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72m-13.5 8.65h3.75a.75.75 0 00.75-.75V13.5a.75.75 0 00-.75-.75H6.75a.75.75 0 00-.75.75v3.75c0 .415.336.75.75.75z" />
           </svg>
-          <span class="text-[10px] sm:text-[11px]">원장님</span>
+          <span class="text-[10px] sm:text-[11px] whitespace-nowrap">원장님</span>
         </button>
       </nav>
     </div>
@@ -888,7 +914,7 @@
 
       <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[580px] bg-white border-t border-slate-100 px-4 py-3 z-30 flex gap-2">
         <button onclick="openStatementModal(appState.activeDetailId)"
-                class="touch-target px-3.5 py-3.5 rounded-2xl bg-amber-300 hover:bg-amber-400 text-slate-950 font-extrabold text-[13px] shrink-0 flex items-center gap-1.5 transition">
+                class="touch-target px-3.5 py-3.5 rounded-2xl bg-amber-300 hover:bg-amber-400 text-slate-950 font-extrabold text-[13px] shrink-0 flex items-center gap-1.5 whitespace-nowrap transition">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" />
           </svg>
@@ -1001,7 +1027,7 @@
                    placeholder="예: 2-28170-00123"
                    class="touch-target flex-1 px-3 py-2 rounded-xl border border-mint-300 bg-white text-[13px] font-extrabold tracking-wider focus:outline-none focus:border-mint-600" />
             <button type="button" onclick="verifyNhisCodeField('reg-nhis-code', 'reg-nhis-code-status')"
-                    class="touch-target px-3.5 py-2 rounded-xl bg-mint-600 hover:bg-mint-700 text-white text-[12px] font-extrabold shrink-0">
+                    class="touch-target px-3.5 py-2 rounded-xl bg-mint-600 hover:bg-mint-700 text-white text-[12px] font-extrabold shrink-0 whitespace-nowrap">
               공단 번호 검증
             </button>
           </div>
@@ -1040,7 +1066,7 @@
               <p id="reg-coord-status" class="text-[11px] font-bold text-slate-500 mt-0.5">주소 검색 버튼을 누르면 시·군·구와 GPS 좌표가 자동 입력됩니다.</p>
             </div>
             <button type="button" onclick="openDaumPostcodeSearch()"
-                    class="touch-target px-3 py-2 rounded-xl bg-amber-300 hover:bg-amber-400 text-slate-950 text-[12px] font-extrabold shrink-0 shadow-sm transition">
+                    class="touch-target px-3 py-2 rounded-xl bg-amber-300 hover:bg-amber-400 text-slate-950 text-[12px] font-extrabold shrink-0 whitespace-nowrap shadow-sm transition">
               카카오 주소 검색
             </button>
           </div>
@@ -1070,7 +1096,15 @@
 
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-[12px] font-bold text-slate-700 mb-1">월 식대 (1일 3식, 원)</label>
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <label class="text-[12px] font-bold text-slate-700 whitespace-nowrap">월 식대 (원)</label>
+              <select id="reg-meal-count"
+                      class="px-1.5 py-0.5 rounded-md border border-mint-200 bg-mint-50 text-[11px] font-extrabold text-mint-800 focus:outline-none focus:border-mint-600">
+                <option value="1">1일 1식</option>
+                <option value="2">1일 2식</option>
+                <option value="3" selected>1일 3식</option>
+              </select>
+            </div>
             <input id="reg-meal" type="number" step="10000" min="0" value="340000" required
                    class="touch-target w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-[13px] font-bold focus:outline-none focus:border-mint-600" />
           </div>
@@ -1093,7 +1127,7 @@
               <label class="block text-[12px] font-extrabold text-slate-800">식단·생활실·시설 사진 첨부 (필수 최소 1장 ~ 최대 20장) *</label>
               <p class="text-[11px] text-slate-500">최소 1장 이상의 사진을 첨부해야 기관 등록이 완료됩니다.</p>
             </div>
-            <span id="reg-photo-count" class="text-[11px] font-extrabold text-rose-600 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full shrink-0">0 / 20장</span>
+            <span id="reg-photo-count" class="text-[11px] font-extrabold text-rose-600 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap">0 / 20장</span>
           </div>
 
           <div class="flex gap-2">
@@ -1102,7 +1136,7 @@
               <input id="reg-photo-file-input" type="file" accept="image/*" multiple onchange="handleRegPhotoFiles(event)" class="hidden" />
             </label>
             <button type="button" onclick="addRegSamplePhotoCard()"
-                    class="touch-target px-3 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-[11px] font-bold shrink-0">
+                    class="touch-target px-3 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-[11px] font-bold shrink-0 whitespace-nowrap">
               샘플 카드 추가
             </button>
           </div>
@@ -1124,7 +1158,7 @@
     </div>
   </div>
 
-  <!-- 5. 보호자 / 원장님 구분 로그인 · 회원가입 모달 -->
+  <!-- 5. 보호자 / 원장님 구분 로그인 · 회원가입 모달 (직접 입력 전용) -->
   <div id="auth-modal" class="fixed inset-0 z-50 hidden modal-viewport-wrap">
     <div class="absolute inset-0 bg-black/50 animate-fade-in" onclick="closeModal('auth-modal')"></div>
     <div class="relative z-10 modal-dialog-card max-w-[520px] bg-white rounded-t-3xl sm:rounded-3xl p-5 animate-slide-up shadow-2xl">
@@ -1134,7 +1168,7 @@
         <button onclick="closeModal('auth-modal')" class="text-slate-400 text-[13px] font-bold">닫기</button>
       </div>
       <h3 class="text-[19px] font-extrabold text-slate-900 mb-1">로그인 / 회원가입</h3>
-      <p id="auth-modal-subtitle" class="text-[12px] text-slate-500 mb-4">회원 유형을 선택하시면 맞춤 화면(보호자 비교 / 원장님 파트너 센터)으로 바로 연결됩니다.</p>
+      <p id="auth-modal-subtitle" class="text-[12px] text-slate-500 mb-4">회원 유형을 선택하고 정보를 직접 입력하시면 맞춤 화면으로 연결됩니다.</p>
 
       <!-- 로그인 상태일 경우 표시되는 계정 카드 -->
       <div id="auth-logged-in-box" class="hidden bg-mint-50/80 border border-mint-200 rounded-2xl p-4 mb-4">
@@ -1145,30 +1179,9 @@
             <p id="auth-current-user-sub" class="text-[12px] text-slate-500 mt-0.5">010-0000-0000</p>
           </div>
           <button type="button" onclick="logoutAuthUser()"
-                  class="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-[12px] font-bold text-slate-700 shrink-0">
+                  class="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-[12px] font-bold text-slate-700 shrink-0 whitespace-nowrap">
             로그아웃
           </button>
-        </div>
-      </div>
-
-      <!-- 베타테스트 전용 원클릭 테스트 계정 (보호자 5개 · 원장님 5개) -->
-      <div class="bg-slate-900 text-white rounded-2xl p-3.5 mb-4 space-y-2.5 border border-slate-800">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-            <span class="text-[11px] font-extrabold text-amber-300">BETA TEST · 원클릭 테스트 계정 (총 10개)</span>
-          </div>
-          <span class="text-[10px] font-bold text-slate-400">터치 시 즉시 로그인</span>
-        </div>
-
-        <div class="space-y-1.5">
-          <p class="text-[10px] font-extrabold text-mint-300">① 보호자 테스트 권한 (5개)</p>
-          <div id="beta-guardian-accounts" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
-        </div>
-
-        <div class="space-y-1.5 pt-1 border-t border-white/10">
-          <p class="text-[10px] font-extrabold text-amber-300">② 원장님 테스트 권한 · 공단 11자리 인증완료 (5개)</p>
-          <div id="beta-partner-accounts" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
         </div>
       </div>
 
@@ -1208,7 +1221,7 @@
       <form onsubmit="submitAuthForm(event)" class="space-y-3">
         <div>
           <label id="auth-name-label" class="block text-[12px] font-bold text-slate-700 mb-1">보호자 성함 *</label>
-          <input id="auth-name-input" type="text" required placeholder="예: 김민수"
+          <input id="auth-name-input" type="text" required placeholder="성함을 직접 입력해 주세요"
                  class="touch-target w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-[14px] font-bold focus:outline-none focus:border-mint-600" />
         </div>
 
@@ -1216,7 +1229,7 @@
         <div id="auth-facility-field" class="hidden space-y-3 bg-slate-50 border border-slate-200/90 rounded-2xl p-3.5">
           <div>
             <label class="block text-[12px] font-bold text-slate-700 mb-1">소속 요양기관명 (원장님 전용) *</label>
-            <input id="auth-facility-input" type="text" placeholder="예: 천사의집노인요양원"
+            <input id="auth-facility-input" type="text" placeholder="소속 요양기관명을 입력해 주세요"
                    class="touch-target w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-[14px] font-bold focus:outline-none focus:border-mint-600" />
           </div>
 
@@ -1230,7 +1243,7 @@
                      placeholder="예: 2-28170-00123"
                      class="touch-target flex-1 px-3 py-2 rounded-xl border border-mint-300 bg-white text-[13px] font-extrabold tracking-wider focus:outline-none focus:border-mint-600" />
               <button type="button" onclick="verifyNhisCodeField('auth-nhis-input', 'auth-nhis-status')"
-                      class="touch-target px-3 py-2 rounded-xl bg-mint-600 hover:bg-mint-700 text-white text-[11px] font-extrabold shrink-0">
+                      class="touch-target px-3 py-2 rounded-xl bg-mint-600 hover:bg-mint-700 text-white text-[11px] font-extrabold shrink-0 whitespace-nowrap">
                 번호 인증
               </button>
             </div>
@@ -1240,13 +1253,13 @@
 
         <div>
           <label class="block text-[12px] font-bold text-slate-700 mb-1">휴대폰 번호 *</label>
-          <input id="auth-phone-input" type="tel" required placeholder="010-1234-5678"
+          <input id="auth-phone-input" type="tel" required placeholder="010-0000-0000"
                  class="touch-target w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-[14px] font-semibold focus:outline-none focus:border-mint-600" />
         </div>
 
         <div>
           <label class="block text-[12px] font-bold text-slate-700 mb-1">비밀번호 *</label>
-          <input id="auth-pw-input" type="password" required placeholder="비밀번호 4자리 이상 입력"
+          <input id="auth-pw-input" type="password" required placeholder="비밀번호 입력"
                  class="touch-target w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-[14px] focus:outline-none focus:border-mint-600" />
         </div>
 
@@ -1281,7 +1294,7 @@
           <input id="cloud-sync-room-input" type="text" value="SSUMS-FAMILY-2026"
                  class="flex-1 px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-[14px] font-black tracking-wider uppercase focus:outline-none focus:border-mint-400" />
           <button type="button" onclick="applyCloudSyncRoom()"
-                  class="px-3.5 py-2 rounded-xl bg-mint-500 hover:bg-mint-400 text-slate-950 text-[12px] font-extrabold shrink-0 transition">
+                  class="px-3.5 py-2 rounded-xl bg-mint-500 hover:bg-mint-400 text-slate-950 text-[12px] font-extrabold shrink-0 whitespace-nowrap transition">
             코드 연결
           </button>
         </div>
@@ -1375,26 +1388,30 @@
         <!-- 산정 기준 & 입소 가능 상태 배너 -->
         <div class="bg-mint-50 border-b border-mint-200 px-4 py-2.5 flex items-center justify-between gap-2">
           <span id="stmt-grade-basis" class="text-[12px] font-extrabold text-mint-900">장기요양 3등급 · 일반(15%) 기준</span>
-          <span id="stmt-vacancy-badge" class="text-[11px] font-extrabold bg-mint-600 text-white px-2.5 py-0.5 rounded-full">● 입소 가능</span>
+          <span id="stmt-vacancy-badge" class="text-[11px] font-extrabold bg-mint-600 text-white px-2.5 py-0.5 rounded-full whitespace-nowrap">● 입소 가능</span>
         </div>
 
         <!-- 상세 비용 테이블 -->
         <div class="p-4 space-y-2.5 text-[13px]">
           <div class="flex items-center justify-between text-slate-600">
-            <span>① 공단 지원금 제외 급여 본인부담금</span>
+            <span>① 공단 지원 제외 급여 본인부담금</span>
             <span id="stmt-care-copay" class="font-extrabold text-slate-900">0원</span>
           </div>
           <div class="flex items-center justify-between text-slate-600">
-            <span>② 월 비급여 식대 (1일 3식 기준)</span>
+            <span id="stmt-meal-label">② 월 비급여 식대 (1일 3식 기준)</span>
             <span id="stmt-meal-fee" class="font-extrabold text-slate-900">0원</span>
           </div>
           <div class="flex items-center justify-between text-slate-600">
             <span>③ 월 비급여 간식비</span>
             <span id="stmt-snack-fee" class="font-extrabold text-slate-900">0원</span>
           </div>
-          <div class="flex items-center justify-between text-slate-600 pb-2.5 border-b border-dashed border-slate-200">
+          <div class="flex items-center justify-between text-slate-600">
             <span>④ 상급병실료 (선택 시)</span>
             <span id="stmt-room-fee" class="font-extrabold text-slate-900">0원</span>
+          </div>
+          <div class="flex items-center justify-between text-slate-600 pb-2.5 border-b border-dashed border-slate-200">
+            <span>⑤ 기타비용 (선택 시)</span>
+            <span id="stmt-etc-fee" class="font-extrabold text-slate-900">0원</span>
           </div>
 
           <div class="pt-1 flex items-baseline justify-between">
@@ -1556,6 +1573,7 @@
     // 2. 데이터베이스 및 실제 위·경도 좌표(WGS84), 공단 기관번호(11자리) 시드 데이터
     // =========================================================================
     const DB_KEY = 'ssums_realtime_search_db_v6';
+    const BACKUP_SNAPSHOT_KEY = 'ssums_project_backup_snapshot';
     const SYNC_ROOM_KEY = 'ssums_cloud_sync_room';
     const KAKAO_KEY_STORAGE = 'ssums_kakao_maps_appkey';
 
@@ -1578,9 +1596,11 @@
           isPartner: true,
           vacancy: true,
           remainingSeats: 2,
+          mealCount: 3,
           mealFee: 340000,
           snackFee: 50000,
           roomFee: 0,
+          etcFee: 0,
           views: 512,
           lat: 37.4418,
           lng: 126.6885,
@@ -1613,9 +1633,11 @@
           isPartner: true,
           vacancy: true,
           remainingSeats: 3,
+          mealCount: 3,
           mealFee: 350000,
           snackFee: 50000,
           roomFee: 0,
+          etcFee: 0,
           views: 468,
           lat: 37.4342,
           lng: 126.7011,
@@ -1647,9 +1669,11 @@
           isPartner: true,
           vacancy: true,
           remainingSeats: 1,
+          mealCount: 3,
           mealFee: 330000,
           snackFee: 45000,
           roomFee: 0,
+          etcFee: 0,
           views: 430,
           lat: 37.4455,
           lng: 126.6632,
@@ -1681,9 +1705,11 @@
           isPartner: true,
           vacancy: true,
           remainingSeats: 4,
+          mealCount: 3,
           mealFee: 360000,
           snackFee: 50000,
           roomFee: 0,
+          etcFee: 0,
           views: 540,
           lat: 37.4052,
           lng: 126.6694,
@@ -1715,9 +1741,11 @@
           isPartner: true,
           vacancy: false,
           remainingSeats: 0,
+          mealCount: 3,
           mealFee: 330000,
           snackFee: 50000,
           roomFee: 0,
+          etcFee: 0,
           views: 395,
           lat: 37.4521,
           lng: 126.6485,
@@ -1749,9 +1777,11 @@
           isPartner: true,
           vacancy: true,
           remainingSeats: 2,
+          mealCount: 3,
           mealFee: 350000,
           snackFee: 50000,
           roomFee: 0,
+          etcFee: 0,
           views: 490,
           lat: 37.4488,
           lng: 126.7058,
@@ -1783,9 +1813,11 @@
           isPartner: true,
           vacancy: true,
           remainingSeats: 5,
+          mealCount: 1,
           mealFee: 120000,
           snackFee: 30000,
           roomFee: 0,
+          etcFee: 0,
           views: 340,
           lat: 37.4426,
           lng: 126.7092,
@@ -1817,9 +1849,11 @@
           isPartner: true,
           vacancy: true,
           remainingSeats: 1,
+          mealCount: 3,
           mealFee: 400000,
           snackFee: 60000,
           roomFee: 0,
+          etcFee: 0,
           views: 560,
           lat: 37.4988,
           lng: 127.0625,
@@ -1851,9 +1885,11 @@
           isPartner: true,
           vacancy: true,
           remainingSeats: 6,
+          mealCount: 1,
           mealFee: 0,
           snackFee: 0,
           roomFee: 0,
+          etcFee: 0,
           views: 315,
           lat: 37.3665,
           lng: 127.1082,
@@ -1912,11 +1948,13 @@
     function loadDB() {
       try {
         const roomKey = `${DB_KEY}_${getSyncRoomId()}`;
-        const raw = localStorage.getItem(roomKey) || localStorage.getItem(DB_KEY);
+        const raw = localStorage.getItem(roomKey) || localStorage.getItem(DB_KEY) || localStorage.getItem(BACKUP_SNAPSHOT_KEY);
         if (!raw) {
           const initial = JSON.parse(JSON.stringify(SEED_DATABASE));
           try {
-            localStorage.setItem(roomKey, JSON.stringify(initial));
+            const serializedInit = JSON.stringify(initial);
+            localStorage.setItem(roomKey, serializedInit);
+            localStorage.setItem(BACKUP_SNAPSHOT_KEY, serializedInit);
           } catch (storageErr) {
             // 초기 저장 실패 시 메모리 객체 반환
           }
@@ -1928,6 +1966,11 @@
         }
         if (!Array.isArray(parsed.bookmarkedIds)) parsed.bookmarkedIds = [];
         if (!Array.isArray(parsed.consultations)) parsed.consultations = [];
+        parsed.facilities.forEach(fac => {
+          if (typeof fac.etcFee !== 'number') fac.etcFee = Number(fac.etcFee || 0);
+          if (typeof fac.roomFee !== 'number') fac.roomFee = Number(fac.roomFee || 0);
+          if (typeof fac.mealCount !== 'number') fac.mealCount = Number(fac.mealCount || 3);
+        });
         return parsed;
       } catch (e) {
         return JSON.parse(JSON.stringify(SEED_DATABASE));
@@ -1943,8 +1986,8 @@
       try {
         localStorage.setItem(roomKey, serialized);
         localStorage.setItem(DB_KEY, serialized);
+        localStorage.setItem(BACKUP_SNAPSHOT_KEY, serialized);
       } catch (err) {
-        // QuotaExceededError 등 브라우저 저장 용량 초과 시 예외 전파
         throw err;
       }
 
@@ -2264,7 +2307,7 @@
       }
 
       const careCopay = Math.round(standardMonthlyCare * rate);
-      const nonBenefit = Number(facility.mealFee || 0) + Number(facility.snackFee || 0) + Number(facility.roomFee || 0);
+      const nonBenefit = Number(facility.mealFee || 0) + Number(facility.snackFee || 0) + Number(facility.roomFee || 0) + Number(facility.etcFee || 0);
 
       return {
         careCopay,
@@ -2344,11 +2387,11 @@
       document.querySelectorAll('.quick-chip').forEach(chip => {
         const chipVal = chip.dataset.chip;
         if (chipVal === trimmed) {
-          chip.className = 'quick-chip px-3 py-1.5 rounded-full text-[12px] font-extrabold bg-mint-600 text-white shrink-0 transition';
+          chip.className = 'quick-chip px-3 py-1.5 rounded-full text-[12px] font-extrabold bg-mint-600 text-white shrink-0 whitespace-nowrap transition';
         } else if (chipVal.startsWith('재활') || chipVal.startsWith('간호사')) {
-          chip.className = 'quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 shrink-0 transition';
+          chip.className = 'quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 shrink-0 whitespace-nowrap transition';
         } else {
-          chip.className = 'quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition';
+          chip.className = 'quick-chip px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 whitespace-nowrap transition';
         }
       });
 
@@ -2381,9 +2424,9 @@
     document.querySelectorAll('.stype-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.stype-btn').forEach(b => {
-          b.className = 'stype-btn touch-target px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-600 shrink-0 transition';
+          b.className = 'stype-btn touch-target px-3 py-1.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-600 shrink-0 whitespace-nowrap transition';
         });
-        btn.className = 'stype-btn touch-target px-3 py-1.5 rounded-full text-[12px] font-extrabold bg-slate-900 text-white shrink-0 transition';
+        btn.className = 'stype-btn touch-target px-3 py-1.5 rounded-full text-[12px] font-extrabold bg-slate-900 text-white shrink-0 whitespace-nowrap transition';
         appState.serviceType = btn.dataset.stype;
         renderCurrentGuardianView();
       });
@@ -2395,10 +2438,10 @@
       const dot = document.getElementById('vacancy-only-dot');
 
       if (appState.vacancyOnly) {
-        btn.className = 'touch-target flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-mint-600 bg-mint-50 text-[11px] font-extrabold text-mint-800 shrink-0 transition';
+        btn.className = 'touch-target flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-mint-600 bg-mint-50 text-[11px] font-extrabold text-mint-800 shrink-0 whitespace-nowrap transition';
         dot.className = 'w-2 h-2 rounded-full bg-mint-600';
       } else {
-        btn.className = 'touch-target flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-600 shrink-0 transition';
+        btn.className = 'touch-target flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-600 shrink-0 whitespace-nowrap transition';
         dot.className = 'w-2 h-2 rounded-full bg-slate-300';
       }
       renderCurrentGuardianView();
@@ -2418,7 +2461,7 @@
 
       const btn = document.getElementById('vacancy-only-btn');
       const dot = document.getElementById('vacancy-only-dot');
-      btn.className = 'touch-target flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-600 shrink-0 transition';
+      btn.className = 'touch-target flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-600 shrink-0 whitespace-nowrap transition';
       dot.className = 'w-2 h-2 rounded-full bg-slate-300';
 
       if (appState.mode !== 'guardian') {
@@ -2445,13 +2488,13 @@
       const mapEl = document.getElementById('facility-map-view');
 
       if (type === 'list') {
-        listBtn.className = 'px-2.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm text-[11px] font-extrabold flex items-center gap-1 transition';
-        mapBtn.className = 'px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-900 text-[11px] font-bold flex items-center gap-1 transition';
+        listBtn.className = 'px-2.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm text-[11px] font-extrabold flex items-center gap-1 whitespace-nowrap transition';
+        mapBtn.className = 'px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-900 text-[11px] font-bold flex items-center gap-1 whitespace-nowrap transition';
         listEl.classList.remove('hidden');
         mapEl.classList.add('hidden');
       } else {
-        mapBtn.className = 'px-2.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm text-[11px] font-extrabold flex items-center gap-1 transition';
-        listBtn.className = 'px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-900 text-[11px] font-bold flex items-center gap-1 transition';
+        mapBtn.className = 'px-2.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm text-[11px] font-extrabold flex items-center gap-1 whitespace-nowrap transition';
+        listBtn.className = 'px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-900 text-[11px] font-bold flex items-center gap-1 whitespace-nowrap transition';
         listEl.classList.add('hidden');
         mapEl.classList.remove('hidden');
       }
@@ -2725,7 +2768,7 @@
               : `<span class="text-[11px] font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">정원 만석 (대기)</span>`
             }
             <button onclick="openDetailModal('${activeFac.id}')"
-                    class="px-4 py-2 rounded-xl bg-mint-600 hover:bg-mint-700 text-white text-[12px] font-extrabold transition">
+                    class="px-4 py-2 rounded-xl bg-mint-600 hover:bg-mint-700 text-white text-[12px] font-extrabold whitespace-nowrap transition">
               상세·30초 상담 →
             </button>
           </div>
@@ -2792,7 +2835,7 @@
               </div>
 
               <button onclick="toggleCompareItem(event, '${fac.id}')"
-                      class="absolute top-3 right-3 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold shadow-sm transition ${isCompared ? 'bg-slate-900 text-white' : 'bg-white/95 text-slate-700 hover:bg-white'}">
+                      class="absolute top-3 right-3 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold shadow-sm whitespace-nowrap transition ${isCompared ? 'bg-slate-900 text-white' : 'bg-white/95 text-slate-700 hover:bg-white'}">
                 ${isCompared ? '✓ 비교담김' : '+ 비교담기'}
               </button>
             </div>
@@ -2844,11 +2887,11 @@
 
               <div class="grid grid-cols-2 gap-2 mt-3.5 pt-3 border-t border-slate-100">
                 <button onclick="toggleCompareItem(event, '${fac.id}')"
-                        class="touch-target rounded-xl border text-[13px] font-bold transition ${isCompared ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'}">
+                        class="touch-target rounded-xl border text-[13px] font-bold whitespace-nowrap transition ${isCompared ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'}">
                   ${isCompared ? '✓ 비교함 담김' : '+ 비교담기'}
                 </button>
                 <button onclick="openDetailModal('${fac.id}')"
-                        class="touch-target rounded-xl bg-mint-600 hover:bg-mint-700 text-white text-[13px] font-extrabold transition">
+                        class="touch-target rounded-xl bg-mint-600 hover:bg-mint-700 text-white text-[13px] font-extrabold whitespace-nowrap transition">
                   상세·30초 상담
                 </button>
               </div>
@@ -2937,7 +2980,7 @@
               </div>
               ${fac ? `
                 <button type="button" onclick="openDetailModal('${fac.id}')"
-                        class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-extrabold shrink-0">
+                        class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-extrabold shrink-0 whitespace-nowrap">
                   기관 상세
                 </button>
               ` : ''}
@@ -3036,7 +3079,7 @@
       } else if (checked.value === '전화상담') {
         label.textContent = '통화 희망 날짜 · 시간 선택 *';
       } else {
-        label.textContent = '카카오톡 상담 희망 날짜 · 시간 *';
+        label.textContent = '카카오톡 상담 희망 날짜 · 시간 선택 *';
       }
     }
 
@@ -3167,7 +3210,6 @@
       renderRegPhotoPreviews();
     }
 
-    // 20장 다중 업로드 시 localStorage 용량 초과(QuotaExceededError)를 방지하기 위한 이미지 최적화 압축
     function compressImageToDataUrl(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -3261,10 +3303,10 @@
 
       countEl.textContent = `${regAttachedPhotos.length} / ${MAX_FACILITY_PHOTOS}장`;
       if (regAttachedPhotos.length >= MIN_FACILITY_PHOTOS) {
-        countEl.className = 'text-[11px] font-extrabold text-mint-700 bg-mint-50 border border-mint-200 px-2 py-0.5 rounded-full shrink-0';
+        countEl.className = 'text-[11px] font-extrabold text-mint-700 bg-mint-50 border border-mint-200 px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap';
         if (sectionEl) sectionEl.className = 'bg-slate-50 border border-slate-200/90 rounded-2xl p-3 space-y-2.5 transition';
       } else {
-        countEl.className = 'text-[11px] font-extrabold text-rose-600 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full shrink-0';
+        countEl.className = 'text-[11px] font-extrabold text-rose-600 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap';
       }
 
       if (regAttachedPhotos.length === 0) {
@@ -3330,7 +3372,6 @@
         return;
       }
 
-      // 최소 1장 ~ 최대 20장 필수 검증 (0장일 경우 자동 대체하지 않고 차단 및 안내)
       if (regAttachedPhotos.length < MIN_FACILITY_PHOTOS) {
         const sectionEl = document.getElementById('reg-photo-section');
         const uploadLabel = document.getElementById('reg-photo-upload-label');
@@ -3352,6 +3393,7 @@
       const region = document.getElementById('reg-region').value.trim();
       const remainingSeats = Math.max(0, Number(document.getElementById('reg-seats').value || 0));
       const address = document.getElementById('reg-address').value.trim();
+      const mealCount = Number(document.getElementById('reg-meal-count')?.value || 3);
       const mealFee = Math.max(0, Number(document.getElementById('reg-meal').value || 0));
       const snackFee = Math.max(0, Number(document.getElementById('reg-snack').value || 0));
       const greeting = document.getElementById('reg-greeting').value.trim();
@@ -3383,9 +3425,11 @@
         isPartner: true,
         vacancy: remainingSeats > 0,
         remainingSeats,
+        mealCount,
         mealFee,
         snackFee,
         roomFee: 0,
+        etcFee: 0,
         views: 1,
         lat: coords.lat,
         lng: coords.lng,
@@ -3428,6 +3472,19 @@
     // =========================================================================
     // 8. 모드 전환 & 원장님 회원(공단 번호 인증) 권한 검증 & 배지 동기화
     // =========================================================================
+    function syncStickyHeaderOffsets() {
+      const header = document.getElementById('main-app-header');
+      const partnerTabs = document.getElementById('partner-sticky-tabs');
+      if (header && partnerTabs) {
+        const h = header.offsetHeight;
+        if (h > 0) {
+          partnerTabs.style.top = `${h}px`;
+        }
+      }
+    }
+
+    window.addEventListener('resize', syncStickyHeaderOffsets);
+
     function isPartnerAuthenticated() {
       const db = loadDB();
       return Boolean(db.currentUser && db.currentUser.role === 'partner' && isValidNhisOrgCode(db.currentUser.nhisOrgCode));
@@ -3465,6 +3522,7 @@
         pView.classList.remove('hidden');
         pBtn.className = 'min-h-[40px] sm:min-h-[44px] px-2 rounded-xl bg-mint-600 text-white shadow-sm transition flex items-center justify-center gap-1 whitespace-nowrap';
         gBtn.className = 'min-h-[40px] sm:min-h-[44px] px-2 rounded-xl text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1 whitespace-nowrap';
+        syncStickyHeaderOffsets();
         renderPartnerCenter();
       }
       updateBottomNavStyles();
@@ -3510,9 +3568,9 @@
         const el = document.getElementById(`nav-tab-${t}`);
         if (!el) return;
         if (t === current) {
-          el.className = 'touch-target flex flex-col items-center justify-center gap-0.5 text-mint-600 font-extrabold transition relative';
+          el.className = 'touch-target flex flex-col items-center justify-center gap-0.5 text-mint-600 font-extrabold transition relative px-0.5';
         } else {
-          el.className = 'touch-target flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-slate-900 font-semibold transition relative';
+          el.className = 'touch-target flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-slate-900 font-semibold transition relative px-0.5';
         }
       });
     }
@@ -3567,116 +3625,29 @@
           authBtn.className = 'min-h-[38px] sm:min-h-[42px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white flex items-center gap-1.5 text-[11px] font-extrabold shadow-sm transition shrink-0 whitespace-nowrap';
         }
       }
+      syncStickyHeaderOffsets();
     }
 
     // =========================================================================
-    // 9. 보호자 / 원장님 구분 로그인 · 회원가입 로직 (공단 11자리 번호 인증)
+    // 9. 보호자 / 원장님 구분 로그인 · 회원가입 로직 (운영자 비공개 테스트 계정 내장 검증)
     // =========================================================================
-    const BETA_TEST_ACCOUNTS = {
-      guardians: [
-        { id: 'BETA_G1', role: 'guardian', name: '김보호1 (3등급)', phone: '010-1001-0001', grade: '3등급', copayRate: 0.15, desc: '일반 15%' },
-        { id: 'BETA_G2', role: 'guardian', name: '이보호2 (1~2등급)', phone: '010-1001-0002', grade: '1~2등급', copayRate: 0.09, desc: '감경 9%' },
-        { id: 'BETA_G3', role: 'guardian', name: '박보호3 (4~5등급)', phone: '010-1001-0003', grade: '4~5등급', copayRate: 0.06, desc: '감경 6%' },
-        { id: 'BETA_G4', role: 'guardian', name: '최보호4 (기초수급)', phone: '010-1001-0004', grade: '1~2등급', copayRate: 0, desc: '수급 0%' },
-        { id: 'BETA_G5', role: 'guardian', name: '정보호5 (등급신청전)', phone: '010-1001-0005', grade: '등급 신청전', copayRate: 0.15, desc: '예상 15%' }
-      ],
-      partners: [
-        { id: 'BETA_P1', role: 'partner', name: '김천사', phone: '010-2002-0001', facilityId: 'FAC_01', facilityName: '천사의집노인요양원', nhisOrgCode: '2-28170-00114' },
-        { id: 'BETA_P2', role: 'partner', name: '박해오름', phone: '010-2002-0002', facilityId: 'FAC_02', facilityName: '해오름요양원', nhisOrgCode: '2-28185-00208' },
-        { id: 'BETA_P3', role: 'partner', name: '정인하', phone: '010-2002-0003', facilityId: 'FAC_03', facilityName: '인하요양원', nhisOrgCode: '2-28170-00319' },
-        { id: 'BETA_P4', role: 'partner', name: '최송도', phone: '010-2002-0004', facilityId: 'FAC_04', facilityName: '송도요양원', nhisOrgCode: '2-28185-00412' },
-        { id: 'BETA_P5', role: 'partner', name: '오사랑', phone: '010-2002-0005', facilityId: 'FAC_06', facilityName: '사랑실버요양원', nhisOrgCode: '2-28200-00615' }
-      ]
-    };
+    const OPERATOR_INTERNAL_ACCOUNTS = [
+      // 보호자 테스트 권한 (5개)
+      { role: 'guardian', name: '김보호1', phone: '010-1001-0001', pw: 'ssums1001!', grade: '3등급', copayRate: 0.15 },
+      { role: 'guardian', name: '이보호2', phone: '010-1001-0002', pw: 'ssums1002!', grade: '1~2등급', copayRate: 0.09 },
+      { role: 'guardian', name: '박보호3', phone: '010-1001-0003', pw: 'ssums1003!', grade: '4~5등급', copayRate: 0.06 },
+      { role: 'guardian', name: '최보호4', phone: '010-1001-0004', pw: 'ssums1004!', grade: '1~2등급', copayRate: 0 },
+      { role: 'guardian', name: '정보호5', phone: '010-1001-0005', pw: 'ssums1005!', grade: '등급 신청전', copayRate: 0.15 },
+      // 원장님 테스트 권한 (5개)
+      { role: 'partner', name: '김천사', phone: '010-2002-0001', pw: 'partner2001!', facilityId: 'FAC_01', facilityName: '천사의집노인요양원', nhisOrgCode: '2-28170-00114' },
+      { role: 'partner', name: '박해오름', phone: '010-2002-0002', pw: 'partner2002!', facilityId: 'FAC_02', facilityName: '해오름요양원', nhisOrgCode: '2-28185-00208' },
+      { role: 'partner', name: '정인하', phone: '010-2002-0003', pw: 'partner2003!', facilityId: 'FAC_03', facilityName: '인하요양원', nhisOrgCode: '2-28170-00319' },
+      { role: 'partner', name: '최송도', phone: '010-2002-0004', pw: 'partner2004!', facilityId: 'FAC_04', facilityName: '송도요양원', nhisOrgCode: '2-28185-00412' },
+      { role: 'partner', name: '오사랑', phone: '010-2002-0005', pw: 'partner2005!', facilityId: 'FAC_06', facilityName: '사랑실버요양원', nhisOrgCode: '2-28200-00615' }
+    ];
 
-    function renderBetaTestAccountButtons() {
-      const gBox = document.getElementById('beta-guardian-accounts');
-      const pBox = document.getElementById('beta-partner-accounts');
-      if (!gBox || !pBox) return;
-
-      const db = loadDB();
-      const currentPhone = db.currentUser ? db.currentUser.phone : '';
-
-      gBox.innerHTML = BETA_TEST_ACCOUNTS.guardians.map((acc, idx) => {
-        const isCurrent = currentPhone === acc.phone;
-        return `
-          <button type="button" onclick="loginWithBetaAccount('guardian', ${idx})"
-                  class="px-2.5 py-2 rounded-xl text-left border transition ${
-                    isCurrent
-                      ? 'bg-mint-500 text-slate-950 border-mint-300 font-black'
-                      : 'bg-white/10 hover:bg-white/20 text-white border-white/15'
-                  }">
-            <p class="text-[11px] font-extrabold truncate">${escapeHtml(acc.name)}</p>
-            <p class="text-[10px] ${isCurrent ? 'text-slate-900 font-bold' : 'text-slate-300'}">${acc.phone.slice(-4)} · ${acc.desc}</p>
-          </button>
-        `;
-      }).join('');
-
-      pBox.innerHTML = BETA_TEST_ACCOUNTS.partners.map((acc, idx) => {
-        const isCurrent = currentPhone === acc.phone;
-        return `
-          <button type="button" onclick="loginWithBetaAccount('partner', ${idx})"
-                  class="px-2.5 py-2 rounded-xl text-left border transition ${
-                    isCurrent
-                      ? 'bg-amber-300 text-slate-950 border-amber-200 font-black'
-                      : 'bg-white/10 hover:bg-white/20 text-white border-white/15'
-                  }">
-            <div class="flex items-center justify-between gap-1">
-              <span class="text-[11px] font-extrabold truncate">${escapeHtml(acc.facilityName)}</span>
-              <span class="text-[9px] px-1.5 py-0.5 rounded ${isCurrent ? 'bg-slate-900 text-white' : 'bg-mint-500/20 text-mint-300'} shrink-0">${acc.name} 원장</span>
-            </div>
-            <p class="text-[10px] mt-0.5 ${isCurrent ? 'text-slate-900 font-bold' : 'text-slate-300'}">기관기호 ${acc.nhisOrgCode}</p>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function loginWithBetaAccount(role, index) {
-      const list = role === 'partner' ? BETA_TEST_ACCOUNTS.partners : BETA_TEST_ACCOUNTS.guardians;
-      const acc = list[index];
-      if (!acc) return;
-
-      const db = loadDB();
-      if (!Array.isArray(db.users)) db.users = [];
-
-      const userRecord = {
-        role: acc.role,
-        name: acc.name,
-        phone: acc.phone,
-        facilityName: acc.facilityName || '',
-        nhisOrgCode: acc.nhisOrgCode || ''
-      };
-
-      const existingIdx = db.users.findIndex(u => u.phone === acc.phone && u.role === acc.role);
-      if (existingIdx > -1) db.users[existingIdx] = userRecord;
-      else db.users.push(userRecord);
-
-      db.currentUser = userRecord;
-
-      if (acc.role === 'partner' && acc.facilityId) {
-        appState.partnerFacilityId = acc.facilityId;
-        const targetFac = db.facilities.find(f => f.id === acc.facilityId);
-        if (targetFac) targetFac.nhisOrgCode = acc.nhisOrgCode;
-      } else if (acc.role === 'guardian') {
-        appState.grade = acc.grade || '3등급';
-        appState.copayRate = typeof acc.copayRate === 'number' ? acc.copayRate : 0.15;
-        const gradeSel = document.getElementById('calc-grade-select');
-        const copaySel = document.getElementById('calc-copay-select');
-        if (gradeSel) gradeSel.value = appState.grade;
-        if (copaySel) copaySel.value = String(appState.copayRate);
-      }
-
-      saveDB(db);
-      closeModal('auth-modal');
-
-      if (acc.role === 'partner') {
-        switchMode('partner');
-        showToast(`[베타테스트] ${acc.facilityName} (${acc.name} 원장님) 권한으로 로그인되었습니다.`);
-      } else {
-        if (appState.mode !== 'guardian') switchMode('guardian');
-        else renderCurrentGuardianView();
-        showToast(`[베타테스트] ${acc.name} 보호자 권한으로 로그인되었습니다.`);
-      }
+    function normalizePhoneDigits(phone) {
+      return String(phone || '').replace(/\D/g, '');
     }
 
     let authModalState = {
@@ -3689,10 +3660,8 @@
       const loggedBox = document.getElementById('auth-logged-in-box');
       const subtitleEl = document.getElementById('auth-modal-subtitle');
       if (subtitleEl) {
-        subtitleEl.textContent = customSubtitle || '회원 유형을 선택하시면 맞춤 화면(보호자 비교 / 원장님 파트너 센터)으로 바로 연결됩니다.';
+        subtitleEl.textContent = customSubtitle || '회원 유형을 선택하고 정보를 직접 입력하시면 맞춤 화면으로 연결됩니다.';
       }
-
-      renderBetaTestAccountButtons();
 
       if (db.currentUser) {
         loggedBox.classList.remove('hidden');
@@ -3779,6 +3748,28 @@
 
       if (!name || !phone || !pw) return;
 
+      const phoneDigits = normalizePhoneDigits(phone);
+      const matchedOperator = OPERATOR_INTERNAL_ACCOUNTS.find(acc =>
+        acc.role === authModalState.role && normalizePhoneDigits(acc.phone) === phoneDigits
+      );
+
+      if (matchedOperator && authModalState.tab === 'login') {
+        if (matchedOperator.pw !== pw) {
+          showToast('비밀번호가 일치하지 않습니다. 운영자 계정의 비밀번호를 다시 확인해 주세요.');
+          document.getElementById('auth-pw-input').focus();
+          return;
+        }
+        if (matchedOperator.role === 'partner') {
+          const cleanCode = String(nhisOrgCode).replace(/\D/g, '');
+          const expectedCode = String(matchedOperator.nhisOrgCode).replace(/\D/g, '');
+          if (cleanCode !== expectedCode) {
+            showToast('등록된 공단 장기요양기관기호(11자리)가 일치하지 않습니다.');
+            document.getElementById('auth-nhis-input').focus();
+            return;
+          }
+        }
+      }
+
       if (authModalState.role === 'partner') {
         if (!facilityName) {
           showToast('원장님 회원은 소속 요양기관명을 입력해 주세요.');
@@ -3795,24 +3786,37 @@
 
       const userRecord = {
         role: authModalState.role,
-        name,
+        name: matchedOperator ? matchedOperator.name : name,
         phone,
-        facilityName: authModalState.role === 'partner' ? facilityName : '',
+        facilityName: authModalState.role === 'partner' ? (matchedOperator ? matchedOperator.facilityName : facilityName) : '',
         nhisOrgCode: authModalState.role === 'partner' ? nhisOrgCode : ''
       };
 
-      const existingIdx = db.users.findIndex(u => u.phone === phone && u.role === authModalState.role);
+      const existingIdx = db.users.findIndex(u => normalizePhoneDigits(u.phone) === phoneDigits && u.role === authModalState.role);
       if (existingIdx > -1) db.users[existingIdx] = userRecord;
       else db.users.push(userRecord);
 
       db.currentUser = userRecord;
 
-      if (authModalState.role === 'partner' && facilityName) {
-        const matchedFac = db.facilities.find(f => f.name.includes(facilityName) || facilityName.includes(f.name));
-        if (matchedFac) {
-          matchedFac.nhisOrgCode = nhisOrgCode;
-          appState.partnerFacilityId = matchedFac.id;
+      if (authModalState.role === 'partner') {
+        if (matchedOperator && matchedOperator.facilityId) {
+          appState.partnerFacilityId = matchedOperator.facilityId;
+          const targetFac = db.facilities.find(f => f.id === matchedOperator.facilityId);
+          if (targetFac) targetFac.nhisOrgCode = nhisOrgCode;
+        } else if (facilityName) {
+          const matchedFac = db.facilities.find(f => f.name.includes(facilityName) || facilityName.includes(f.name));
+          if (matchedFac) {
+            matchedFac.nhisOrgCode = nhisOrgCode;
+            appState.partnerFacilityId = matchedFac.id;
+          }
         }
+      } else if (authModalState.role === 'guardian' && matchedOperator) {
+        appState.grade = matchedOperator.grade || '3등급';
+        appState.copayRate = typeof matchedOperator.copayRate === 'number' ? matchedOperator.copayRate : 0.15;
+        const gradeSel = document.getElementById('calc-grade-select');
+        const copaySel = document.getElementById('calc-copay-select');
+        if (gradeSel) gradeSel.value = appState.grade;
+        if (copaySel) copaySel.value = String(appState.copayRate);
       }
 
       try {
@@ -3821,15 +3825,16 @@
         showToast('브라우저 저장 용량 부족으로 로그인 상태를 저장하지 못했습니다.');
         return;
       }
+      e.target.reset();
       closeModal('auth-modal');
 
       if (authModalState.role === 'partner') {
         switchMode('partner');
-        showToast(`${name} 원장님(공단번호 ${nhisOrgCode}) 인증 완료! 파트너 센터로 이동합니다.`);
+        showToast(`${userRecord.name} 원장님(공단번호 ${nhisOrgCode}) 인증 완료! 파트너 센터로 이동합니다.`);
       } else {
         if (appState.mode !== 'guardian') switchMode('guardian');
         else renderCurrentGuardianView();
-        showToast(`${name} 보호자님 환영합니다!`);
+        showToast(`${userRecord.name} 보호자님 환영합니다!`);
       }
     }
 
@@ -3907,7 +3912,7 @@
                 <p class="text-[11px] text-slate-500">${appState.grade} · 본인부담 ${ratePercent}% 기준</p>
               </div>
               <button type="button" onclick="openStatementModal('${fac.id}')"
-                      class="px-3 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-400 text-slate-950 text-[11px] font-extrabold shadow-sm shrink-0 transition">
+                      class="px-3 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-400 text-slate-950 text-[11px] font-extrabold shadow-sm shrink-0 whitespace-nowrap transition">
                 명세서 저장·가족공유
               </button>
             </div>
@@ -3917,16 +3922,20 @@
                 <span class="font-bold text-slate-900">${formatMoney(cost.careCopay)}원</span>
               </div>
               <div class="flex justify-between text-slate-600">
-                <span>월 비급여 식대 (1일 3식)</span>
+                <span>월 비급여 식대 (1일 ${fac.mealCount || 3}식)</span>
                 <span class="font-bold text-slate-900">${formatMoney(fac.mealFee)}원</span>
               </div>
               <div class="flex justify-between text-slate-600">
                 <span>월 비급여 간식비</span>
                 <span class="font-bold text-slate-900">${formatMoney(fac.snackFee)}원</span>
               </div>
-              <div class="flex justify-between text-slate-600 pb-2.5 border-b border-mint-200/70">
+              <div class="flex justify-between text-slate-600">
                 <span>상급병실료 (선택 시)</span>
                 <span class="font-bold text-slate-900">${formatMoney(fac.roomFee)}원</span>
+              </div>
+              <div class="flex justify-between text-slate-600 pb-2.5 border-b border-mint-200/70">
+                <span>기타비용 (선택 시)</span>
+                <span class="font-bold text-slate-900">${formatMoney(fac.etcFee || 0)}원</span>
               </div>
               <div class="flex justify-between items-baseline pt-1">
                 <span class="text-[14px] font-extrabold text-slate-900">총 예상 월 납부액</span>
@@ -4107,16 +4116,21 @@
       const vacBadge = document.getElementById('stmt-vacancy-badge');
       if (hasSeats) {
         vacBadge.textContent = `● 입소 가능 (${fac.remainingSeats}석)`;
-        vacBadge.className = 'text-[11px] font-extrabold bg-mint-600 text-white px-2.5 py-0.5 rounded-full';
+        vacBadge.className = 'text-[11px] font-extrabold bg-mint-600 text-white px-2.5 py-0.5 rounded-full whitespace-nowrap';
       } else {
         vacBadge.textContent = '정원 만석 (대기)';
-        vacBadge.className = 'text-[11px] font-bold bg-slate-600 text-white px-2.5 py-0.5 rounded-full';
+        vacBadge.className = 'text-[11px] font-bold bg-slate-600 text-white px-2.5 py-0.5 rounded-full whitespace-nowrap';
       }
 
       document.getElementById('stmt-care-copay').textContent = `${formatMoney(cost.careCopay)}원`;
+      const mealCount = fac.mealCount || 3;
+      const stmtMealLabel = document.getElementById('stmt-meal-label');
+      if (stmtMealLabel) stmtMealLabel.textContent = `② 월 비급여 식대 (1일 ${mealCount}식 기준)`;
       document.getElementById('stmt-meal-fee').textContent = `${formatMoney(fac.mealFee)}원`;
       document.getElementById('stmt-snack-fee').textContent = `${formatMoney(fac.snackFee)}원`;
       document.getElementById('stmt-room-fee').textContent = `${formatMoney(fac.roomFee)}원`;
+      const stmtEtcEl = document.getElementById('stmt-etc-fee');
+      if (stmtEtcEl) stmtEtcEl.textContent = `${formatMoney(fac.etcFee || 0)}원`;
       document.getElementById('stmt-total-fee').textContent = `${formatMoney(cost.total)}원`;
       document.getElementById('stmt-address-text').textContent = `위치: ${fac.address}`;
       document.getElementById('stmt-tags-row').innerHTML = (fac.tags || []).map(t =>
@@ -4144,9 +4158,10 @@
         `■ 산정 기준: 장기요양 ${appState.grade} · 본인부담 ${ratePercent}%`,
         `──────────────────`,
         `① 급여 본인부담금: ${formatMoney(cost.careCopay)}원`,
-        `② 월 비급여 식대: ${formatMoney(fac.mealFee)}원`,
+        `② 월 비급여 식대 (1일 ${fac.mealCount || 3}식): ${formatMoney(fac.mealFee)}원`,
         `③ 월 비급여 간식비: ${formatMoney(fac.snackFee)}원`,
         `④ 상급병실료: ${formatMoney(fac.roomFee)}원`,
+        `⑤ 기타비용: ${formatMoney(fac.etcFee || 0)}원`,
         `▶ 총 예상 월 납부액: ${formatMoney(cost.total)}원`,
         `──────────────────`
       ];
@@ -4165,7 +4180,7 @@
 
       const canvas = document.createElement('canvas');
       canvas.width = 760;
-      canvas.height = memo ? 980 : 900;
+      canvas.height = memo ? 1040 : 960;
       const ctx = canvas.getContext('2d');
 
       ctx.fillStyle = '#F8FAFC';
@@ -4220,9 +4235,10 @@
 
       const rows = [
         ['① 공단 지원 제외 급여 본인부담금', `${formatMoney(cost.careCopay)}원`],
-        ['② 월 비급여 식대 (1일 3식 기준)', `${formatMoney(fac.mealFee)}원`],
+        [`② 월 비급여 식대 (1일 ${fac.mealCount || 3}식 기준)`, `${formatMoney(fac.mealFee)}원`],
         ['③ 월 비급여 간식비', `${formatMoney(fac.snackFee)}원`],
-        ['④ 상급병실료 (선택 시)', `${formatMoney(fac.roomFee)}원`]
+        ['④ 상급병실료 (선택 시)', `${formatMoney(fac.roomFee)}원`],
+        ['⑤ 기타비용 (선택 시)', `${formatMoney(fac.etcFee || 0)}원`]
       ];
 
       let y = 330;
@@ -4244,7 +4260,7 @@
         ctx.lineTo(695, y + 22);
         ctx.stroke();
 
-        y += 66;
+        y += 64;
       });
 
       ctx.fillStyle = '#0F172A';
@@ -4486,9 +4502,13 @@
 
       document.getElementById('p-input-vacancy').checked = fac.vacancy && fac.remainingSeats > 0;
       document.getElementById('p-seats-text').textContent = `${fac.remainingSeats}석`;
+      const mealCountEl = document.getElementById('p-input-meal-count');
+      if (mealCountEl) mealCountEl.value = String(fac.mealCount || 3);
       document.getElementById('p-input-meal').value = fac.mealFee;
       document.getElementById('p-input-snack').value = fac.snackFee;
       document.getElementById('p-input-room').value = fac.roomFee;
+      const etcEl = document.getElementById('p-input-etc');
+      if (etcEl) etcEl.value = fac.etcFee || 0;
       previewPartnerCost();
 
       renderPartnerVisualCards(fac);
@@ -4507,10 +4527,10 @@
         const btn = document.getElementById(`ptab-btn-${t}`);
         const panel = document.getElementById(`ppanel-${t}`);
         if (t === tabName) {
-          btn.className = 'touch-target py-3 px-1 text-center border-b-2 border-mint-600 text-mint-700 transition whitespace-nowrap';
+          btn.className = 'touch-target py-3 px-1 text-center border-b-2 border-mint-600 text-mint-700 transition whitespace-nowrap flex items-center justify-center gap-1';
           panel.classList.remove('hidden');
         } else {
-          btn.className = 'touch-target py-3 px-1 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition whitespace-nowrap';
+          btn.className = 'touch-target py-3 px-1 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition whitespace-nowrap flex items-center justify-center gap-1';
           panel.classList.add('hidden');
         }
       });
@@ -4553,7 +4573,7 @@
                 </p>
               </div>
               <a href="tel:${c.guardianPhone}" onclick="showToast('보호자(${escapeHtml(c.guardianPhone)})에게 전화를 연결합니다.')"
-                 class="touch-target px-3 py-2 rounded-xl bg-slate-900 text-white text-[12px] font-bold flex items-center justify-center shrink-0">
+                 class="touch-target px-3 py-2 rounded-xl bg-slate-900 text-white text-[12px] font-bold flex items-center justify-center shrink-0 whitespace-nowrap">
                 전화걸기
               </a>
             </div>
@@ -4602,16 +4622,18 @@
       const fac = db.facilities.find(f => f.id === appState.partnerFacilityId);
       if (!fac) return;
 
+      const mealCount = Number(document.getElementById('p-input-meal-count')?.value || 3);
       const meal = Number(document.getElementById('p-input-meal').value || 0);
       const snack = Number(document.getElementById('p-input-snack').value || 0);
       const room = Number(document.getElementById('p-input-room').value || 0);
+      const etc = Number(document.getElementById('p-input-etc')?.value || 0);
 
-      const mockFac = { ...fac, mealFee: meal, snackFee: snack, roomFee: room };
+      const mockFac = { ...fac, mealCount, mealFee: meal, snackFee: snack, roomFee: room, etcFee: etc };
       const preview = calculateMonthlyOutOfPocket(mockFac, '3등급', 0.15);
 
       document.getElementById('p-preview-total').textContent = formatMoney(preview.total);
       document.getElementById('p-preview-breakdown').textContent =
-        `급여 본인부담 ${formatMoney(preview.careCopay)}원 + 비급여 합계 ${formatMoney(preview.nonBenefit)}원`;
+        `급여 본인부담 ${formatMoney(preview.careCopay)}원 + 비급여 합계 ${formatMoney(preview.nonBenefit)}원 (1일 ${mealCount}식 기준)`;
     }
 
     function savePartnerCostChanges() {
@@ -4624,13 +4646,15 @@
       if (isVacancy && fac.remainingSeats === 0) fac.remainingSeats = 1;
       if (!isVacancy) fac.remainingSeats = 0;
 
+      fac.mealCount = Number(document.getElementById('p-input-meal-count')?.value || 3);
       fac.mealFee = Math.max(0, Number(document.getElementById('p-input-meal').value || 0));
       fac.snackFee = Math.max(0, Number(document.getElementById('p-input-snack').value || 0));
       fac.roomFee = Math.max(0, Number(document.getElementById('p-input-room').value || 0));
+      fac.etcFee = Math.max(0, Number(document.getElementById('p-input-etc')?.value || 0));
 
       saveDB(db);
       renderPartnerCenter();
-      showToast('빈자리 및 식대·간식비가 저장되어 보호자 검색 화면에 즉시 반영되었습니다!');
+      showToast(`빈자리 및 식대(1일 ${fac.mealCount}식)·간식비·기타비용이 저장되어 보호자 화면에 즉시 반영되었습니다!`);
     }
 
     function renderPartnerVisualCards(fac) {
