@@ -11,6 +11,7 @@
   <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+  <script crossorigin src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
   <style>
     :root {
       --font-ssums: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -718,6 +719,74 @@
     // =========================================================================
     // [LAYER 3] AUDIO, CLIPBOARD, SPEECH MATCHING, AI DEMO ENGINE & STORE
     // =========================================================================
+    function SsumsQrCodeSvg({ url = 'https://www.ssums.com', size = 84, className = '' }) {
+      const cells = useMemo(() => {
+        try {
+          if (typeof window !== 'undefined' && typeof window.qrcode === 'function') {
+            const qr = window.qrcode(0, 'M');
+            qr.addData(url);
+            qr.make();
+            const count = qr.getModuleCount();
+            const list = [];
+            for (let r = 0; r < count; r++) {
+              for (let c = 0; c < count; c++) {
+                if (qr.isDark(r, c)) list.push({ r, c });
+              }
+            }
+            return { count, list };
+          }
+        } catch (e) {
+          // 오프라인 폴백 매트릭스
+        }
+        return null;
+      }, [url]);
+
+      if (!cells) {
+        return (
+          <svg
+            width={size}
+            height={size}
+            viewBox="0 0 25 25"
+            role="img"
+            aria-label={`QR 코드: ${url}`}
+            className={`block bg-white ${className}`}
+          >
+            <rect width="25" height="25" fill="#ffffff" />
+            <path
+              fill="#0f172a"
+              d="M1 1h7v7H1V1zm1 1v5h5V2H2zm1 1h3v3H3V3zm14-2h7v7h-7V1zm1 1v5h5V2h-5zm1 1h3v3h-3V3zM1 17h7v7H1v-7zm1 1v5h5v-5H2zm1 1h3v3H3v-3zm7-18h2v2h-2V1zm3 1h2v3h-2V2zm-3 3h2v2h-2V5zm3 2h2v2h-2V7zm-5 3h3v2H8v-2zm4 0h3v2h-3v-2zm4 0h3v2h-3v-2zm-12 3h2v2H4v-2zm4 0h2v3H8v-3zm4 1h3v2h-3v-2zm4-1h3v3h-3v-3zm4 1h3v2h-3v-2zm-12 3h2v3h-2v-3zm4 1h2v2h-2v-2zm4 0h3v3h-3v-3zm4 1h3v2h-3v-2z"
+            />
+          </svg>
+        );
+      }
+
+      const pad = 2;
+      const total = cells.count + pad * 2;
+      return (
+        <svg
+          width={size}
+          height={size}
+          viewBox={`0 0 ${total} ${total}`}
+          shapeRendering="crispEdges"
+          role="img"
+          aria-label={`모바일 접속 QR 코드 (${url})`}
+          className={`block bg-white ${className}`}
+        >
+          <rect width={total} height={total} fill="#ffffff" />
+          {cells.list.map((cell, i) => (
+            <rect
+              key={i}
+              x={cell.c + pad}
+              y={cell.r + pad}
+              width="1"
+              height="1"
+              fill="#0f172a"
+            />
+          ))}
+        </svg>
+      );
+    }
+
     function speakTextService(text, langCode, rate = 1.0) {
       if (!text || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
       try {
@@ -1091,7 +1160,7 @@
                     <polyline points="7 10 12 15 17 10" />
                     <line x1="12" y1="15" x2="12" y2="3" />
                   </svg>
-                  <span>앱 다운로드</span>
+                  <span>앱 다운로드 · QR</span>
                 </button>
                 <button
                   type="button"
@@ -1171,14 +1240,11 @@
                       key={p.id}
                       type="button"
                       aria-pressed={active}
-                      onClick={() => {
-                        setPairId(p.id);
-                        onShowToast(`🌐 ${p.displayLang} 학습 모드로 전환되었습니다!`);
-                      }}
-                      className={`py-2.5 px-2 rounded-xl text-xs font-extrabold tracking-tight transition ${
+                      onClick={() => setPairId(p.id)}
+                      className={`py-2 px-2 rounded-xl text-xs font-extrabold transition truncate ${
                         active
                           ? 'bg-slate-950 text-white shadow-sm'
-                          : 'bg-slate-50 text-slate-700 border border-slate-200/80 hover:bg-slate-100'
+                          : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                       }`}
                     >
                       {p.shortLabel}
@@ -1189,21 +1255,51 @@
                   type="button"
                   onClick={() => {
                     toggleDirection();
-                    onShowToast(
-                      direction === 'forward'
-                        ? '🔄 역방향(외국인 한국어 학습) 모드로 전환!'
-                        : '🔄 정방향(한국어 → 외국어) 모드로 전환!'
-                    );
+                    onShowToast('🔄 양방향 학습 방향이 전환되었습니다!');
                   }}
-                  className="py-2.5 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold tracking-tight shadow-sm transition"
+                  className="py-2 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition truncate"
                 >
                   {dict.flipDirectionBtn}
                 </button>
               </div>
             </div>
 
-            {/* 기능 요약 카드 2종 */}
+            {/* 기능 요약 카드 & 모바일 QR 코드 스캔 카드 */}
             <div className="grid grid-cols-1 gap-2">
+              <div className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/95 border border-rose-200/80 shadow-sm">
+                <div className="flex items-center gap-3 min-w-0">
+                  <button
+                    type="button"
+                    onClick={onOpenDownloadModal}
+                    aria-label="QR 코드 크게 보기 및 앱 다운로드"
+                    className="p-1.5 rounded-xl bg-white border border-slate-200 shadow-xs hover:border-rose-400 transition shrink-0"
+                    title="클릭하여 QR 코드 크게 보기"
+                  >
+                    <SsumsQrCodeSvg url="https://www.ssums.com" size={56} />
+                  </button>
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="flex items-center gap-1.5">
+                      <span className="px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 text-[10px] font-extrabold">
+                        📱 모바일 QR 바로가기
+                      </span>
+                    </div>
+                    <div className="text-[13px] font-black text-slate-900 tracking-tight truncate">
+                      스마트폰 카메라로 스캔해 바로 실행
+                    </div>
+                    <div className="text-[11px] font-medium text-slate-500 truncate">
+                      https://www.ssums.com · 홈 화면 앱 설치 &amp; HTML 저장
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={onOpenDownloadModal}
+                  className="shrink-0 px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-extrabold whitespace-nowrap shadow-xs transition"
+                >
+                  QR 확대 · 저장
+                </button>
+              </div>
+
               <button
                 type="button"
                 onClick={onOpenDeployModal}
@@ -2669,7 +2765,7 @@
           {/* 우측 모바일 앱 프레임 (상하 높이 최대화 및 연동형 반응형 모바일 웹 최적화) */}
           <main
             aria-label="SSUMS 모바일 웹앱"
-            className="relative w-full max-w-[440px] lg:w-[430px] h-[100dvh] lg:h-[calc(100dvh-48px)] lg:min-h-[780px] lg:max-h-[1040px] bg-white lg:rounded-[36px] lg:border-[6px] lg:border-slate-900/95 shadow-2xl overflow-hidden flex flex-col"
+            className="relative w-full max-w-[440px] lg:w-[430px] h-[100dvh] lg:h-[calc(100dvh-28px)] lg:min-h-[820px] lg:max-h-[1160px] bg-white lg:rounded-[36px] lg:border-[6px] lg:border-slate-900/95 shadow-2xl overflow-hidden flex flex-col"
           >
             {/* 앱 상단 헤더 */}
             <header className="bg-white/95 backdrop-blur-md border-b border-slate-100 px-3 pt-2.5 pb-2 space-y-2 shrink-0 z-20">
@@ -3433,7 +3529,7 @@
                   <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
                     <div>
                       <span className="text-[10px] font-extrabold text-rose-600">DOWNLOAD &amp; MOBILE INSTALL</span>
-                      <h3 className="font-black text-base text-slate-900">⬇️ SSUMS 웹앱 다운로드 · 홈 화면 설치</h3>
+                      <h3 className="font-black text-base text-slate-900">⬇️ SSUMS 웹앱 다운로드 · QR 접속</h3>
                     </div>
                     <button
                       type="button"
@@ -3443,6 +3539,31 @@
                     >
                       ✕
                     </button>
+                  </div>
+
+                  {/* 모바일 QR 코드 스캔 카드 */}
+                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3.5">
+                    <div className="p-2 rounded-2xl bg-white border border-slate-200 shadow-xs shrink-0">
+                      <SsumsQrCodeSvg url="https://www.ssums.com" size={96} />
+                    </div>
+                    <div className="min-w-0 space-y-1.5">
+                      <span className="inline-block px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-extrabold">
+                        📷 스마트폰 카메라 스캔
+                      </span>
+                      <div className="text-xs font-black text-slate-900 leading-snug">
+                        모바일에서 바로 열어 데이트 현장에 들고 가세요!
+                      </div>
+                      <div className="text-[11px] font-display-num font-bold text-slate-500">
+                        https://www.ssums.com
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => copyTextSafe('https://www.ssums.com', '🔗 https://www.ssums.com 주소가 복사되었습니다!', showToast)}
+                        className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-[10.5px] font-extrabold text-slate-800"
+                      >
+                        🔗 링크 복사
+                      </button>
+                    </div>
                   </div>
 
                   <div className="p-3.5 rounded-2xl bg-gradient-to-br from-rose-50 to-pink-50 border border-rose-200 space-y-2">
